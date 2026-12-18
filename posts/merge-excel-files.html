@@ -5,8 +5,8 @@
 <meta property="og:title" content="매달 쌓이는 엑셀 파일 여러 개, 손으로 합치지 마세요"><meta property="og:description" content="폴더 안 매출 엑셀을 파이썬 도구 merge_sales.py로 합치고 오류 점검과 합계 검산까지 끝내는 방법을 정리했습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="../">AI 업무 <span>작업실</span></a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/">EN</a></nav></div></header>
-<main><article class="wrap"><div class="kicker">업무 자동화 노트</div><h1>매달 쌓이는 엑셀 파일 여러 개, 손으로 합치지 마세요</h1><blockquote>폴더 안 매출 엑셀을 파이썬 도구 merge_sales.py로 합치고 오류 점검과 합계 검산까지 끝내는 방법을 정리했습니다.</blockquote>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>매달 쌓이는 엑셀 파일 여러 개, 손으로 합치지 마세요</h1><blockquote>폴더 안 매출 엑셀을 파이썬 도구 merge_sales.py로 합치고 오류 점검과 합계 검산까지 끝내는 방법을 정리했습니다.</blockquote>
 <p>개발팀이 없는 작은 회사에서 실무를 맡다 보면, 매달 거래처나 지점별로 들어오는 엑셀 파일을 하나로 합치는 일이 반복됩니다. 파일이 적을 때는 복사해서 붙여 넣는 편이 빨라 보이지만, 파일이 늘어나고 양식이 조금씩 달라지기 시작하면 손작업은 금방 실수로 이어집니다.</p>
 <h2>손으로 엑셀을 합칠 때 자주 생기는 실수</h2>
 <p>여러 파일을 열어 복사하고 붙여 넣다 보면 마지막 줄을 빼먹거나 같은 내용을 두 번 넣는 일이 흔합니다. 어떤 파일은 날짜가 점으로 적혀 있고, 어떤 파일은 슬래시나 문자로 들어가 있어 나중에 정렬이 꼬이기도 합니다. 문제는 이런 오류가 당장 눈에 띄지 않는다는 점입니다. 보고서를 다 만든 뒤에 합계가 맞지 않는다는 사실을 알면 처음부터 파일을 하나씩 다시 열어 확인해야 합니다.</p>
@@ -21,5 +21,5 @@ python merge_sales.py ./월별매출 ./통합결과.xlsx</pre>
 <p>도구가 편해질수록 오히려 마지막 확인이 중요합니다. 거래처가 어느 날 갑자기 열 이름을 바꾸거나, 파일 맨 아래에 소계 줄을 추가해 보내면 프로그램이 금액을 이중으로 계산할 수 있기 때문입니다. 그래서 <code>merge_sales.py</code>는 실행이 끝나면 합친 자료의 금액 합계와 요약표 합계가 같은지 화면에 &#x27;일치&#x27; 또는 &#x27;불일치&#x27;로 보여 줍니다. 반복되는 정리 작업은 프로그램에 맡기고, 사람은 오류 시트와 최종 합계 검산만 확인하는 방식이 작은 회사에서 가장 현실적으로 오래 쓸 수 있는 방법입니다.</p>
 <p>AI 도구로 작성하고 글쓴이 경험에 맞게 정리했습니다</p>
 <p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
-<a class="back" href="../#posts">← 글 목록</a></article></main>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
 <footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>

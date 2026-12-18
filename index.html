@@ -14,14 +14,14 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./">AI 업무 <span>작업실</span></a>
+  <a class="logo" href="./"><i></i>AI 업무 작업실</a>
   <nav><a class="hide-m" href="#services">서비스</a><a class="hide-m" href="#tool">무료 도구</a><a href="#posts">글</a><a class="lang" href="en/">EN</a></nav>
 </div></header>
 
 <main>
 <div class="wrap hero">
   <div class="kicker">개발팀 없는 회사를 위한</div>
-  <h1>반복 업무는 AI에게,<br>확인은 실제 화면으로</h1>
+  <h1>반복 업무는 <em>AI에게,</em><br>확인은 실제 화면으로</h1>
   <p class="lead">개발 전공 없이 회사 업무 AI를 직접 만들어 쓰고 있는 실무자가, 같은 방식으로 여러분 회사의 반복 업무를 줄여 드립니다. 원격 접속 없이 파일로 납품하고, 납품 전 실제로 실행한 결과 화면을 함께 보내 드립니다.</p>
   <div class="cta"><a class="btn primary" href="#services">서비스 보기</a><a class="btn ghost" href="#tool">무료 도구 받기</a></div>
 </div>
@@ -39,7 +39,7 @@
   </div>
 </div></section>
 
-<section id="tool"><div class="wrap">
+<section id="tool" class="alt"><div class="wrap">
   <h2>무료 도구: 엑셀 파일 합치기</h2>
   <p class="sub">폴더 안의 엑셀 매출 파일을 모두 합치고 거래처×월 요약표를 만들어 주는 파이썬 프로그램입니다. 누구나 무료로 쓰세요.</p>
   <div class="two">
@@ -47,7 +47,7 @@
 python merge_sales.py 매출폴더 결과.xlsx
 
 완료: 파일 3개 · 행 67개 → 결과.xlsx
-검산: 원본 합계 31,344,700 = 요약 합계 31,344,700 → 일치 OK
+검산: 31,344,700 = 31,344,700 → 일치 OK
 건너뜀: 잘못된칸.xlsx (없는 칸: 거래처, 날짜)</div>
     <div><p>필요한 칸(날짜·거래처·금액)이 없는 파일은 건너뛰고 이유를 알려 주며, 날짜를 못 읽은 행 수도 표시합니다. 원본 합계와 요약 합계가 같은지 검산까지 해 보았습니다.</p>
     <div class="cta"><a class="btn primary" href="tools/merge_sales.py" download>merge_sales.py 받기</a><a class="btn ghost" href="posts/merge-excel-files.html">사용법 글 읽기</a></div></div>
@@ -66,6 +66,6 @@ python merge_sales.py 매출폴더 결과.xlsx
   <p class="note">이 사이트의 글·이미지·결과물은 AI 도구로 만들고 실제 실행으로 확인했습니다. 예시 화면의 자료는 가상 데이터입니다.</p>
 </div></footer>
 <script src="assets/posts.js"></script>
-<script>document.getElementById('post-list').innerHTML=(window.POSTS||[]).map(p=>`<li><a href="posts/${p.slug}.html"><b>${p.title}</b><span>${p.desc}</span></a></li>`).join('');</script>
+<script>document.getElementById('post-list').innerHTML=(window.POSTS||[]).map(p=>`<li><a href="posts/${p.slug}.html"><div><b>${p.title}</b><span>${p.desc}</span></div></a></li>`).join('');</script>
 </body>
 </html>

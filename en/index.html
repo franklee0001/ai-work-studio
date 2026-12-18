@@ -13,14 +13,14 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./">AI Work <span>Studio</span></a>
+  <a class="logo" href="./"><i></i>AI Work Studio</a>
   <nav><a class="hide-m" href="#book">Ebook</a><a class="hide-m" href="#tool">Free tool</a><a href="#services">Services</a><a class="lang" href="../">한국어</a></nav>
 </div></header>
 
 <main>
 <div class="wrap hero">
   <div class="kicker">For companies with no dev team</div>
-  <h1>Let AI do the repetitive work.<br>Verify on the real screen.</h1>
+  <h1>Let <em>AI</em> do the repetitive work.<br>Verify on the real screen.</h1>
   <p class="lead">A non-technical operator who built a company's own AI tools — an ERP inventory assistant, meeting summaries, Mac and iPhone apps — by running Claude Code, ChatGPT and Gemini as one team. Here is how, plus tools you can use today.</p>
   <div class="cta"><a class="btn primary" href="#book">Get the ebook</a><a class="btn ghost" href="#tool">Free tool</a></div>
 </div>
@@ -29,14 +29,14 @@
   <h2>Ebook: No Developers, Three AIs</h2>
   <p class="sub">9 chapters + 11 copy-and-edit templates (CLAUDE.md starter, hook config, delegation and cross-check prompts, done-checklist, access matrix and more).</p>
   <div class="two">
-    <img src="../assets/ebook-en.png" alt="Cover of No Developers, Three AIs" loading="lazy" style="border-radius:16px;border:1.5px solid var(--line)">
+    <img src="../assets/ebook-en.png" alt="Cover of No Developers, Three AIs" loading="lazy" style="border-radius:24px;box-shadow:0 1px 3px rgba(0,27,55,.06),0 8px 24px rgba(0,27,55,.06)">
     <div><p>How to split work between three AIs and cross-check their output, a rules file that teaches AI how your company works, a memory loop that turns daily AI chats into lessons, and four safeguards learned from real failures.</p>
     <p class="price" style="margin-top:14px">$19 · PDF + ZIP</p>
     <p class="note">Coming soon on Gumroad.</p></div>
   </div>
 </div></section>
 
-<section id="tool"><div class="wrap">
+<section id="tool" class="alt"><div class="wrap">
   <h2>Free tool: merge Excel files</h2>
   <p class="sub">A Python script that merges every Excel sales file in a folder and builds a client × month summary. Free for anyone.</p>
   <div class="two">
@@ -44,6 +44,7 @@
 python merge_sales.py sales_folder result.xlsx
 
 Done: 3 files · 67 rows → result.xlsx
+Check: 31,344,700 = 31,344,700 → OK
 Skipped: bad.xlsx (missing: client, date)</div>
     <div><p>Files missing the required columns (date, client, amount) are skipped with a reason, unreadable dates are counted, and the summary total is checked against the source total. Column names in the script are Korean; rename them to match your sheets.</p>
     <div class="cta"><a class="btn primary" href="../tools/merge_sales.py" download>Download merge_sales.py</a></div></div>
