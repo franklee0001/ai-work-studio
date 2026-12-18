@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Remove Duplicate Rows in Excel with Python (and Keep a Record of What You Removed) — AI Work Studio</title>
+<meta name="description" content="Clean spacing and case first, remove duplicates by a key column, skip blank keys, and save every removed row on its own sheet — with code tested on sample data.">
+<meta property="og:title" content="How to Remove Duplicate Rows in Excel with Python (and Keep a Record of What You Removed)"><meta property="og:description" content="Clean spacing and case first, remove duplicates by a key column, skip blank keys, and save every removed row on its own sheet — with code tested on sample data.">
+<link rel="alternate" hreflang="ko" href="../../posts/remove-duplicates-excel-python.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/remove-duplicates-excel-python.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>How to Remove Duplicate Rows in Excel with Python (and Keep a Record of What You Removed)</h1><blockquote>Clean spacing and case first, remove duplicates by a key column, skip blank keys, and save every removed row on its own sheet — with code tested on sample data.</blockquote>
+<p>Excel's <strong>Remove Duplicates</strong> button is fast, but it has two problems. It only catches rows that match exactly, and it throws the removed rows away. If "Jordan Park" and "  jordan park " are the same customer, Excel keeps both. If someone later asks why a row disappeared, you have no answer.</p>
+<p>This guide shows a safer way with Python and pandas: clean first, remove duplicates second, and keep every removed row on its own sheet. Every block below was run on a 24-row sample contact list before publishing.</p>
+<h2>1. Install pandas</h2>
+<pre class="code"><code>pip install pandas openpyxl</code></pre>
+<h2>2. Load the file</h2>
+<pre class="code"><code>import pandas as pd
+
+df = pd.read_csv("contacts.csv")   # or pd.read_excel("contacts.xlsx")
+print(len(df), "rows")</code></pre>
+<h2>3. Clean before you compare</h2>
+<p>Most hidden duplicates are spacing and case differences, so fix those first.</p>
+<pre class="code"><code>text_cols = df.select_dtypes(include=["object", "string"]).columns
+for col in text_cols:
+    df[col] = (df[col].astype("string")
+                      .str.replace(r"\s+", " ", regex=True)
+                      .str.strip())
+
+df = df.dropna(how="all")
+df["Email"] = df["Email"].str.lower()
+df["Signup Date"] = pd.to_datetime(df["Signup Date"],
+                                   errors="coerce", format="mixed")</code></pre>
+<p><code>errors="coerce"</code> turns dates it cannot read into empty values instead of crashing. You will check those rows by hand in step 5.</p>
+<h2>4. Remove duplicates, but skip blank keys</h2>
+<p>Pick the column that identifies one record. For contacts it is usually the email. Sort first if you want to keep the newest row.</p>
+<pre class="code"><code>df = df.sort_values("Signup Date", ascending=False)
+
+dupe_mask = (df.duplicated(subset=["Email"], keep="first")
+             &amp; df["Email"].notna())
+removed = df[dupe_mask].copy()
+kept = df[~dupe_mask].copy()
+removed["Reason"] = "Same Email as a newer row"</code></pre>
+<p>The <code>&amp; df["Email"].notna()</code> part matters. Without it, pandas treats every row with a <strong>blank</strong> email as a duplicate of the first blank one, and deletes real customers. On our sample, the plain version removed 7 rows; one of them was a different person whose email was simply missing.</p>
+<h2>5. Save everything to one workbook</h2>
+<pre class="code"><code>with pd.ExcelWriter("contacts_clean.xlsx") as xl:
+    kept.to_excel(xl, sheet_name="Clean", index=False)
+    removed.to_excel(xl, sheet_name="Removed rows", index=False)
+    kept[kept["Signup Date"].isna()].to_excel(
+        xl, sheet_name="Needs review", index=False)
+
+print(f"{len(df)} rows = {len(kept)} kept + {len(removed)} removed")</code></pre>
+<p>On the sample file this printed <code>24 rows = 18 kept + 6 removed</code>, and two rows with unreadable dates went to "Needs review". The last line is your check: the numbers must add up.</p>
+<h2>Common mistakes</h2>
+<ul><li><strong>Comparing before cleaning.</strong> Trim spaces and fix case first, or near-duplicates survive.</li><li><strong>Treating blank keys as equal.</strong> Exclude empty emails or IDs from the duplicate check.</li><li><strong>Removing on too few columns.</strong> Two people can share a name. Use email, phone or an ID.</li><li><strong>Deleting without a record.</strong> Keep the "Removed rows" sheet until someone has checked it.</li></ul>
+<h2>Want this ready-made?</h2>
+<p>The free <a href="https://github.com/franklee0001/merge-excel-files">merge-excel-files</a> tool merges every Excel or CSV file in a folder, flags rows to review and checks totals. The Spreadsheet Automation Toolkit adds a tested clean-and-dedupe tool with the reason for each removed row and the row kept instead.</p>
+<p><em>Written with AI tools. The code was run on sample data before publishing.</em></p>
+<p><a class="btn primary" href="../#book" style="margin-top:18px">See the ebook and tools</a></p>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

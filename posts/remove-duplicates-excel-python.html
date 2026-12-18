@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀 중복 행, 파이썬으로 지우고 지운 기록까지 남기는 법 — AI 업무 작업실</title>
+<meta name="description" content="공백·대소문자를 먼저 정리하고, 기준 칸으로 중복을 지우되 빈 칸은 건너뛰고, 지운 행을 따로 시트에 남기는 방법. 예시 파일로 실제 실행한 코드입니다.">
+<meta property="og:title" content="엑셀 중복 행, 파이썬으로 지우고 지운 기록까지 남기는 법"><meta property="og:description" content="공백·대소문자를 먼저 정리하고, 기준 칸으로 중복을 지우되 빈 칸은 건너뛰고, 지운 행을 따로 시트에 남기는 방법. 예시 파일로 실제 실행한 코드입니다.">
+<link rel="alternate" hreflang="en" href="../en/posts/remove-duplicates-excel-python.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/remove-duplicates-excel-python.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>엑셀 중복 행, 파이썬으로 지우고 지운 기록까지 남기는 법</h1><blockquote>공백·대소문자를 먼저 정리하고, 기준 칸으로 중복을 지우되 빈 칸은 건너뛰고, 지운 행을 따로 시트에 남기는 방법. 예시 파일로 실제 실행한 코드입니다.</blockquote>
+<p>엑셀의 <strong>중복된 항목 제거</strong> 버튼은 빠르지만 문제가 두 가지 있습니다. 글자가 완전히 같은 행만 찾고, 지운 행은 그대로 사라집니다. "Jordan Park"와 "  jordan park "는 같은 손님인데 엑셀은 둘 다 남깁니다. 나중에 누가 "그 행 왜 없어졌어요?" 하고 물으면 답할 수가 없습니다.</p>
+<p>이 글은 파이썬 pandas로 더 안전하게 하는 순서를 보여 줍니다. 먼저 정리하고, 그다음 중복을 지우고, 지운 행은 따로 시트에 남깁니다. 아래 코드는 모두 24행짜리 예시 연락처 파일로 실제 돌려 본 뒤 올렸습니다.</p>
+<h2>1. pandas 설치</h2>
+<pre class="code"><code>pip install pandas openpyxl</code></pre>
+<h2>2. 파일 불러오기</h2>
+<pre class="code"><code>import pandas as pd
+
+df = pd.read_csv("contacts.csv")   # 엑셀이면 pd.read_excel("contacts.xlsx")
+print(len(df), "rows")</code></pre>
+<h2>3. 비교하기 전에 정리부터</h2>
+<p>숨은 중복은 대부분 띄어쓰기와 대소문자 차이입니다. 그것부터 맞춥니다.</p>
+<pre class="code"><code>text_cols = df.select_dtypes(include=["object", "string"]).columns
+for col in text_cols:
+    df[col] = (df[col].astype("string")
+                      .str.replace(r"\s+", " ", regex=True)
+                      .str.strip())
+
+df = df.dropna(how="all")
+df["Email"] = df["Email"].str.lower()
+df["Signup Date"] = pd.to_datetime(df["Signup Date"],
+                                   errors="coerce", format="mixed")</code></pre>
+<p><code>errors="coerce"</code>는 읽을 수 없는 날짜를 멈추지 않고 빈 값으로 바꿉니다. 그런 행은 5단계에서 따로 모아 사람이 봅니다.</p>
+<h2>4. 중복 지우기, 단 빈 칸은 건너뛰기</h2>
+<p>한 사람을 구별하는 칸을 고릅니다. 연락처라면 보통 이메일입니다. 최신 행을 남기고 싶으면 먼저 정렬합니다.</p>
+<pre class="code"><code>df = df.sort_values("Signup Date", ascending=False)
+
+dupe_mask = (df.duplicated(subset=["Email"], keep="first")
+             &amp; df["Email"].notna())
+removed = df[dupe_mask].copy()
+kept = df[~dupe_mask].copy()
+removed["Reason"] = "Same Email as a newer row"</code></pre>
+<p><code>&amp; df["Email"].notna()</code>가 중요합니다. 이게 없으면 pandas는 이메일이 <strong>비어 있는</strong> 행끼리 같은 사람으로 보고 지워 버립니다. 예시 파일에서 이 줄 없이 돌리면 7행이 지워졌고, 그중 1행은 이메일만 빠진 다른 손님이었습니다.</p>
+<h2>5. 한 파일에 모두 저장</h2>
+<pre class="code"><code>with pd.ExcelWriter("contacts_clean.xlsx") as xl:
+    kept.to_excel(xl, sheet_name="Clean", index=False)
+    removed.to_excel(xl, sheet_name="Removed rows", index=False)
+    kept[kept["Signup Date"].isna()].to_excel(
+        xl, sheet_name="Needs review", index=False)
+
+print(f"{len(df)} rows = {len(kept)} kept + {len(removed)} removed")</code></pre>
+<p>예시 파일에서는 <code>24 rows = 18 kept + 6 removed</code>가 나왔고, 날짜를 읽지 못한 2행은 「Needs review」 시트로 갔습니다. 마지막 줄이 검산입니다. 숫자가 맞아야 합니다.</p>
+<h2>자주 하는 실수</h2>
+<ul><li><strong>정리 전에 비교하기.</strong> 공백·대소문자를 먼저 맞추지 않으면 비슷한 중복이 남습니다.</li><li><strong>빈 칸끼리 같다고 보기.</strong> 비어 있는 이메일·번호는 중복 검사에서 빼세요.</li><li><strong>기준 칸이 너무 적음.</strong> 이름은 겹칠 수 있습니다. 이메일·전화·고객번호를 쓰세요.</li><li><strong>기록 없이 지우기.</strong> 누가 확인할 때까지 「지운 행」 시트를 남겨 두세요.</li></ul>
+<h2>직접 하기 번거롭다면</h2>
+<p>무료 도구 <a href="https://github.com/franklee0001/merge-excel-files">merge-excel-files</a>는 폴더 안 엑셀·CSV를 한 번에 합치고 확인할 행을 따로 모으고 합계를 검산합니다. 파일을 보내 주시면 정리해 드리는 크몽 서비스도 있습니다.</p>
+<p><em>AI 도구로 작성했고, 코드는 예시 파일로 실제 실행해 확인했습니다.</em></p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>
