@@ -14,7 +14,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="./"><i></i>AI Work Studio</a>
-  <nav><a class="hide-m" href="#book">Ebook</a><a class="hide-m" href="#tool">Free tool</a><a href="#services">Services</a><a class="lang" href="../">한국어</a></nav>
+  <nav><a class="hide-m" href="#book">Ebook</a><a class="hide-m" href="#tool">Free tool</a><a class="hide-m" href="#services">Services</a><a href="#posts">Posts</a><a class="lang" href="../">한국어</a></nav>
 </div></header>
 
 <main>
@@ -56,11 +56,18 @@ Skipped: bad.xlsx (missing: client, date)</div>
   <p class="sub">Spreadsheet automation from ₩49,000 and a company-specific AI rules file from ₩29,000 are offered to Korean clients through Kmong's secure payment.</p>
   <div class="cta"><a class="btn ghost" href="https://kmong.com/@%EC%9C%A0%EB%8A%A5%ED%95%9C%EB%B9%9B2759" target="_blank" rel="noopener">View on Kmong</a></div>
 </div></section>
+<section id="posts" class="alt"><div class="wrap">
+  <h2>Posts</h2>
+  <p class="sub">Notes from building business automation with AI</p>
+  <ul class="posts" id="post-list"></ul>
+</div></section>
 </main>
 
 <footer><div class="wrap">
   <p>AI Work Studio · Orders and questions through Kmong or Gumroad messages only.</p>
   <p class="note">Text, images and deliverables on this site were made with AI tools and checked by actually running them. Example data is fictional.</p>
 </div></footer>
+<script src="../assets/posts-en.js"></script>
+<script>document.getElementById('post-list').innerHTML=(window.POSTS_EN||[]).map(p=>`<li><a href="posts/${p.slug}.html"><div><b>${p.title}</b><span>${p.desc}</span></div></a></li>`).join('');</script>
 </body>
 </html>
