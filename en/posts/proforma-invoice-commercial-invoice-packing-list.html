@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proforma Invoice vs Commercial Invoice vs Packing List — AI Work Studio</title>
+<meta name="description" content="What goes on a proforma invoice, commercial invoice, and packing list, with a worked example to make every number match.">
+<meta property="og:title" content="Proforma Invoice vs Commercial Invoice vs Packing List"><meta property="og:description" content="What goes on a proforma invoice, commercial invoice, and packing list, with a worked example to make every number match.">
+<link rel="alternate" hreflang="ko" href="../../posts/proforma-invoice-commercial-invoice-packing-list.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/proforma-invoice-commercial-invoice-packing-list.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Proforma Invoice vs Commercial Invoice vs Packing List</h1><blockquote>What goes on a proforma invoice, commercial invoice, and packing list, with a worked example to make every number match.</blockquote>
+<h2>The four export documents and when to send them</h2>
+<p>When you ship goods abroad for the first time, four documents carry the commercial and physical details of an order:</p>
+<ul><li>Quotation: A price offer sent before the buyer commits, listing unit prices, minimum order quantities, lead time, and validity.</li><li>Proforma Invoice (PI): A preliminary invoice issued once the buyer agrees to order. Buyers use it to arrange a deposit or internal approval, not as a final customs invoice.</li><li>Commercial Invoice (CI): The final invoice issued when goods are ready to ship. Customs and the buyer rely on it to see what actually shipped, its value, and the trade terms.</li><li>Packing List: A non-financial breakdown showing carton counts, pieces per carton, weights, and volume so warehouses, carriers, and customs officers can verify the physical cargo.</li></ul>
+<p>A typical order follows this sequence: quote -&gt; PI -&gt; deposit -&gt; production -&gt; CI + packing list at shipment. You quote the order, issue the PI once terms are agreed, collect the deposit, manufacture and pack the goods, and send the CI and packing list together when shipping.</p>
+<p>This sequence is common, though buyers and countries vary. Some buyers send a purchase order before requesting a PI, and some destinations require extra documents before loading. For country-specific rules or buyer requirements, check with your freight forwarder or customs broker.</p>
+<h2>Fields that usually go on each document</h2>
+<p>Most export documents share a core set of fields so anyone handling the shipment can link them together:</p>
+<ul><li>Seller and buyer details (company name, address, and contact information)</li><li>Document number and date</li><li>Item description and HS code</li><li>Quantity, unit price, and line amount (prices appear on the PI and CI, not on the packing list)</li><li>Incoterms and the named place or port</li><li>Payment terms</li><li>Port of loading and destination</li></ul>
+<p>Beyond those shared fields, each document carries items specific to its job:</p>
+<h3>Proforma Invoice (PI)</h3>
+<p>The PI usually includes your bank details (account name, bank name, account number or IBAN, SWIFT/BIC code, and payment reference) so the buyer can send the deposit without extra emails.</p>
+<h3>Commercial Invoice (CI)</h3>
+<p>The CI shows final unit prices, line amounts, and the invoice total. It usually adds a country of origin column and the shipping marks printed on the cartons. Required wording and declarations vary by destination, so check with your freight forwarder or customs broker before finalizing your CI layout.</p>
+<h3>Packing List</h3>
+<p>The packing list omits prices and focuses on physical cargo details: cartons, pieces per carton, net weight (N.W.), gross weight (G.W.), volume in cubic meters (CBM), and shipping marks.</p>
+<h2>A worked example with matching numbers</h2>
+<p>The example below shows how the PI, CI, and packing list align when the shipped quantities match the original order. The company names, product names, and HS codes are fictional placeholders. Real HS codes depend on exact product details and the importing country's tariff schedule, so you must confirm them with a customs broker.</p>
+<pre class="code wrap"><code>FICTIONAL EXAMPLE (placeholder company, items, and HS codes)
+Seller: Example Exporter Co. (fictional)
+Buyer: Example Importer Co. (fictional)
+Payment terms: 30% deposit, 70% balance
+
+PROFORMA INVOICE (PI) / COMMERCIAL INVOICE (CI)
+(PI adds bank details; CI adds country of origin and shipping marks)
+
+Item 1: Model A - Portable massager
+  HS Code: 9019.10 (placeholder)
+  500 PCS x USD 12.00 = USD 6,000.00
+
+Item 2: Model B - Charging dock
+  HS Code: 8504.40 (placeholder)
+  200 PCS x USD 4.50 = USD 900.00
+
+Invoice Total: USD 6,900.00
+30% Deposit:   USD 2,070.00
+70% Balance:   USD 4,830.00
+
+PACKING LIST
+
+Item 1: Model A - Portable massager
+  25 cartons x 20 PCS/ctn = 500 PCS
+  N.W. 9.6 kg/ctn, G.W. 11.2 kg/ctn, 0.045 CBM/ctn
+  Line totals: N.W. 240.0 kg, G.W. 280.0 kg, 1.125 CBM
+
+Item 2: Model B - Charging dock
+  4 cartons x 50 PCS/ctn = 200 PCS
+  N.W. 11.0 kg/ctn, G.W. 12.1 kg/ctn, 0.038 CBM/ctn
+  Line totals: N.W. 44.0 kg, G.W. 48.4 kg, 0.152 CBM
+
+Totals:
+  29 cartons
+  N.W. 284.0 kg
+  G.W. 328.4 kg
+  1.277 CBM</code></pre>
+<p>Here is the same example filled into the Proforma Invoice and Packing List sheets of a spreadsheet template we made with AI tools. The square-bracket fields are placeholders.</p>
+<figure class="shot"><img src="../../assets/img/ai-photo/pi-example.jpg" alt="Proforma invoice sheet filled with the fictional example: total USD 6,900.00, 30% deposit USD 2,070.00, balance USD 4,830.00" loading="lazy" width="800" height="800"><figcaption>Proforma invoice sheet filled with the fictional example: total USD 6,900.00, 30% deposit USD 2,070.00, balance USD 4,830.00</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/ai-photo/packing-list-example.jpg" alt="Packing list sheet for the same fictional order: 700 PCS in 29 cartons, total N.W. 284.0 kg, G.W. 328.4 kg, 1.277 CBM" loading="lazy" width="800" height="800"><figcaption>Packing list sheet for the same fictional order: 700 PCS in 29 cartons, total N.W. 284.0 kg, G.W. 328.4 kg, 1.277 CBM</figcaption></figure>
+<p>Every quantity on the packing list ties directly back to the invoice. If actual packed quantities differ from the PI, update the CI and packing list to match what really ships.</p>
+<h2>Numbers that must match across documents</h2>
+<p>Before sending your shipping set to the buyer or forwarder, check these points across the PI, CI, and packing list:</p>
+<ul><li>Quantities on the CI equal quantities on the packing list for every line item (500 PCS for Model A and 200 PCS for Model B).</li><li>Compare the CI total against the PI total. If nothing changed, the balance remains USD 4,830.00. If quantities or agreed charges changed, document the update clearly so the buyer can reconcile the balance against the deposit already paid.</li><li>Cartons multiplied by PCS/ctn equals the line quantity (25 x 20 = 500 PCS; 4 x 50 = 200 PCS).</li><li>Gross weight (G.W.) is greater than net weight (N.W.) on every line and in the totals, since gross weight includes cartons and packing material.</li><li>Item descriptions match across all three documents rather than using full names on one sheet and shorthand on another.</li><li>Incoterms and the named place match on the PI and CI so the price basis stays consistent.</li><li>Document numbers cross-reference cleanly, such as referencing the PI number on the CI and the CI number on the packing list.</li></ul>
+<h2>Spreadsheet formulas to do the math</h2>
+<p>Keeping your PI, CI, and packing list in one spreadsheet workbook helps prevent typing errors. Link item descriptions and quantities across tabs, and let formulas calculate every total using generic field names like these:</p>
+<pre class="code wrap"><code>INVOICE FORMULAS
+AMOUNT = QTY * UNIT PRICE
+TOTAL = SUM(AMOUNT)
+DEPOSIT = TOTAL * 0.3
+BALANCE = TOTAL - DEPOSIT
+
+PACKING LIST FORMULAS
+PCS/CTN = QTY / CARTONS
+TOTAL N.W. = CARTONS * N.W. per carton
+TOTAL G.W. = CARTONS * G.W. per carton
+TOTAL CBM = CARTONS * CBM per carton
+
+TOTALS AND CHECKS
+TOTAL CARTONS = SUM(CARTONS)
+SHIPMENT N.W. = SUM(TOTAL N.W.)
+SHIPMENT G.W. = SUM(TOTAL G.W.)
+SHIPMENT CBM = SUM(TOTAL CBM)
+QTY CHECK: PCS/CTN must be a whole number (if not, the carton count is wrong)
+CI CHECK: packing list QTY = CI QTY on every line
+WEIGHT CHECK: TOTAL G.W. &gt; TOTAL N.W.</code></pre>
+<p>If the deposit rate or carton count changes, adjust the input cell instead of typing over a formula. We recalculated the formulas in the template above with LibreOffice and got the same totals as the worked example. We have not opened that file in Microsoft Excel ourselves, so check the totals and print preview if you use Excel.</p>
+<h2>Common mistakes to watch for</h2>
+<p>First-time exporters often run into four avoidable paperwork errors:</p>
+<ul><li>Rounding the deposit: Rounding a 30% deposit manually creates a small mismatch when the buyer settles the balance. Let the formula calculate the exact deposit and remaining balance.</li><li>Copying last order's quantities: Reusing an old template saves time, though leftover quantities, outdated prices, or an old buyer reference can slip through if you do not clear every input cell first.</li><li>Sending a packing list that does not add up: Swapping N.W. and G.W. columns, miscounting a partial carton, or letting cartons times PCS/ctn drift from the CI causes avoidable delays during receiving or customs review.</li><li>Listing certificates you do not hold: Do not list compliance marks, test reports, or certificates of origin on a PI or CI unless you already hold them or have confirmed you can issue them before shipment. Certificate requirements depend on the product and destination, so check with your freight forwarder or customs broker before promising them.</li></ul>
+<h2>Before the shipment leaves</h2>
+<p>Good export paperwork comes down to clean inputs and a calm final check before pickup. Keep your PI, CI, and packing list linked to the same source numbers, verify every total once the cartons are sealed, and check with your freight forwarder or customs broker whenever a buyer or destination asks for something unfamiliar.</p>
+<p>This post was written with help from AI tools and checked against the example numbers above.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Export Document Templates for Excel</h3><p class="d">Quotation, proforma invoice, commercial invoice and packing list sheets with the totals, deposit and carton math done by formula, plus the filled example shown above (XLSX + PDF).</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/zkkvir">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>
