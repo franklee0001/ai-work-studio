@@ -62,3 +62,7 @@ article pre code,article .code code{background:none;padding:0}
 article .back{display:inline-block;margin-top:32px;font-weight:700;color:var(--blue);text-decoration:none}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}nav a.hide-m{display:none}}
 @media (max-width:420px){:root{--pad:20px}.hero{padding-top:56px;padding-bottom:48px}section{padding-top:56px;padding-bottom:56px}nav a{padding:8px 10px}nav a:last-child{margin-right:0}}
+/* 글 속 그림(12-19) */
+figure.shot{margin:22px 0}figure.shot img{display:block;width:100%;max-width:520px;height:auto;border-radius:16px;background:#f2f4f6}
+figure.shot figcaption{margin-top:8px;font-size:14px;color:#8b95a1;line-height:1.5}
+article pre.wrap{white-space:pre-wrap;word-break:break-word;overflow-x:visible}
