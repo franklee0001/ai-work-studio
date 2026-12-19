@@ -1,0 +1,27 @@
+Customer No,Name,Email,Company,Country,Signup Date,Plan
+00101,Avery Lin,avery.lin@example.com,Moonbeam Bakery Co,US,2026-03-02,Pro
+00102,  jordan park ,Jordan.Park@Example.com,Pinecone Paper Supply,us,03/04/2026,Free
+00103,SAM RIVERA,sam.rivera@example.org,Copperleaf  Design Studio,CA,"March 5, 2026",Pro
+00104,Taylor Kim,taylor.kim@example.net ,Harborview Tea House,KR,2026.03.06,Team
+00105,morgan lee,morgan.lee@example.com,Bluejay Bicycle Works,GB,20260307,Free
+00102,Jordan Park,jordan.park@example.com,Pinecone Paper Supply,US,2026-03-04,Pro
+00101,Avery Lin,avery.lin@example.com,Moonbeam Bakery Co,US,2026-03-02,Pro
+00106,Casey Ng,casey.ng@example.org,Quillstone Books,AU,2026-03-09,Team
+
+00107,Riley Chen,riley.chen@example.com,Driftwood Coffee Lab,US,someday,Free
+00108,Quinn Ortiz,quinn.ortiz@example.net,Saffron & Sage Kitchen,MX,2026-02-30,Pro
+00104,Taylor Kim  , taylor.kim@example.net,Harborview  Tea House,KR,2026-03-06,Team
+00105,Morgan Lee,MORGAN.LEE@EXAMPLE.COM,Bluejay Bicycle Works,GB,2026-03-15,Pro
+00109,Drew Patel,,Copperleaf Design Studio,IN,2026-03-16,Free
+00110,Drew Patel,,Copperleaf Design Studio,IN,2026-03-17,Pro
+00111,Jamie Okafor,jamie.okafor@example.org,Moonbeam Bakery Co,NG,"Mar 18, 2026",Team
+00112,Robin Sato,robin.sato@example.com,Pinecone Paper Supply,JP,2026-03-19,Free
+00106,Casey Ng,casey.ng@example.org,Quillstone Books,AU,2026-03-09,Team
+00113,Alex Moreau,alex.moreau@example.net,Harborview Tea House,FR,2026-03-20,Pro
+
+00114,Kim Larsen,kim.larsen@example.com,Bluejay Bicycle Works,DK,2026-03-23,Free
+00113,Alex Moreau,Alex.Moreau@example.net,Harborview Tea House,FR,2026-03-24,Team
+00115,Pat Romero,pat.romero@example.org,Driftwood Coffee Lab,ES,2026-03-25,Pro
+00116,Lee Walsh,lee.walsh@example.com,Saffron & Sage Kitchen,IE,2026-03-26,Free
+00117,Noor Haddad,noor.haddad@example.net,Quillstone Books,AE,2026-03-27,Team
+00118,Sky Novak,sky.novak@example.org,A/B Craft Supply,CZ,2026-03-30,Pro
