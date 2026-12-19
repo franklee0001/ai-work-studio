@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 그림책 8쪽 내내 같은 주인공 유지한 방법 — AI 업무 작업실</title>
+<meta name="description" content="8쪽짜리 AI 그림책 「하루와 콩이」를 만들며 모든 페이지에 같은 주인공을 유지한 과정과 실제 프롬프트, 시행착오를 정리했어요.">
+<meta property="og:title" content="AI 그림책 8쪽 내내 같은 주인공 유지한 방법"><meta property="og:description" content="8쪽짜리 AI 그림책 「하루와 콩이」를 만들며 모든 페이지에 같은 주인공을 유지한 과정과 실제 프롬프트, 시행착오를 정리했어요.">
+<link rel="alternate" hreflang="en" href="../en/posts/ai-picture-book-same-character.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/ai-picture-book-same-character.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>AI 그림책 8쪽 내내 같은 주인공 유지한 방법</h1><blockquote>8쪽짜리 AI 그림책 「하루와 콩이」를 만들며 모든 페이지에 같은 주인공을 유지한 과정과 실제 프롬프트, 시행착오를 정리했어요.</blockquote>
+<p>AI로 그림 한 장을 만드는 일은 어렵지 않아요. 하지만 그림책 한 권 내내 같은 주인공이 나오게 하는 일은 훨씬 까다로워요. 조금만 조건이 달라져도 얼굴이나 옷차림이 쉽게 바뀌기 때문이에요.</p>
+<p>이번 글에서는 8쪽짜리 AI 그림책 「하루와 콩이」를 만들며 주인공과 공룡 모습을 일관되게 유지한 과정을 정리했어요. 이 책의 그림과 글은 모두 AI로 만들었어요. 여섯 살 한국 아이 '하루'는 글로만 만든 가상 캐릭터예요. 실제 아이를 모델로 삼지 않았고, 아이 사진도 전혀 쓰지 않았어요. 실제 작업에 쓴 프롬프트와 결과 이미지를 그대로 보여드릴게요.</p>
+<h2>1단계: 캐릭터 시트부터 만들기</h2>
+<p>본문 장면을 바로 그리지 않고, 캐릭터 시트부터 먼저 만들었어요. 단순한 크림색 배경에 주인공이 정면을 보고 서 있는 전신 그림을 만들어 두면, 뒤쪽 페이지에서 계속 기준으로 삼기 좋아요.</p>
+<p>프롬프트는 영어로 작성해 사용했어요. 캐릭터 시트에 실제로 넣은 문장은 아래와 같아요.</p>
+<pre class="code wrap"><code>Children's picture book illustration, soft warm gouache style. Character sheet of one original 6-year-old Korean girl named Haru: short black bob hair with straight bangs, round cheeks, yellow raincoat, red rain boots, holding a small green toy dinosaur. Show her front view, smiling, full body, plain cream background. No text.</code></pre>
+<figure class="shot"><img src="../assets/img/ai-photo/haru-sheet.jpg" alt="노란 우비와 빨간 장화를 신고 초록 공룡 인형을 든 하루 캐릭터 시트" loading="lazy" width="800" height="800"><figcaption>노란 우비와 빨간 장화를 신고 초록 공룡 인형을 든 하루 캐릭터 시트</figcaption></figure>
+<h2>2단계: 편집 모드에서 기준 이미지와 고정 문장 쓰기</h2>
+<p>본문 페이지는 새로 생성하지 않고 모두 편집 모드에서 만들었어요. 이때 기준 이미지로 두 장을 함께 넣었어요. 1단계에서 만든 캐릭터 시트와, 공룡 모습이 이미 나온 앞 페이지 한 장이에요.</p>
+<p>그리고 매 페이지마다 똑같은 기본 문장을 반복해 적었어요. 그림체와 하루의 얼굴, 옷차림, 공룡의 특징, 가로 4:3 비율, 글자가 들어갈 상단 여백 조건을 한 번에 고정하기 위해서예요.</p>
+<pre class="code wrap"><code>Picture book page illustration in exactly the same soft watercolor-gouache style as the reference images. The exact same girl Haru (identical face, short black bob with bangs, yellow raincoat, red rain boots) and the exact same cute green dinosaur (round snout, small back spikes, dark spots, rosy cheeks) as in the references. Wide landscape 4:3, calm soft area at top for text, no text, no letters in image.</code></pre>
+<p>그다음에는 페이지마다 바뀌는 장면 설명 한 줄만 덧붙였어요. 예를 들어 3쪽 물웅덩이 장면에서는 아래 문장을 이어 적었어요.</p>
+<pre class="code wrap"><code>Scene: in the rainy park, Haru and the small baby dinosaur (knee-high) jump together into a big puddle, water splashing, both laughing.</code></pre>
+<figure class="shot"><img src="../assets/img/ai-photo/haru-p4.jpg" alt="비 오는 공원 물웅덩이에서 하루와 아기 공룡이 함께 뛰는 3쪽 그림" loading="lazy" width="800" height="800"><figcaption>비 오는 공원 물웅덩이에서 하루와 아기 공룡이 함께 뛰는 3쪽 그림</figcaption></figure>
+<h2>표지부터 8쪽까지 유지된 모습</h2>
+<p>이렇게 작업하니 표지와 본문 8쪽 내내 하루의 얼굴, 일자 앞머리 단발, 노란 우비, 빨간 장화가 잘 유지되었어요. 초록 공룡의 생김새도 크게 달라지지 않았어요. 위쪽에 차분한 빈 공간을 달라고 적어 둔 덕분에 글 상자를 놓을 자리도 자연스럽게 남았어요.</p>
+<p>공룡이 크게 자라는 4쪽 장면에서도 주인공 둘의 특징이 그대로 이어졌어요.</p>
+<figure class="shot"><img src="../assets/img/ai-photo/haru-p5.jpg" alt="하루 옆에서 초록 공룡이 크게 자란 4쪽 그림" loading="lazy" width="800" height="800"><figcaption>하루 옆에서 초록 공룡이 크게 자란 4쪽 그림</figcaption></figure>
+<p>노을 진 마을 위를 날아가는 5쪽처럼 배경이 넓게 바뀌어도 같은 그림체와 캐릭터로 보였어요.</p>
+<figure class="shot"><img src="../assets/img/ai-photo/haru-p2.jpg" alt="노을 진 마을 위를 공룡과 함께 나는 5쪽 그림" loading="lazy" width="800" height="800"><figcaption>노을 진 마을 위를 공룡과 함께 나는 5쪽 그림</figcaption></figure>
+<p>마지막 8쪽에서 나란히 잠든 장면까지 색감과 분위기가 자연스럽게 이어졌어요.</p>
+<figure class="shot"><img src="../assets/img/ai-photo/haru-p8.jpg" alt="초록 공룡과 함께 잠든 하루의 8쪽 그림" loading="lazy" width="800" height="800"><figcaption>초록 공룡과 함께 잠든 하루의 8쪽 그림</figcaption></figure>
+<h2>작업하며 고친 부분</h2>
+<p>모든 장면이 초안 글대로 한 번에 나오지는 않았어요. 1쪽에서는 원래 덤불 아래에서 알을 찾는 내용이었어요. 그런데 모델이 알을 물웅덩이 안에 그려 버렸어요. 그림 자체는 마음에 들었기 때문에 이미지를 다시 뽑지 않고, 그림에 맞게 이야기 문장을 고쳤어요.</p>
+<figure class="shot"><img src="../assets/img/ai-photo/haru-p1.jpg" alt="물웅덩이 안에서 알을 발견한 하루의 1쪽 그림" loading="lazy" width="800" height="800"><figcaption>물웅덩이 안에서 알을 발견한 하루의 1쪽 그림</figcaption></figure>
+<p>7쪽에서는 그림을 한 장 더 만들어야 했어요. 공룡이 작아지는 순간과 하루가 손에 올려 안는 순간은 서로 다른 장면이라 한 장에 담기 어려웠기 때문이에요.</p>
+<h2>글 작업, 책 편집, 그리고 걸린 시간</h2>
+<p>이야기 글은 AI로 초안을 만든 뒤 다듬었어요. 한국어판과 영어판으로 각각 한 권씩 정리했어요.</p>
+<p>책 편집은 HTML 페이지로 구성해 A5 가로형 PDF로 만들었어요. 표지, 본문 8쪽, 마지막 장으로 이루어져 있어요. 각 페이지 위쪽의 차분한 여백에는 모서리가 둥근 흰색 상자를 올려 글을 넣었어요.</p>
+<figure class="shot"><img src="../assets/img/ai-photo/haru-cover.jpg" alt="AI 그림책 하루와 콩이 표지 그림" loading="lazy" width="800" height="800"><figcaption>AI 그림책 하루와 콩이 표지 그림</figcaption></figure>
+<p>이미지는 Google Gemini 이미지 모델(Nano Banana 계열)로 만들었어요. 한 장당 보통 40초에서 55초 정도 걸렸어요. 다만 한 세션에서 8~14장쯤 만들고 나면 일시적인 할당량 오류(HTTP 429)가 발생했어요. 그래서 몇 시간을 기다린 뒤에 남은 그림을 이어서 만들었어요.</p>
+<h2>직접 해 보며 정리한 팁</h2>
+<ul><li>장면 그림보다 캐릭터 시트를 먼저 만들어요.</li><li>캐릭터와 그림체를 설명하는 기본 문장은 매 페이지 똑같이 반복해요.</li><li>기준 이미지로 캐릭터 시트와 앞 페이지 한 장을 함께 넣어요.</li><li>글자가 들어갈 자리에 차분한 빈 공간을 미리 요청해요.</li><li>그림 안에 글자나 문자가 생기지 않도록 분명하게 막아요.</li><li>완성한 페이지는 나란히 놓고 보며 달라진 곳이 없는지 확인해요.</li><li>그림이 좋은데 글 내용과 조금 다를 때는 다시 뽑기보다 문장을 맞추는 방법도 좋아요.</li></ul>
+<h2>아이 사진 없이 만드는 맞춤 그림책</h2>
+<p>맞춤 AI 그림책을 만들 때 아이 사진을 올릴 필요는 없어요. 이름, 머리 모양, 좋아하는 옷과 소품처럼 짧은 글 설명만으로도 새로운 캐릭터를 충분히 만들 수 있어요.</p>
+<p>AI 업무 작업실은 짧은 글 설명을 바탕으로 맞춤 AI 그림책을 만들어요.</p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>

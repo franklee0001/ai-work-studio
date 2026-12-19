@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping One Character Consistent in an 8-Page AI Picture Book — AI Work Studio</title>
+<meta name="description" content="How we kept the same original character across every page of our 8-page AI picture book &quot;Haru and Kongi&quot;, with our real prompts, images, and fixes.">
+<meta property="og:title" content="Keeping One Character Consistent in an 8-Page AI Picture Book"><meta property="og:description" content="How we kept the same original character across every page of our 8-page AI picture book &quot;Haru and Kongi&quot;, with our real prompts, images, and fixes.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-picture-book-same-character.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-picture-book-same-character.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Keeping One Character Consistent in an 8-Page AI Picture Book</h1><blockquote>How we kept the same original character across every page of our 8-page AI picture book &quot;Haru and Kongi&quot;, with our real prompts, images, and fixes.</blockquote>
+<p>Making one AI illustration is simple. Keeping the same face, hair, and outfit across a full picture book is much harder. When we created our 8-page AI picture book, "Haru and Kongi", our main goal was visual consistency from the cover to the last page.</p>
+<p>Everything in this book is AI-made. Haru is an original character built from text prompts alone, with no real child modeled and no child photo used. Here is the workflow we used, with our real prompts and images.</p>
+<h2>Step 1: Start with a character sheet</h2>
+<p>Before illustrating any scenes, we made a character sheet first. Placing Haru on a plain cream background gave us a clean reference image to reuse on every page that followed.</p>
+<pre class="code wrap"><code>Children's picture book illustration, soft warm gouache style. Character sheet of one original 6-year-old Korean girl named Haru: short black bob hair with straight bangs, round cheeks, yellow raincoat, red rain boots, holding a small green toy dinosaur. Show her front view, smiling, full body, plain cream background. No text.</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/haru-sheet.jpg" alt="Character sheet of Haru in a yellow raincoat and red boots" loading="lazy" width="800" height="800"><figcaption>Character sheet of Haru in a yellow raincoat and red boots</figcaption></figure>
+<h2>Step 2: Generate each page in editing mode</h2>
+<p>Rather than starting from scratch on each page, we generated every scene in editing mode. Each request included two reference images: the character sheet, plus one earlier page that already showed the green dinosaur.</p>
+<p>We also repeated the exact same base sentence on every page to hold the style, character features, aspect ratio, and layout space steady:</p>
+<pre class="code wrap"><code>Picture book page illustration in exactly the same soft watercolor-gouache style as the reference images. The exact same girl Haru (identical face, short black bob with bangs, yellow raincoat, red rain boots) and the exact same cute green dinosaur (round snout, small back spikes, dark spots, rosy cheeks) as in the references. Wide landscape 4:3, calm soft area at top for text, no text, no letters in image.</code></pre>
+<p>Then we changed only the scene line for each page. For page 3, we added this scene prompt:</p>
+<pre class="code wrap"><code>Scene: in the rainy park, Haru and the small baby dinosaur (knee-high) jump together into a big puddle, water splashing, both laughing.</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/haru-p4.jpg" alt="Page 3 showing Haru and the baby dinosaur jumping in a puddle" loading="lazy" width="800" height="800"><figcaption>Page 3 showing Haru and the baby dinosaur jumping in a puddle</figcaption></figure>
+<h2>How the pages held together</h2>
+<p>Across all 8 pages and the cover, Haru's face, short black bob, yellow raincoat, and red boots stayed consistent, and the dinosaur kept the same recognizable look as it changed size. Asking for a calm area at the top also left clean room for a text box.</p>
+<figure class="shot"><img src="../../assets/img/ai-photo/haru-p5.jpg" alt="Page 4 where the green dinosaur grows large beside Haru" loading="lazy" width="800" height="800"><figcaption>Page 4 where the green dinosaur grows large beside Haru</figcaption></figure>
+<p>Even when the setting shifted to a wide sunset sky over town, the shared references kept both characters in the same soft illustration style.</p>
+<figure class="shot"><img src="../../assets/img/ai-photo/haru-p2.jpg" alt="Page 5 showing Haru flying on the dinosaur over town at sunset" loading="lazy" width="800" height="800"><figcaption>Page 5 showing Haru flying on the dinosaur over town at sunset</figcaption></figure>
+<p>By the quiet closing scene on page 8, both characters and the warm color palette still matched the rest of the book.</p>
+<figure class="shot"><img src="../../assets/img/ai-photo/haru-p8.jpg" alt="Page 8 showing Haru asleep with the green dinosaur" loading="lazy" width="800" height="800"><figcaption>Page 8 showing Haru asleep with the green dinosaur</figcaption></figure>
+<h2>What we had to fix</h2>
+<p>Not every page followed the draft script word for word. On page 1, the story said Haru found the egg "under a bush", but the model placed the egg in a puddle instead. Because the picture worked well, we changed the story sentence to match the image rather than regenerating it.</p>
+<figure class="shot"><img src="../../assets/img/ai-photo/haru-p1.jpg" alt="Page 1 showing Haru finding the egg in a puddle" loading="lazy" width="800" height="800"><figcaption>Page 1 showing Haru finding the egg in a puddle</figcaption></figure>
+<p>Page 7 also needed one extra image. The dinosaur shrinking and Haru holding it in her hands were two separate moments, so splitting them read much more clearly than forcing both into one picture.</p>
+<h2>Text, layout, and model limits</h2>
+<p>The story text was drafted by an AI and then edited into one Korean edition and one English edition. For the final layout, we built an A5 landscape PDF—cover, 8 story pages, and an end page—from an HTML page. Each block of text sits inside a rounded white box over the top of the picture.</p>
+<figure class="shot"><img src="../../assets/img/ai-photo/haru-cover.jpg" alt="Cover illustration for Haru and Kongi" loading="lazy" width="800" height="800"><figcaption>Cover illustration for Haru and Kongi</figcaption></figure>
+<p>Using Google Gemini's image model (Nano Banana family), each image took about 40 to 55 seconds. After about 8 to 14 images in one session, the service returned a temporary quota error (HTTP 429), and we had to wait several hours before finishing the remaining pages.</p>
+<h2>Practical tips from this project</h2>
+<ul><li>Make the character sheet first before illustrating any scenes.</li><li>Repeat the exact same character and style sentence on every page.</li><li>Pass the character sheet plus one earlier page as references.</li><li>Ask for calm empty space where the text will sit.</li><li>Forbid text and letters inside the generated images.</li><li>Check every page side by side to catch visual drift early.</li><li>Adjust the story words when a picture is good but slightly off from the draft.</li></ul>
+<h2>Custom characters without child photos</h2>
+<p>Custom AI picture books do not require a child's photo. A short written description—such as a name, hairstyle, favorite clothes, and favorite things—is enough to create an original character from text alone.</p>
+<p>AI Work Studio makes custom AI picture books from a written description.</p>
+<p><a class="btn primary" href="../#book" style="margin-top:18px">See the ebook and tools</a></p>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>
