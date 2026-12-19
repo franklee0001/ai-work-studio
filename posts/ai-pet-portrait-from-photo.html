@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>반려동물 사진 한 장으로 AI 일러스트와 5초 회전 영상 만들기 — AI 업무 작업실</title>
-<meta name="description" content="AI로 만든 강아지 사진 한 장을 수채화와 3D 피규어 그림, 5초 회전 영상으로 바꾼 실제 테스트 결과와 한계를 정리했어요.">
-<meta property="og:title" content="반려동물 사진 한 장으로 AI 일러스트와 5초 회전 영상 만들기"><meta property="og:description" content="AI로 만든 강아지 사진 한 장을 수채화와 3D 피규어 그림, 5초 회전 영상으로 바꾼 실제 테스트 결과와 한계를 정리했어요.">
+<meta name="description" content="AI로 만든 강아지 사진 한 장을 수채화·3D 피규어·그림동화·색연필 네 가지 그림과 5초 회전 영상으로 바꾼 실제 테스트 결과와 한계를 정리했어요.">
+<meta property="og:title" content="반려동물 사진 한 장으로 AI 일러스트와 5초 회전 영상 만들기"><meta property="og:description" content="AI로 만든 강아지 사진 한 장을 수채화·3D 피규어·그림동화·색연필 네 가지 그림과 5초 회전 영상으로 바꾼 실제 테스트 결과와 한계를 정리했어요.">
 <link rel="alternate" hreflang="en" href="../en/posts/ai-pet-portrait-from-photo.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/ai-pet-portrait-from-photo.html">EN</a></nav></div></header>
-<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>반려동물 사진 한 장으로 AI 일러스트와 5초 회전 영상 만들기</h1><blockquote>AI로 만든 강아지 사진 한 장을 수채화와 3D 피규어 그림, 5초 회전 영상으로 바꾼 실제 테스트 결과와 한계를 정리했어요.</blockquote>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>반려동물 사진 한 장으로 AI 일러스트와 5초 회전 영상 만들기</h1><blockquote>AI로 만든 강아지 사진 한 장을 수채화·3D 피규어·그림동화·색연필 네 가지 그림과 5초 회전 영상으로 바꾼 실제 테스트 결과와 한계를 정리했어요.</blockquote>
 <h2>실제 반려동물이 아닌 AI 테스트 사진으로 시작했어요</h2>
 <p>이 글에 나오는 사진과 그림, 영상은 모두 AI로 만들었어요. 실제 반려동물은 쓰지 않았어요. 처음부터 끝까지 솔직하게 보여 드리기 위해 시작 사진부터 AI로 먼저 생성했어요.</p>
 <p>거실 소파에 앉아 있는 크림색 포메라니안 사진이에요. 아래 프롬프트로 만들었어요.</p>
 <pre class="code wrap"><code>Realistic smartphone photo of a cute fluffy cream-colored Pomeranian dog sitting on a living room sofa, looking at the camera, natural indoor light, square</code></pre>
 <figure class="shot"><img src="../assets/img/ai-photo/dog-photo.jpg" alt="거실 소파에 앉아 카메라를 바라보는 크림색 포메라니안 AI 생성 사진" loading="lazy" width="800" height="800"><figcaption>거실 소파에 앉아 카메라를 바라보는 크림색 포메라니안 AI 생성 사진</figcaption></figure>
-<p>이 사진 한 장을 두 가지 일러스트 스타일로 바꾸고, 5초짜리 회전 영상까지 이어서 시험해 보았어요. 실제 결과와 아쉬운 점을 그대로 적어 볼게요.</p>
+<p>이 사진 한 장을 네 가지 일러스트 스타일로 바꾸고, 5초짜리 회전 영상까지 이어서 시험해 보았어요. 실제 결과와 아쉬운 점을 그대로 적어 볼게요.</p>
 <h2>사용한 모델과 이미지 제작 과정</h2>
 <p>일러스트 초상화는 Google Gemini의 이미지 모델(Nano Banana 계열) 편집 모드로 만들었어요. 원본 강아지 사진을 참고 이미지로 넣고, 원하는 스타일을 적은 프롬프트 하나를 함께 보내는 방식이에요.</p>
 <p>이미지 한 장을 만드는 데는 약 40초에서 55초 정도 걸렸어요. 결과물은 가로세로 1024×1024 픽셀 정사각형 크기로 나와요.</p>
@@ -28,6 +28,16 @@
 <pre class="code wrap"><code>Turn this exact dog into a cute 3D collectible figure toy render, same face, fur color and expression, standing on a small round pedestal, soft studio background, no text, square</code></pre>
 <figure class="shot"><img src="../assets/img/ai-photo/dog-3d.jpg" alt="작은 둥근 받침대 위에 서 있는 크림색 포메라니안 3D 피규어 스타일 AI 이미지" loading="lazy" width="800" height="800"><figcaption>작은 둥근 받침대 위에 서 있는 크림색 포메라니안 3D 피규어 스타일 AI 이미지</figcaption></figure>
 <p>머리와 눈이 크게 표현된 아기자기한 피규어 비율로 바뀌었어요. 그러면서도 크림색 털 색감과 표정은 유지되었어요. 작은 둥근 받침대 위에 서 있는 모습으로 나왔어요.</p>
+<h2>스타일 3: 그림동화 삽화</h2>
+<p>같은 원본 사진으로, 이번에는 따뜻한 그림동화 느낌의 과슈 삽화를 요청했어요.</p>
+<pre class="code wrap"><code>Turn this exact dog into a warm children's storybook illustration, soft gouache, keep the same face, cream fur color and expression, sitting in a cozy meadow with small flowers, no text, square</code></pre>
+<figure class="shot"><img src="../assets/img/ai-photo/dog-book.jpg" alt="꽃이 핀 들판에 앉아 있는 크림색 포메라니안 그림동화풍 AI 과슈 삽화" loading="lazy" width="800" height="800"><figcaption>꽃이 핀 들판에 앉아 있는 크림색 포메라니안 그림동화풍 AI 과슈 삽화</figcaption></figure>
+<p>얼굴과 크림색 털, 앉은 자세는 사진과 비슷하게 남았어요. 햇살 드는 들판과 데이지·미나리아재비 꽃, 나무는 원본에 없던 것으로 AI가 새로 그려 넣은 배경이에요.</p>
+<h2>스타일 4: 색연필 초상화</h2>
+<p>마지막은 크림색 종이에 손으로 그린 듯한 색연필 초상화예요.</p>
+<pre class="code wrap"><code>Turn this exact dog into a hand-drawn colored pencil portrait on textured cream paper, visible pencil strokes, keep the same face, cream fur color and expression, plain background, no text, square</code></pre>
+<figure class="shot"><img src="../assets/img/ai-photo/dog-pencil.jpg" alt="무늬 없는 크림색 종이 위의 크림색 포메라니안 AI 색연필 초상화" loading="lazy" width="800" height="800"><figcaption>무늬 없는 크림색 종이 위의 크림색 포메라니안 AI 색연필 초상화</figcaption></figure>
+<p>네 가지 중 원본 자세와 윤곽이 가장 가깝게 남았어요. 소파는 사라지고 빈 종이 배경이 되었으며, 발 아래 옅은 그림자와 털 결을 따라 가는 선이 들어갔어요.</p>
 <h2>보너스 테스트: 3D 피규어로 만든 5초 회전 영상</h2>
 <p>보너스로 3D 피규어 이미지를 5초짜리 회전 영상으로 만들어 보았어요. 저희가 가진 GPU PC에서 이미지를 영상으로 바꾸는 오픈소스 Wan 2.2 모델을 사용했어요.</p>
 <p>영상 테스트에서는 한계가 뚜렷하게 보였어요. 첫 시도에서는 피규어가 옆으로 돌기 시작하자 얼굴이 실제 강아지처럼 변해 버렸어요. 주둥이가 길어지고 눈도 작아졌어요.</p>

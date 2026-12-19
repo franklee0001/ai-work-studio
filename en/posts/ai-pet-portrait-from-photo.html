@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turning One Pet Photo Into AI Portraits and a Short Video — AI Work Studio</title>
-<meta name="description" content="Real test results turning one AI-made dog photo into watercolor and 3D figure portraits, plus a 5-second turntable video and honest limits.">
-<meta property="og:title" content="Turning One Pet Photo Into AI Portraits and a Short Video"><meta property="og:description" content="Real test results turning one AI-made dog photo into watercolor and 3D figure portraits, plus a 5-second turntable video and honest limits.">
+<meta name="description" content="Real test results turning one AI-made dog photo into four portrait styles (watercolor, 3D figure, storybook, colored pencil), plus a 5-second turntable video and honest limits.">
+<meta property="og:title" content="Turning One Pet Photo Into AI Portraits and a Short Video"><meta property="og:description" content="Real test results turning one AI-made dog photo into four portrait styles (watercolor, 3D figure, storybook, colored pencil), plus a 5-second turntable video and honest limits.">
 <link rel="alternate" hreflang="ko" href="../../posts/ai-pet-portrait-from-photo.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../../assets/site.css"></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-pet-portrait-from-photo.html">한국어</a></nav></div></header>
-<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Turning One Pet Photo Into AI Portraits and a Short Video</h1><blockquote>Real test results turning one AI-made dog photo into watercolor and 3D figure portraits, plus a 5-second turntable video and honest limits.</blockquote>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Turning One Pet Photo Into AI Portraits and a Short Video</h1><blockquote>Real test results turning one AI-made dog photo into four portrait styles (watercolor, 3D figure, storybook, colored pencil), plus a 5-second turntable video and honest limits.</blockquote>
 <h2>Starting With an AI-Made Test Photo</h2>
 <p>Everything in this post is AI-made, including the starting "pet photo." No real pet was used for this test. Before trying out portrait styles and a short video, we generated one square test photo of a cream-colored Pomeranian sitting on a sofa so we could show our real results from start to finish.</p>
 <pre class="code wrap"><code>Realistic smartphone photo of a cute fluffy cream-colored Pomeranian dog sitting on a living room sofa, looking at the camera, natural indoor light, square</code></pre>
@@ -25,6 +25,16 @@
 <pre class="code wrap"><code>Turn this exact dog into a cute 3D collectible figure toy render, same face, fur color and expression, standing on a small round pedestal, soft studio background, no text, square</code></pre>
 <figure class="shot"><img src="../../assets/img/ai-photo/dog-3d.jpg" alt="AI 3D collectible figure of the cream Pomeranian standing on a small round pedestal" loading="lazy" width="800" height="800"><figcaption>AI 3D collectible figure of the cream Pomeranian standing on a small round pedestal</figcaption></figure>
 <p>Here the model shifted the proportions into a chibi-like figure with a bigger head and bigger eyes, while keeping the same cream fur colors and expression. It placed the figure on a small round pedestal against a soft background.</p>
+<h2>Style 3: Storybook Illustration</h2>
+<p>We kept the same starting photo and asked for a warm children's-book look with soft gouache.</p>
+<pre class="code wrap"><code>Turn this exact dog into a warm children's storybook illustration, soft gouache, keep the same face, cream fur color and expression, sitting in a cozy meadow with small flowers, no text, square</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/dog-book.jpg" alt="AI storybook-style gouache illustration of the cream Pomeranian sitting in a flower meadow" loading="lazy" width="800" height="800"><figcaption>AI storybook-style gouache illustration of the cream Pomeranian sitting in a flower meadow</figcaption></figure>
+<p>The face, cream fur and sitting pose stayed close to the photo. The model invented the whole background: a sunlit meadow, daisies, buttercups and trees that were never in the original picture.</p>
+<h2>Style 4: Colored Pencil Portrait</h2>
+<p>The last style was a hand-drawn colored pencil look on cream paper.</p>
+<pre class="code wrap"><code>Turn this exact dog into a hand-drawn colored pencil portrait on textured cream paper, visible pencil strokes, keep the same face, cream fur color and expression, plain background, no text, square</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/dog-pencil.jpg" alt="AI colored pencil portrait of the cream Pomeranian on plain cream paper" loading="lazy" width="800" height="800"><figcaption>AI colored pencil portrait of the cream Pomeranian on plain cream paper</figcaption></figure>
+<p>This one stayed closest to the original pose and outline. The sofa was removed and replaced with plain paper, a light shadow under the paws, and fine strokes along the fur.</p>
 <h2>Bonus: A 5-Second Turntable Video</h2>
 <p>As a bonus test, we fed the 3D figure image into the open-source Wan 2.2 image-to-video model on our own GPU PC to build a 5-second turntable clip.</p>
 <p>Turning a still picture into a rotating video quickly exposed real limits. On our first try, as the figure turned sideways, the face shifted toward a real dog with a longer snout and smaller eyes. On our second try, we added a short instruction to hold the stylized proportions and keep the turn small:</p>
