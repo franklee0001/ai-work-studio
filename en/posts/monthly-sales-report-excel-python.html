@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Monthly Sales Report from Excel with Python (Pivot, Totals, % Change, Chart) — AI Work Studio</title>
+<meta name="description" content="Build a monthly sales report from Excel in Python with pivot totals, month-over-month change, a bar chart, and a sheet for bad rows.">
+<meta property="og:title" content="How to Make a Monthly Sales Report from Excel with Python (Pivot, Totals, % Change, Chart)"><meta property="og:description" content="Build a monthly sales report from Excel in Python with pivot totals, month-over-month change, a bar chart, and a sheet for bad rows.">
+<link rel="alternate" hreflang="ko" href="../../posts/monthly-sales-report-excel-python.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/monthly-sales-report-excel-python.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>How to Make a Monthly Sales Report from Excel with Python (Pivot, Totals, % Change, Chart)</h1><blockquote>Build a monthly sales report from Excel in Python with pivot totals, month-over-month change, a bar chart, and a sheet for bad rows.</blockquote>
+<p>Building the same monthly sales pivot in Excel takes time, and messy rows are easy to miss. This guide uses a 144-row sample file, <code>orders.xlsx</code>, with columns Order ID, Date, Client, Region, Product, Qty, Unit Price, and Amount.</p>
+<h2>1. Install and load the file</h2>
+<pre class="code"><code>pip install pandas openpyxl</code></pre>
+<p>Load <code>orders.xlsx</code> with <code>pandas</code> and check the row count:</p>
+<pre class="code"><code>import pandas as pd
+
+df = pd.read_excel("orders.xlsx")
+print(len(df), "rows")</code></pre>
+<h2>2. Catch broken amounts and dates</h2>
+<p>Summing <code>df["Amount"].sum()</code> fails right away because one Amount cell says <code>"TBD"</code>:</p>
+<pre class="code"><code>try:
+    print(df["Amount"].sum())
+except TypeError as e:
+    print("TypeError:", e)</code></pre>
+<p>Python raises <code>TypeError: unsupported operand type(s) for +: 'float' and 'str'</code>. The common fix, <code>pd.to_numeric(errors="coerce")</code>, returns 44,363.50 but silently skips the <code>"TBD"</code> row:</p>
+<pre class="code"><code>quiet = pd.to_numeric(df["Amount"], errors="coerce")
+print("sum:", round(quiet.sum(), 2), "| rows not counted:", int(quiet.isna().sum()))</code></pre>
+<p>It prints <code>rows not counted: 1</code>, which nobody notices. Dates fail quietly too: one cell says <code>"unknown"</code> and one says <code>"2026-02-30"</code> (February 30 does not exist). <code>pd.to_datetime(errors="coerce")</code> turns both into <code>NaT</code> blanks, and a monthly pivot silently drops those rows.</p>
+<p>Set problem rows aside for a <code>"Needs check"</code> sheet instead:</p>
+<pre class="code"><code>df["Amount_num"] = pd.to_numeric(df["Amount"], errors="coerce")
+df["Date_parsed"] = pd.to_datetime(df["Date"], errors="coerce")
+bad = df[df["Amount_num"].isna() | df["Date_parsed"].isna()]
+good = df.drop(bad.index).copy()
+print(len(good), "good rows,", len(bad), "rows to check")
+print(bad[["Order ID", "Date", "Amount"]].to_string(index=False))</code></pre>
+<p>That yields 141 good rows and 3 rows to check: SO-1031 (date <code>"unknown"</code>, amount 145), SO-1061 (date 2026-02-30, amount 55.5), and SO-1091 (amount <code>"TBD"</code>).</p>
+<h2>3. Clean regions and build the pivot</h2>
+<p>Strip spaces, apply title case, and replace blank regions with <code>"(blank)"</code> so <code>"east"</code> and <code>"East"</code> become one column. Then pull out each order's month:</p>
+<pre class="code"><code>good["Region"] = good["Region"].astype("string").str.strip().str.title().fillna("(blank)")
+good["Month"] = good["Date_parsed"].dt.to_period("M").astype(str)</code></pre>
+<p>Build the pivot table with a Total row and column:</p>
+<pre class="code"><code>report = good.pivot_table(index="Month", columns="Region", values="Amount_num",
+                          aggfunc="sum", fill_value=0)
+report["Total"] = report.sum(axis=1)
+report.loc["Total"] = report.sum()
+print(report.round(2).to_string())</code></pre>
+<p>The result covers 12 months (2026-01 to 2026-12) by 6 regions (<code>(blank)</code>, East, North, Online, South, West). Grand total is 44,163.00, with 2026-11 highest at 5,541.00 and 2026-10 lowest at 2,303.00.</p>
+<h2>4. Add month-over-month percent change</h2>
+<p>Drop the Total row and compute monthly percentage change:</p>
+<pre class="code"><code>monthly = report.drop(index="Total")["Total"]
+change = (monthly.pct_change() * 100).round(1)
+print(change.to_string())</code></pre>
+<p>The first month is blank because there is nothing to compare against. In this file, 2026-11 is +140.6% vs October, and 2026-12 is -42.8%.</p>
+<h2>5. Export to Excel and add a bar chart</h2>
+<p>Write all three tables to <code>monthly_report.xlsx</code>:</p>
+<pre class="code"><code>with pd.ExcelWriter("monthly_report.xlsx") as writer:
+    report.round(2).to_excel(writer, sheet_name="Report")
+    change.rename("Change vs last month (%)").to_excel(writer, sheet_name="Change")
+    bad.drop(columns=["Amount_num", "Date_parsed"]).to_excel(writer, sheet_name="Needs check", index=False)</code></pre>
+<p>Use <code>openpyxl</code> to place a bar chart of monthly totals at cell J2 of the Report sheet:</p>
+<pre class="code"><code>from openpyxl import load_workbook
+from openpyxl.chart import BarChart, Reference
+
+wb = load_workbook("monthly_report.xlsx")
+ws = wb["Report"]
+months = ws.max_row - 1          # last row is the Total row
+total_col = ws.max_column        # last column is Total
+chart = BarChart()
+chart.title = "Sales by month"
+chart.add_data(Reference(ws, min_col=total_col, min_row=1, max_row=months), titles_from_data=True)
+chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=months))
+ws.add_chart(chart, "J2")
+wb.save("monthly_report.xlsx")</code></pre>
+<h2>6. Check rows and totals</h2>
+<p>Reconcile the report against the source file:</p>
+<pre class="code"><code>report_total = report.loc["Total", "Total"]
+set_aside = bad["Amount_num"].sum()
+source_total = df["Amount_num"].sum()
+print(f"{len(df)} rows = {len(good)} in report + {len(bad)} to check")
+print(f"{source_total:.2f} readable = {report_total:.2f} in report + {set_aside:.2f} set aside")
+assert len(good) + len(bad) == len(df)
+assert abs(report_total + set_aside - source_total) &lt; 0.01</code></pre>
+<p>This prints <code>144 rows = 141 in report + 3 to check</code> and <code>44363.50 readable = 44163.00 in report + 200.50 set aside</code>. That 200.50 is the two bad-date rows (145 + 55.5). Compared with a plain column sum, the report looks 200.50 short; this check line shows where that money went.</p>
+<h2>7. Complete script</h2>
+<p>Run everything as one script. To use it on your own file, change SOURCE (the file name) and DATE_COL, AMOUNT_COL and GROUP_COL (the column names) at the top. On the sample, setting GROUP_COL to "Product" gave the same totals. If you group by a name column such as Client, delete <code>.str.title()</code> first, because it can change "McKay" to "Mckay".</p>
+<pre class="code"><code>from pathlib import Path
+import pandas as pd
+from openpyxl import load_workbook
+from openpyxl.chart import BarChart, Reference
+
+SOURCE = "orders.xlsx"
+DATE_COL, AMOUNT_COL, GROUP_COL = "Date", "Amount", "Region"
+
+df = pd.read_excel(SOURCE)
+df["_amount"] = pd.to_numeric(df[AMOUNT_COL], errors="coerce")
+df["_date"] = pd.to_datetime(df[DATE_COL], errors="coerce")
+bad = df[df["_amount"].isna() | df["_date"].isna()]
+good = df.drop(bad.index).copy()
+
+good[GROUP_COL] = good[GROUP_COL].astype("string").str.strip().str.title().fillna("(blank)")
+good["Month"] = good["_date"].dt.to_period("M").astype(str)
+
+report = good.pivot_table(index="Month", columns=GROUP_COL, values="_amount",
+                          aggfunc="sum", fill_value=0)
+report["Total"] = report.sum(axis=1)
+report.loc["Total"] = report.sum()
+change = (report.drop(index="Total")["Total"].pct_change() * 100).round(1)
+
+out = Path(SOURCE).with_name(Path(SOURCE).stem + "_monthly_report.xlsx")
+with pd.ExcelWriter(out) as writer:
+    report.round(2).to_excel(writer, sheet_name="Report")
+    change.rename("Change vs last month (%)").to_excel(writer, sheet_name="Change")
+    bad.drop(columns=["_amount", "_date"]).to_excel(writer, sheet_name="Needs check", index=False)
+
+wb = load_workbook(out)
+ws = wb["Report"]
+chart = BarChart()
+chart.title = "Sales by month"
+chart.add_data(Reference(ws, min_col=ws.max_column, min_row=1, max_row=ws.max_row - 1), titles_from_data=True)
+chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=ws.max_row - 1))
+ws.add_chart(chart, "J2")
+wb.save(out)
+
+report_total, set_aside = report.loc["Total", "Total"], bad["_amount"].sum()
+print(f"{len(df)} rows = {len(good)} in report + {len(bad)} to check")
+print(f"{df['_amount'].sum():.2f} readable = {report_total:.2f} in report + {set_aside:.2f} set aside -&gt; {out}")
+assert len(good) + len(bad) == len(df)
+assert abs(report_total + set_aside - df["_amount"].sum()) &lt; 0.01</code></pre>
+<h2>What this does not cover</h2>
+<p>This script was not tested on <code>.xls</code> files. The chart was checked by opening the file in LibreOffice, not Microsoft Excel. Money is summed as plain numbers, with no currency conversion.</p>
+<p><em>This guide was written with help from AI tools. Every code block was run on a 144-row sample order file before publishing.</em></p>
+<p><a class="btn primary" href="../#book" style="margin-top:18px">See the ebook and tools</a></p>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

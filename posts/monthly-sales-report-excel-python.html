@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬으로 엑셀 월별 매출 보고서 만들기: 피벗, 합계, 증감률, 차트 — AI 업무 작업실</title>
+<meta name="description" content="pandas와 openpyxl로 엑셀 주문 파일에서 문제 행을 분리하고 월별 피벗, 전월 대비 증감률, 막대 차트가 담긴 보고서를 만드는 방법을 설명합니다.">
+<meta property="og:title" content="파이썬으로 엑셀 월별 매출 보고서 만들기: 피벗, 합계, 증감률, 차트"><meta property="og:description" content="pandas와 openpyxl로 엑셀 주문 파일에서 문제 행을 분리하고 월별 피벗, 전월 대비 증감률, 막대 차트가 담긴 보고서를 만드는 방법을 설명합니다.">
+<link rel="alternate" hreflang="en" href="../en/posts/monthly-sales-report-excel-python.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/monthly-sales-report-excel-python.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>파이썬으로 엑셀 월별 매출 보고서 만들기: 피벗, 합계, 증감률, 차트</h1><blockquote>pandas와 openpyxl로 엑셀 주문 파일에서 문제 행을 분리하고 월별 피벗, 전월 대비 증감률, 막대 차트가 담긴 보고서를 만드는 방법을 설명합니다.</blockquote>
+<p>매달 엑셀에서 피벗 테이블을 만들고 합계와 전월 대비 증감률을 계산한 뒤 차트를 붙이는 일은 반복적입니다. 파이썬을 쓰면 같은 흐름을 코드로 재사용할 수 있고, 계산에서 빠지는 이상 행도 따로 모아 확인할 수 있습니다.</p>
+<h2>1. 라이브러리 설치하고 파일 불러오기</h2>
+<p>먼저 엑셀 읽기·쓰기와 차트 생성에 필요한 라이브러리를 설치합니다.</p>
+<pre class="code"><code>pip install pandas openpyxl</code></pre>
+<p>이 글에서는 <code>Order ID</code>, <code>Date</code>, <code>Client</code>, <code>Region</code>, <code>Product</code>, <code>Qty</code>, <code>Unit Price</code>, <code>Amount</code> 열이 들어 있는 144행 예시 파일 <code>orders.xlsx</code>를 사용합니다. 파일을 불러와 행 수를 확인합니다.</p>
+<pre class="code"><code>import pandas as pd
+
+df = pd.read_excel("orders.xlsx")
+print(len(df), "rows")</code></pre>
+<h2>2. 단순 합계가 실패하거나 조용히 빠지는 이유</h2>
+<p>바로 <code>Amount</code> 열의 합계를 구하면 오류가 납니다. 금액 셀 중 하나에 <code>"TBD"</code>라는 문자가 들어 있어 <code>TypeError: unsupported operand type(s) for +: 'float' and 'str'</code>가 발생합니다.</p>
+<pre class="code"><code>try:
+    print(df["Amount"].sum())
+except TypeError as e:
+    print("TypeError:", e)</code></pre>
+<p>이때 흔히 쓰는 해결책은 <code>pd.to_numeric(..., errors="coerce")</code>입니다. 합계는 <code>44,363.50</code>으로 계산되지만 <code>"TBD"</code> 행은 빈 값으로 바뀌어 조용히 제외됩니다. 출력된 <code>rows not counted: 1</code>을 일부러 확인하지 않으면 누락 사실을 알아채기 어렵습니다.</p>
+<pre class="code"><code>quiet = pd.to_numeric(df["Amount"], errors="coerce")
+print("sum:", round(quiet.sum(), 2), "| rows not counted:", int(quiet.isna().sum()))</code></pre>
+<h2>3. 문제 행을 따로 빼 두기</h2>
+<p>날짜 열에도 같은 문제가 있습니다. 예시 파일에는 <code>"unknown"</code>과 존재하지 않는 날짜인 <code>"2026-02-30"</code>이 들어 있습니다. <code>pd.to_datetime(errors="coerce")</code>를 쓰면 이 값들이 빈 값(<code>NaT</code>)이 되고, 월별 피벗을 만들 때 해당 행이 조용히 빠집니다.</p>
+<p>문제가 있는 행은 버리지 말고 따로 분리해 두어야 합니다. 아래 코드를 실행하면 정상 행 141개와 확인이 필요한 행 3개로 나뉩니다. 확인 대상은 <code>SO-1031</code>(날짜 <code>"unknown"</code>, 금액 <code>145</code>), <code>SO-1061</code>(날짜 <code>2026-02-30</code>, 금액 <code>55.5</code>), <code>SO-1091</code>(금액 <code>"TBD"</code>)입니다.</p>
+<pre class="code"><code>df["Amount_num"] = pd.to_numeric(df["Amount"], errors="coerce")
+df["Date_parsed"] = pd.to_datetime(df["Date"], errors="coerce")
+bad = df[df["Amount_num"].isna() | df["Date_parsed"].isna()]
+good = df.drop(bad.index).copy()
+print(len(good), "good rows,", len(bad), "rows to check")
+print(bad[["Order ID", "Date", "Amount"]].to_string(index=False))</code></pre>
+<h2>4. 지역 이름 정리하고 월별 피벗 만들기</h2>
+<p><code>Region</code> 열의 앞뒤 공백을 없애고 첫 글자만 대문자로 맞추면 <code>"east"</code>와 <code>"East"</code>가 같은 열로 합쳐집니다. 비어 있는 값은 <code>"(blank)"</code>로 채우고, 날짜에서 연·월 문자열을 만듭니다.</p>
+<pre class="code"><code>good["Region"] = good["Region"].astype("string").str.strip().str.title().fillna("(blank)")
+good["Month"] = good["Date_parsed"].dt.to_period("M").astype(str)</code></pre>
+<p>이제 월별·지역별 피벗 테이블을 만들고 <code>Total</code> 열과 <code>Total</code> 행을 추가합니다.</p>
+<pre class="code"><code>report = good.pivot_table(index="Month", columns="Region", values="Amount_num",
+                          aggfunc="sum", fill_value=0)
+report["Total"] = report.sum(axis=1)
+report.loc["Total"] = report.sum()
+print(report.round(2).to_string())</code></pre>
+<p>결과 표는 <code>2026-01</code>부터 <code>2026-12</code>까지 12개월과 <code>(blank)</code>, <code>East</code>, <code>North</code>, <code>Online</code>, <code>South</code>, <code>West</code> 6개 지역, 그리고 <code>Total</code> 행·열로 구성됩니다. 총합계는 <code>44,163.00</code>입니다. 매출이 가장 높은 달은 <code>2026-11</code>(<code>5,541.00</code>), 가장 낮은 달은 <code>2026-10</code>(<code>2,303.00</code>)입니다.</p>
+<h2>5. 전월 대비 증감률 계산하기</h2>
+<p><code>Total</code> 행을 제외한 월별 합계로 전월 대비 증감률(%)을 구합니다.</p>
+<pre class="code"><code>monthly = report.drop(index="Total")["Total"]
+change = (monthly.pct_change() * 100).round(1)
+print(change.to_string())</code></pre>
+<p>첫 달은 비교할 이전 달이 없어 비어 있습니다. <code>2026-11</code>은 10월 대비 <code>+140.6%</code> 올랐고, <code>2026-12</code>는 <code>-42.8%</code> 내렸습니다.</p>
+<h2>6. 엑셀로 저장하고 막대 차트 넣기</h2>
+<p>피벗 표는 <code>Report</code> 시트, 증감률은 <code>Change</code> 시트, 따로 빼 둔 3행은 <code>Needs check</code> 시트에 저장합니다.</p>
+<pre class="code"><code>with pd.ExcelWriter("monthly_report.xlsx") as writer:
+    report.round(2).to_excel(writer, sheet_name="Report")
+    change.rename("Change vs last month (%)").to_excel(writer, sheet_name="Change")
+    bad.drop(columns=["Amount_num", "Date_parsed"]).to_excel(writer, sheet_name="Needs check", index=False)</code></pre>
+<p>저장한 파일을 <code>openpyxl</code>로 다시 열어 월별 합계 막대 차트를 <code>Report</code> 시트의 <code>J2</code> 셀에 추가합니다.</p>
+<pre class="code"><code>from openpyxl import load_workbook
+from openpyxl.chart import BarChart, Reference
+
+wb = load_workbook("monthly_report.xlsx")
+ws = wb["Report"]
+months = ws.max_row - 1          # last row is the Total row
+total_col = ws.max_column        # last column is Total
+chart = BarChart()
+chart.title = "Sales by month"
+chart.add_data(Reference(ws, min_col=total_col, min_row=1, max_row=months), titles_from_data=True)
+chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=months))
+ws.add_chart(chart, "J2")
+wb.save("monthly_report.xlsx")</code></pre>
+<h2>7. 행 수와 합계 금액 검증하기</h2>
+<p>보고서를 보내기 전에 숫자가 맞는지 확인합니다.</p>
+<pre class="code"><code>report_total = report.loc["Total", "Total"]
+set_aside = bad["Amount_num"].sum()
+source_total = df["Amount_num"].sum()
+print(f"{len(df)} rows = {len(good)} in report + {len(bad)} to check")
+print(f"{source_total:.2f} readable = {report_total:.2f} in report + {set_aside:.2f} set aside")
+assert len(good) + len(bad) == len(df)
+assert abs(report_total + set_aside - source_total) &lt; 0.01</code></pre>
+<p>실행하면 <code>144 rows = 141 in report + 3 to check</code>와 <code>44363.50 readable = 44163.00 in report + 200.50 set aside</code>가 출력됩니다. 보고서 총합계(<code>44,163.00</code>)를 단순 열 합계(<code>44,363.50</code>)와 비교하면 <code>200.50</code>이 모자라 보입니다. 이 <code>200.50</code>은 날짜가 잘못된 두 행(<code>145</code> + <code>55.5</code>)의 금액이며, 검증 줄이 그 차액의 출처를 바로 보여 줍니다.</p>
+<h2>8. 한 번에 실행하는 전체 스크립트</h2>
+<p>위 과정을 한 파일로 합친 스크립트입니다. 맨 위의 <code>SOURCE</code>(파일 이름)와 <code>DATE_COL</code>·<code>AMOUNT_COL</code>·<code>GROUP_COL</code>(열 이름)만 바꾸면 내 파일에 쓸 수 있습니다. 예시 파일에서 <code>GROUP_COL</code>을 <code>"Product"</code>로 바꿔도 총합계가 같게 나왔습니다. 거래처처럼 이름 열로 묶을 때는 <code>.str.title()</code>을 지우세요. McKay가 Mckay로 바뀌는 식으로 이름이 달라질 수 있습니다.</p>
+<pre class="code"><code>from pathlib import Path
+import pandas as pd
+from openpyxl import load_workbook
+from openpyxl.chart import BarChart, Reference
+
+SOURCE = "orders.xlsx"
+DATE_COL, AMOUNT_COL, GROUP_COL = "Date", "Amount", "Region"
+
+df = pd.read_excel(SOURCE)
+df["_amount"] = pd.to_numeric(df[AMOUNT_COL], errors="coerce")
+df["_date"] = pd.to_datetime(df[DATE_COL], errors="coerce")
+bad = df[df["_amount"].isna() | df["_date"].isna()]
+good = df.drop(bad.index).copy()
+
+good[GROUP_COL] = good[GROUP_COL].astype("string").str.strip().str.title().fillna("(blank)")
+good["Month"] = good["_date"].dt.to_period("M").astype(str)
+
+report = good.pivot_table(index="Month", columns=GROUP_COL, values="_amount",
+                          aggfunc="sum", fill_value=0)
+report["Total"] = report.sum(axis=1)
+report.loc["Total"] = report.sum()
+change = (report.drop(index="Total")["Total"].pct_change() * 100).round(1)
+
+out = Path(SOURCE).with_name(Path(SOURCE).stem + "_monthly_report.xlsx")
+with pd.ExcelWriter(out) as writer:
+    report.round(2).to_excel(writer, sheet_name="Report")
+    change.rename("Change vs last month (%)").to_excel(writer, sheet_name="Change")
+    bad.drop(columns=["_amount", "_date"]).to_excel(writer, sheet_name="Needs check", index=False)
+
+wb = load_workbook(out)
+ws = wb["Report"]
+chart = BarChart()
+chart.title = "Sales by month"
+chart.add_data(Reference(ws, min_col=ws.max_column, min_row=1, max_row=ws.max_row - 1), titles_from_data=True)
+chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=ws.max_row - 1))
+ws.add_chart(chart, "J2")
+wb.save(out)
+
+report_total, set_aside = report.loc["Total", "Total"], bad["_amount"].sum()
+print(f"{len(df)} rows = {len(good)} in report + {len(bad)} to check")
+print(f"{df['_amount'].sum():.2f} readable = {report_total:.2f} in report + {set_aside:.2f} set aside -&gt; {out}")
+assert len(good) + len(bad) == len(df)
+assert abs(report_total + set_aside - df["_amount"].sum()) &lt; 0.01</code></pre>
+<h2>이 글이 다루지 않는 것</h2>
+<ul><li>오래된 <code>.xls</code> 형식 파일에서는 테스트하지 않았습니다.</li><li>결과 파일의 차트는 Microsoft Excel이 아니라 LibreOffice에서 열어 확인했습니다.</li><li>금액은 통화 변환 없이 일반 숫자로만 합산합니다.</li></ul>
+<p><em>이 글은 AI 도구의 도움을 받아 썼고, 모든 코드는 144행 예시 주문 파일로 실제 실행해 확인했습니다.</em></p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>
