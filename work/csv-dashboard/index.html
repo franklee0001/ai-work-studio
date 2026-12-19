@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="CSV to dashboard sample — AI Work Studio">엑셀·CSV → 대시보드 샘플 — AI 업무 작업실</title>
+<meta name="description" content="CSV 파일을 올리면 브라우저 안에서 월별 합계 표와 막대그래프를 만들고 합계를 검산하는 샘플. 파일은 서버로 올라가지 않습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../work.css">
+<style>
+.head{padding-top:56px;padding-bottom:8px}
+.drop{margin-top:28px;border:2px dashed #c9d0d8;border-radius:24px;padding:32px 24px;text-align:center;background:var(--soft);transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--blue);background:var(--blue-l)}
+.drop h3{font-size:19px}
+.drop p{color:var(--sub);font-size:15px;margin-top:6px}
+.drop .cta{justify-content:center;margin-top:18px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.status{margin-top:14px;font-size:15px;font-weight:600;color:var(--sub);min-height:24px}
+.status.bad{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.kpi{padding:22px 24px}
+.kpi span{display:block;color:var(--muted);font-weight:600;font-size:14.5px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:4px}
+.panel{padding:24px;margin-top:16px}
+.panel h3{margin-bottom:14px}
+.chart svg{width:100%;height:auto;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
+.tbl th{color:var(--muted);font-weight:600;font-size:14px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 8px;border-bottom:1px solid var(--gray)}
+.tbl .n{text-align:right}
+.tbl tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:16px 18px;margin-top:16px;font-size:15px;font-weight:600;line-height:1.55}
+.check.ok{background:#e6f8ef;color:#027a48}.check.no{background:#fdecee;color:#c0262f}
+.check i{font-style:normal;font-size:18px;line-height:1.3}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+#out{display:none}
+.howto{margin-top:16px;color:var(--sub);font-size:15px;line-height:1.7}
+.howto code{background:var(--gray);border-radius:6px;padding:1px 6px;font-size:.92em}
+@media (max-width:860px){.kpis{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="samplebar"><div class="wrap"><span data-en="Sample by AI Work Studio · your file never leaves the browser">AI 업무 작업실 제작 샘플 · 파일은 브라우저 밖으로 나가지 않습니다</span><a href="../../" data-home data-en="Studio home">작업실 홈</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><i></i><span data-en="Sales Board">매출 보드</span></a>
+  <nav><a class="hide-m" href="sample-sales.csv" download data-en="Example file">예시 파일</a><button class="lang" type="button">EN</button></nav>
+</div></header>
+<main><div class="wrap" style="padding-bottom:64px">
+  <div class="head">
+    <div class="kicker" data-en="Excel · CSV → dashboard">엑셀·CSV → 대시보드</div>
+    <h1 data-en="Drop a sales file,<br>get <em>monthly totals</em>">매출 파일을 넣으면<br><em>월별 합계</em>가 바로</h1>
+    <p class="lead" data-en="Reads a CSV with a date column and an amount column, then builds a monthly table and bar chart inside your browser and double-checks the total.">날짜 칸과 금액 칸이 있는 CSV를 읽어, 브라우저 안에서 월별 표와 막대그래프를 만들고 합계를 검산합니다.</p>
+  </div>
+  <div class="drop" id="drop">
+    <h3 data-en="Drop a CSV file here">여기에 CSV 파일을 끌어 놓으세요</h3>
+    <p data-en="Columns it looks for: a date column and an amount column (English or Korean headers both work). Excel: Save As → CSV UTF-8.">찾는 칸: 날짜(date·일자)와 금액(amount·매출). 엑셀은 「다른 이름으로 저장 → CSV UTF-8」.</p>
+    <div class="cta"><label class="btn primary" for="file" data-en="Choose file">파일 고르기</label><button class="btn ghost" type="button" id="demo" data-en="Try the example file">예시 파일로 해 보기</button></div>
+    <input type="file" id="file" accept=".csv,text/csv">
+    <div class="status" id="status" role="status"></div>
+  </div>
+
+  <div id="out">
+    <div class="kpis">
+      <div class="card kpi"><span data-en="Total amount">전체 합계</span><b id="kTotal">0</b></div>
+      <div class="card kpi"><span data-en="Rows read">읽은 행</span><b id="kRows">0</b></div>
+      <div class="card kpi"><span data-en="Rows skipped">건너뛴 행</span><b id="kSkip">0</b></div>
+    </div>
+    <div class="two">
+      <div class="card panel chart"><h3 data-en="Monthly total">월별 합계</h3><div id="chart"></div></div>
+      <div class="card panel"><h3 data-en="Monthly table">월별 표</h3>
+        <table class="tbl"><thead><tr><th data-en="Month">월</th><th class="n" data-en="Rows">건수</th><th class="n" data-en="Amount">금액</th></tr></thead><tbody id="tb"></tbody>
+        <tfoot><tr><td data-en="Total">합계</td><td class="n" id="fRows"></td><td class="n" id="fSum"></td></tr></tfoot></table>
+      </div>
+    </div>
+    <div class="check" id="check"></div>
+    <div class="card panel" id="skipBox" style="display:none"><h3 data-en="Skipped rows">건너뛴 행</h3><table class="tbl"><thead><tr><th data-en="Line">줄</th><th data-en="Reason">이유</th></tr></thead><tbody id="skipTb"></tbody></table></div>
+  </div>
+  <p class="howto" data-en="Example file: <a href=&quot;sample-sales.csv&quot; download>sample-sales.csv</a> (fictional flower shop sales, 72 rows: 70 valid, 2 broken on purpose). Expected total: 11,139,000.">예시 파일: <a href="sample-sales.csv" download>sample-sales.csv</a> (가상의 꽃집 매출 72행: 정상 70행, 일부러 망가뜨린 2행). 맞는 합계: 11,139,000.</p>
+</div></main>
+<footer><div class="wrap">
+  <p data-en="A dashboard sample by AI Work Studio. Data in the example file is fictional. Files are read only in your browser and are not uploaded or stored.">AI 업무 작업실이 만든 대시보드 샘플입니다. 예시 파일의 자료는 가상입니다. 파일은 브라우저 안에서만 읽고 어디에도 올리거나 저장하지 않습니다.</p>
+  <p class="note" data-en="Built with AI tools and tested in a real browser with the example file (total matched 11,139,000).">AI 도구로 만들고 실제 브라우저에서 예시 파일로 시험했습니다(합계 11,139,000 일치).</p>
+</div></footer>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  let data=null, name='';
+  // 따옴표·쉼표를 지키는 CSV 읽기
+  function parseCSV(text){text=text.replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',q=false;
+    for(let i=0;i<text.length;i++){const c=text[i];
+      if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
+      else if(c==='"')q=true; else if(c===','){row.push(cell);cell='';}
+      else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell='';}
+      else cell+=c;}
+    if(cell!==''||row.length){row.push(cell);rows.push(row);}
+    return rows.filter(r=>r.some(x=>x.trim()!==''));}
+  const DATE=['date','날짜','일자','거래일','주문일'], AMT=['amount','금액','매출','합계','판매액','total'];
+  const find=(hdr,keys)=>hdr.findIndex(h=>keys.includes(h.trim().toLowerCase()));
+  function toMonth(s){const m=String(s).trim().match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);if(!m)return null;
+    const y=+m[1],mo=+m[2],d=+m[3];if(mo<1||mo>12||d<1||d>31)return null;return y+'-'+String(mo).padStart(2,'0');}
+  function toNum(s){const t=String(s).replace(/[,\s원₩$]/g,'');if(t===''||!/^-?\d+(\.\d+)?$/.test(t))return null;return +t;}
+  function analyze(text){const rows=parseCSV(text);if(rows.length<2)return {err:'empty'};
+    const hdr=rows[0],di=find(hdr,DATE),ai=find(hdr,AMT);if(di<0||ai<0)return {err:'cols'};
+    const months={},skipped=[];let raw=0,ok=0;
+    rows.slice(1).forEach((r,i)=>{const line=i+2,m=toMonth(r[di]||''),v=toNum(r[ai]||'');
+      if(!m){skipped.push([line,'date',r[di]||'']);return;} if(v===null){skipped.push([line,'amount',r[ai]||'']);return;}
+      raw+=v;ok++;(months[m]=months[m]||{n:0,s:0});months[m].n++;months[m].s+=v;});
+    const list=Object.keys(months).sort().map(k=>({m:k,n:months[k].n,s:months[k].s}));
+    return {list,raw,ok,skipped,total:list.reduce((a,b)=>a+b.s,0),rowsAll:rows.length-1};}
+  const fmt=n=>Math.round(n).toLocaleString('en-US');
+  const mLabel=m=>{const [y,mo]=m.split('-');return window.LANG==='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+y:y+'년 '+(+mo)+'월';};
+  function chart(list){const W=560,H=300,L=56,B=34,T=16,max=Math.max(...list.map(x=>x.s),1);
+    const step=Math.pow(10,Math.floor(Math.log10(max))),top=Math.ceil(max/step)*step;
+    const bw=(W-L-8)/list.length;let g='';
+    for(let k=0;k<=4;k++){const v=top*k/4,y=H-B-(H-B-T)*k/4;g+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#e5e8eb"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8b95a1">${top>=1e6?(v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':fmt(v)}</text>`;}
+    list.forEach((x,i)=>{const h=(H-B-T)*x.s/top,cx=L+bw*i+bw/2,w=Math.min(bw*.56,44);
+      g+=`<rect x="${cx-w/2}" y="${H-B-h}" width="${w}" height="${h}" rx="6" fill="#3182f6"><title>${mLabel(x.m)}: ${fmt(x.s)}</title></rect><text x="${cx}" y="${H-B+18}" text-anchor="middle" font-size="11.5" fill="#4e5968">${window.LANG==='en'?mLabel(x.m).split(' ')[0]:(+x.m.split('-')[1])+'월'}</text>`;});
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${window.LANG==='en'?'Monthly total bar chart':'월별 합계 막대그래프'}">${g}</svg>`;}
+  function render(){const st=$('status');
+    if(!data){return;}
+    if(data.err){$('out').style.display='none';st.className='status bad';
+      st.textContent=data.err==='cols'?T('날짜 칸이나 금액 칸을 찾지 못했어요. 첫 줄 제목을 확인해 주세요.','Could not find a date or amount column. Check the header row.'):T('읽을 행이 없어요.','No rows to read.');return;}
+    st.className='status';st.textContent=T(`「${name}」 읽음 · ${data.rowsAll}행`,`Read “${name}” · ${data.rowsAll} rows`);
+    $('out').style.display='block';
+    $('kTotal').textContent=fmt(data.total);$('kRows').textContent=fmt(data.ok);$('kSkip').textContent=fmt(data.skipped.length);
+    $('tb').innerHTML=data.list.map(x=>`<tr><td>${mLabel(x.m)}</td><td class="n">${fmt(x.n)}</td><td class="n">${fmt(x.s)}</td></tr>`).join('');
+    $('fRows').textContent=fmt(data.ok);$('fSum').textContent=fmt(data.total);
+    $('chart').innerHTML=chart(data.list);
+    const same=Math.abs(data.raw-data.total)<1e-6&&data.list.reduce((a,b)=>a+b.n,0)===data.ok;
+    $('check').className='check '+(same?'ok':'no');
+    $('check').innerHTML=`<i>${same?'✓':'!'}</i><span>${T('검산','Check')}: ${T('읽은 행 금액을 하나씩 더한 값','sum of every row read')} ${fmt(data.raw)} ${same?'=':'≠'} ${T('월별 합계의 합','sum of monthly totals')} ${fmt(data.total)} → ${same?T('일치','match'):T('불일치','mismatch')}</span>`;
+    $('skipBox').style.display=data.skipped.length?'block':'none';
+    $('skipTb').innerHTML='';data.skipped.forEach(([ln,why,val])=>{const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${ln}</td><td></td>`;tr.children[1].textContent=(why==='date'?T('날짜를 읽을 수 없음','Unreadable date'):T('금액이 비었거나 숫자가 아님','Amount empty or not a number'))+(val?` (${val})`:'');$('skipTb').appendChild(tr);});}
+  function load(text,n){name=n;data=analyze(text);render();}
+  $('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>load(r.result,f.name);r.readAsText(f,'utf-8');});
+  $('demo').addEventListener('click',()=>fetch('sample-sales.csv').then(r=>r.text()).then(t=>load(t,'sample-sales.csv')));
+  const d=$('drop');['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('on');}));
+  ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('on');}));
+  d.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const r=new FileReader();r.onload=()=>load(r.result,f.name);r.readAsText(f,'utf-8');}});
+  document.addEventListener('langchange',render);
+})();
+</script>
+<script src="../work.js"></script>
+</body>
+</html>

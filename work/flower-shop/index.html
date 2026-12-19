@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Corner Bloom (fictional) — small business website sample">모퉁이 꽃방(가상) — 소상공인 홈페이지 샘플</title>
+<meta name="description" content="AI 업무 작업실이 만든 소상공인 홈페이지 샘플. 가상의 동네 꽃집, 한·영 전환, 상품·위치·문의.">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../work.css">
+<style>
+.hero{padding-top:72px;padding-bottom:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-art{aspect-ratio:1/1;border-radius:28px;background:linear-gradient(160deg,#fff0f3,#e8f3ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-art svg{width:78%;height:auto}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.badges span{background:var(--gray);color:var(--ink2);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+.prod{overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.prod .pic svg{width:46%;height:auto}
+.prod .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod p{font-size:15px;color:var(--sub);line-height:1.6}
+.prod .price{margin-top:auto;padding-top:8px;font-weight:700;color:var(--blue);font-size:17px}
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:28px}
+.map{min-height:300px;border-radius:24px;background:repeating-linear-gradient(45deg,#f2f4f6 0 14px,#eceff2 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--sub);padding:24px}
+.map b{font-size:17px;color:var(--ink)}
+.map .pin{width:44px;height:44px;border-radius:50% 50% 50% 0;background:var(--blue);transform:rotate(-45deg);margin-bottom:14px}
+.info{padding:26px 24px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin-top:6px}
+.info dt{color:var(--muted);font-weight:600;font-size:15px}
+.info dd{font-size:15.5px;color:var(--ink2)}
+.info .btn{margin-top:22px;width:100%}
+.ask{background:var(--blue);color:#fff;border-radius:28px;padding:36px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ask h2{color:#fff}.ask p{color:#dbe9ff;margin-top:6px}
+.ask .btn{background:#fff;color:var(--blue)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:48px}.visit{grid-template-columns:1fr}.ask{padding:28px 24px}}
+</style>
+</head>
+<body>
+<div class="samplebar"><div class="wrap"><span data-en="Sample site by AI Work Studio · fictional shop">AI 업무 작업실 제작 샘플 · 가상의 가게입니다</span><a href="../../" data-home data-en="Studio home">작업실 홈</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><i></i><span data-en="Corner Bloom">모퉁이 꽃방</span></a>
+  <nav><a class="hide-m" href="#items" data-en="Flowers">꽃 고르기</a><a class="hide-m" href="#visit" data-en="Visit">오시는 길</a><a class="pill" href="../booking-form/" data-en="Order">주문 문의</a><button class="lang" type="button">EN</button></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker" data-en="Neighborhood flower shop">동네 꽃집</div>
+    <h1 data-en="Fresh flowers,<br><em>wrapped today</em>">오늘 들어온 꽃으로,<br><em>오늘 묶어 드려요</em></h1>
+    <p class="lead" data-en="Bouquets, small baskets and monthly subscriptions. Order by 3 p.m. and pick it up the same day.">꽃다발·작은 바구니·정기 구독. 오후 3시까지 주문하면 그날 받아 가실 수 있어요.</p>
+    <div class="cta"><a class="btn primary" href="../booking-form/" data-en="Ask about an order">주문 문의하기</a><a class="btn ghost" href="#items" data-en="See flowers">꽃 보러 가기</a></div>
+    <div class="badges"><span data-en="Same-day pickup">당일 픽업</span><span data-en="Card message free">카드 문구 무료</span><span data-en="Open 7 days">연중무휴</span></div>
+  </div>
+  <div class="hero-art" role="img" data-en-aria="Illustration of a bouquet" aria-label="꽃다발 그림">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 120 L80 190 L120 190 Z" fill="#3182f6"/><path d="M100 120 L80 190 L100 175 Z" fill="#1b64da"/>
+      <g fill="#ff8fab"><circle cx="70" cy="80" r="22"/><circle cx="130" cy="80" r="22"/><circle cx="100" cy="60" r="24"/></g>
+      <g fill="#ffd166"><circle cx="100" cy="100" r="20"/><circle cx="70" cy="80" r="8"/><circle cx="130" cy="80" r="8"/></g>
+      <circle cx="100" cy="60" r="9" fill="#fff"/><g fill="#06d6a0"><ellipse cx="62" cy="112" rx="18" ry="8" transform="rotate(-30 62 112)"/><ellipse cx="138" cy="112" rx="18" ry="8" transform="rotate(30 138 112)"/></g></svg>
+  </div>
+</div>
+
+<section id="items" class="alt"><div class="wrap">
+  <h2 data-en="Popular this week">이번 주 인기 꽃</h2>
+  <p class="sub" data-en="Prices are examples for this sample site.">가격은 샘플용 예시입니다.</p>
+  <div class="grid">
+    <div class="card prod"><div class="pic" style="background:#fff0f3"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff8fab"><circle cx="35" cy="40" r="16"/><circle cx="65" cy="40" r="16"/><circle cx="50" cy="28" r="16"/></g><circle cx="50" cy="45" r="12" fill="#ffd166"/><rect x="47" y="58" width="6" height="34" rx="3" fill="#06d6a0"/></svg></div>
+      <div class="body"><h3 data-en="Pink hand-tied bouquet">핑크 핸드타이드 꽃다발</h3><p data-en="Roses and lisianthus in soft pink. Good for birthdays.">장미와 리시안셔스를 연분홍으로. 생일 선물로 좋아요.</p><div class="price" data-en="KRW 35,000">35,000원</div></div></div>
+    <div class="card prod"><div class="pic" style="background:#fff8e6"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="56" width="56" height="30" rx="8" fill="#c9a26b"/><g fill="#ffd166"><circle cx="34" cy="46" r="12"/><circle cx="66" cy="46" r="12"/></g><circle cx="50" cy="38" r="14" fill="#ff9f43"/></svg></div>
+      <div class="body"><h3 data-en="Small table basket">작은 테이블 바구니</h3><p data-en="A low basket that fits a desk or counter.">책상이나 카운터에 두기 좋은 낮은 바구니.</p><div class="price" data-en="KRW 42,000">42,000원</div></div></div>
+    <div class="card prod"><div class="pic" style="background:#e8f3ff"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="38" y="52" width="24" height="36" rx="6" fill="#3182f6"/><g fill="#a0c4ff"><circle cx="40" cy="36" r="11"/><circle cx="60" cy="36" r="11"/><circle cx="50" cy="24" r="11"/></g><circle cx="50" cy="38" r="8" fill="#fff"/></svg></div>
+      <div class="body"><h3 data-en="Monthly flower subscription">한 달 꽃 정기 구독</h3><p data-en="Seasonal flowers every other week, two times a month.">격주로 제철 꽃을 한 달에 두 번 받아 보세요.</p><div class="price" data-en="KRW 59,000 / month">월 59,000원</div></div></div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2 data-en="Visit us">오시는 길</h2>
+  <p class="sub" data-en="Fictional address for this sample.">샘플용 가상 주소입니다.</p>
+  <div class="visit">
+    <div class="map"><div class="pin" aria-hidden="true"></div><b data-en="Map goes here">지도 자리</b><span data-en="On a real site, a Naver or Google map is embedded here.">실제 제작 때 네이버·구글 지도를 이 자리에 넣습니다.</span></div>
+    <div class="card info"><h3 data-en="Corner Bloom">모퉁이 꽃방</h3>
+      <dl><dt data-en="Address">주소</dt><dd data-en="12 Kkotgil, Sample-gu (fictional)">샘플구 꽃길 12 (가상)</dd>
+      <dt data-en="Hours">영업시간</dt><dd data-en="10:00 – 20:00, every day">매일 10:00 – 20:00</dd>
+      <dt data-en="Parking">주차</dt><dd data-en="2 spots in front of the shop">가게 앞 2대</dd></dl>
+      <a class="btn primary" href="../booking-form/" data-en="Ask about an order">주문 문의하기</a></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="ask"><div><h2 data-en="Need flowers for a date?">원하는 날짜에 꽃이 필요하세요?</h2><p data-en="Leave the date and budget. The shop replies with options.">날짜와 예산만 남겨 주시면 꽃집이 고를 수 있는 안을 보내 드려요.</p></div><a class="btn" href="../booking-form/" data-en="Ask about an order">주문 문의하기</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p data-en="Corner Bloom is a fictional shop made for a website sample. Names, prices and address are not real.">모퉁이 꽃방은 홈페이지 샘플을 위해 만든 가상의 가게입니다. 이름·가격·주소는 실제가 아닙니다.</p>
+  <p class="note" data-en="Built with AI tools by AI Work Studio and checked in a real browser at phone and desktop widths.">AI 업무 작업실이 AI 도구로 만들고 휴대폰·PC 폭에서 실제 브라우저로 확인했습니다.</p>
+</div></footer>
+<script src="../work.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Booking & inquiry form sample — AI Work Studio">예약·문의 폼 샘플 — AI 업무 작업실</title>
+<meta name="description" content="빈칸·전화번호 형식을 확인하고 제출 내용을 화면에 요약하는 예약·문의 폼 샘플. 서버로 보내지 않고 저장하지 않습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../work.css">
+<style>
+.head{padding-top:56px;padding-bottom:8px}
+.formwrap{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start;margin-top:28px;padding-bottom:64px}
+form.card,.side.card,.done.card{padding:28px 24px}
+.field{margin-top:20px}.field:first-child{margin-top:0}
+label.lb{display:block;font-weight:700;font-size:15px;color:var(--ink2);margin-bottom:8px}
+label.lb small{color:var(--muted);font-weight:600;margin-left:4px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--gray);border:2px solid transparent;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#8b95a1 50%),linear-gradient(135deg,#8b95a1 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
+.bad input,.bad select,.bad textarea{border-color:var(--red);background:#fff}
+.err{color:var(--red);font-size:14px;font-weight:600;margin-top:6px;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.row2 .field{margin-top:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink2);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);flex-shrink:0}
+form .btn{width:100%;margin-top:24px}
+.side h3{margin-bottom:12px}
+.side ul{list-style:none;display:grid;gap:10px}
+.side li{font-size:15px;color:var(--sub);padding-left:18px;position:relative;line-height:1.55}
+.side li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.privacy{margin-top:18px;background:var(--blue-l);color:var(--blue-d);border-radius:14px;padding:14px 16px;font-size:14.5px;font-weight:600;line-height:1.55}
+.done{display:none}
+.done .ok{width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.done h2{margin-top:14px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin-top:20px;background:var(--soft);border-radius:16px;padding:18px 20px}
+.done dt{color:var(--muted);font-weight:600;font-size:15px}
+.done dd{font-size:15.5px;color:var(--ink);word-break:break-word}
+.done .cta{margin-top:20px}
+@media (max-width:860px){.formwrap{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="samplebar"><div class="wrap"><span data-en="Sample by AI Work Studio · nothing is sent or saved">AI 업무 작업실 제작 샘플 · 보내지도 저장하지도 않습니다</span><a href="../../" data-home data-en="Studio home">작업실 홈</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../flower-shop/"><i></i><span data-en="Corner Bloom">모퉁이 꽃방</span></a>
+  <nav><a class="hide-m" href="../flower-shop/" data-en="Shop home">가게 홈</a><button class="lang" type="button">EN</button></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="head">
+    <div class="kicker" data-en="Booking & inquiry">예약·문의</div>
+    <h1 data-en="Tell us the date,<br>we prepare the flowers">날짜만 알려 주시면<br>꽃을 준비해 둘게요</h1>
+    <p class="lead" data-en="This form checks empty fields and phone format before submitting, then shows a summary on screen.">빈칸과 전화번호 형식을 제출 전에 확인하고, 제출하면 내용을 화면에 정리해 보여 줍니다.</p>
+  </div>
+  <div class="formwrap">
+    <div>
+    <form class="card" id="f" novalidate>
+      <div class="field" data-f="name"><label class="lb" for="name" data-en="Name">이름</label><input type="text" id="name" autocomplete="off" maxlength="30" placeholder="홍길동" data-en-ph="Jane Doe"><div class="err" role="alert"></div></div>
+      <div class="field" data-f="phone"><label class="lb" for="phone" data-en="Phone <small>e.g. 010-1234-5678</small>">전화번호 <small>예: 010-1234-5678</small></label><input type="tel" id="phone" autocomplete="off" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="err" role="alert"></div></div>
+      <div class="row2">
+        <div class="field" data-f="date"><label class="lb" for="date" data-en="Pickup date <small>YYYY-MM-DD</small>">받을 날짜 <small>연-월-일</small></label><input type="text" id="date" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2026-12-24"><div class="err" role="alert"></div></div>
+        <div class="field" data-f="time"><label class="lb" for="time" data-en="Time">시간</label><select id="time"><option value="" data-en="Choose">고르기</option><option value="11:00">11:00</option><option value="13:00">13:00</option><option value="15:00">15:00</option><option value="17:00">17:00</option><option value="19:00">19:00</option></select><div class="err" role="alert"></div></div>
+      </div>
+      <div class="field" data-f="item"><label class="lb" for="item" data-en="What do you need?">필요한 꽃</label><select id="item"><option value="" data-en="Choose">고르기</option><option value="bouquet" data-en="Bouquet">꽃다발</option><option value="basket" data-en="Table basket">테이블 바구니</option><option value="sub" data-en="Monthly subscription">정기 구독</option><option value="other" data-en="Other (write below)">기타(아래에 적기)</option></select><div class="err" role="alert"></div></div>
+      <div class="field" data-f="msg"><label class="lb" for="msg" data-en="Message <small>optional</small>">남길 말 <small>선택</small></label><textarea id="msg" maxlength="300" placeholder="예산, 색, 카드 문구 등" data-en-ph="Budget, colors, card message, etc."></textarea><div class="err" role="alert"></div></div>
+      <div class="field" data-f="agree"><label class="check"><input type="checkbox" id="agree"><span data-en="I understand this is a sample and nothing I type is sent or saved.">샘플이라 입력한 내용이 어디에도 보내지거나 저장되지 않는다는 것을 확인했습니다.</span></label><div class="err" role="alert"></div></div>
+      <button class="btn primary" type="submit" data-en="Submit">제출하기</button>
+    </form>
+    <div class="card done" id="done" tabindex="-1">
+      <div class="ok" aria-hidden="true">✓</div>
+      <h2 data-en="Here is what you entered">입력하신 내용이에요</h2>
+      <dl id="sum"></dl>
+      <div class="privacy" data-en="Not sent to any server and not saved in the browser. It disappears when you close or reload this page.">서버로 보내지 않았고 브라우저에도 저장하지 않았습니다. 이 화면을 닫거나 새로 고치면 사라집니다.</div>
+      <div class="cta"><button class="btn ghost" type="button" id="again" data-en="Write again">다시 쓰기</button></div>
+    </div>
+    </div>
+    <aside class="card side">
+      <h3 data-en="What this form checks">이 폼이 확인하는 것</h3>
+      <ul>
+        <li data-en="Empty required fields, with a message under each one">필수 칸이 비었는지, 칸마다 바로 아래에 안내</li>
+        <li data-en="Korean mobile number format (010-1234-5678 or 01012345678)">휴대폰 번호 형식 (010-1234-5678 또는 01012345678)</li>
+        <li data-en="Pickup date not in the past">받을 날짜가 지난 날이 아닌지</li>
+        <li data-en="“Other” needs a message">「기타」를 고르면 남길 말 필수</li>
+      </ul>
+      <div class="privacy" data-en="Privacy: this sample has no server. Nothing is sent, stored or tracked.">개인정보: 이 샘플에는 서버가 없습니다. 아무것도 보내거나 저장하거나 추적하지 않습니다.</div>
+    </aside>
+  </div>
+</div></main>
+<footer><div class="wrap">
+  <p data-en="A form sample by AI Work Studio for a fictional shop. On a real site, submissions go to the owner's email or sheet.">AI 업무 작업실이 가상의 가게를 위해 만든 폼 샘플입니다. 실제 제작 때는 제출 내용이 가게 주인의 메일이나 시트로 갑니다.</p>
+  <p class="note" data-en="Built with AI tools and tested in a real browser (empty fields, wrong phone number, past date, normal submit).">AI 도구로 만들고 실제 브라우저에서 빈칸·잘못된 번호·지난 날짜·정상 제출을 시험했습니다.</p>
+</div></footer>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), f=$('f');
+  const pad=n=>String(n).padStart(2,'0'), now=new Date();
+  const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  // 날짜 칸: 숫자만 받아 2026-12-24 꼴로 (브라우저 달력은 언어 설정에 따라 한국어가 섞여 글 칸으로)
+  $('date').placeholder=today;
+  $('date').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.length<5?d:d.length<7?d.slice(0,4)+'-'+d.slice(4):d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);});
+  const realDate=s=>{const m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return false;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()==+m[1]&&d.getMonth()==+m[2]-1&&d.getDate()==+m[3];};
+  const MSG={
+    name:['이름을 적어 주세요.','Please enter your name.'],
+    phone0:['전화번호를 적어 주세요.','Please enter your phone number.'],
+    phone:['휴대폰 번호 형식이 아니에요. 예: 010-1234-5678','That is not a mobile number format. e.g. 010-1234-5678'],
+    date0:['받을 날짜를 적어 주세요.','Please enter a pickup date.'],
+    date1:['날짜를 2026-12-24 처럼 적어 주세요.','Please write the date like 2026-12-24.'],
+    date:['지난 날짜는 고를 수 없어요.','The date cannot be in the past.'],
+    time:['시간을 골라 주세요.','Please choose a time.'],
+    item:['필요한 꽃을 골라 주세요.','Please choose what you need.'],
+    msg:['「기타」를 고르셨다면 남길 말을 적어 주세요.','You chose “Other”, so please write a message.'],
+    agree:['확인란에 표시해 주세요.','Please tick the box.']
+  };
+  const T=k=>MSG[k][window.LANG==='en'?1:0];
+  let errs={};
+  // 숫자만 남겨 010-1234-5678 꼴로 맞춤
+  $('phone').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);
+    e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);});
+  function validate(){
+    const v=id=>$(id).value.trim(); errs={};
+    if(!v('name'))errs.name='name';
+    const ph=v('phone').replace(/-/g,'');
+    if(!ph)errs.phone='phone0'; else if(!/^01[016789]\d{7,8}$/.test(ph))errs.phone='phone';
+    if(!v('date'))errs.date='date0'; else if(!realDate(v('date')))errs.date='date1'; else if(v('date')<today)errs.date='date';
+    if(!v('time'))errs.time='time';
+    if(!v('item'))errs.item='item';
+    if(v('item')==='other'&&!v('msg'))errs.msg='msg';
+    if(!$('agree').checked)errs.agree='agree';
+    show(); return !Object.keys(errs).length;
+  }
+  function show(){document.querySelectorAll('.field').forEach(el=>{const k=el.dataset.f, e=errs[k];
+    el.classList.toggle('bad',!!e); el.querySelector('.err').textContent=e?T(e):'';
+    const inp=el.querySelector('input,select,textarea'); if(inp)inp.setAttribute('aria-invalid',e?'true':'false');});}
+  let last=null;
+  function summary(){if(!last)return; const L=window.LANG==='en';
+    const opt=$('item').selectedOptions[0];
+    const rows=[[L?'Name':'이름',last.name],[L?'Phone':'전화번호',last.phone.replace(/^(\d{3})-?(\d{3,4})-?(\d{4})$/,'$1-****-$3')],[L?'Pickup':'받을 때',last.date+' '+last.time],[L?'Item':'필요한 꽃',opt.textContent],[L?'Message':'남길 말',last.msg||(L?'(none)':'(없음)')]];
+    $('sum').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd></dd>`).join('');
+    [...$('sum').querySelectorAll('dd')].forEach((dd,i)=>dd.textContent=rows[i][1]);}
+  f.addEventListener('submit',e=>{e.preventDefault();
+    if(!validate()){const first=document.querySelector('.field.bad input,.field.bad select,.field.bad textarea');if(first)first.focus();return;}
+    last={name:$('name').value.trim(),phone:$('phone').value.trim(),date:$('date').value,time:$('time').value,msg:$('msg').value.trim()};
+    summary(); f.style.display='none'; $('done').style.display='block'; $('done').focus();});
+  $('again').addEventListener('click',()=>{f.reset();last=null;errs={};show();$('sum').innerHTML='';$('done').style.display='none';f.style.display='block';$('name').focus();});
+  // 글 칸은 입력 중(input)에만 다시 확인 — blur 때 확인하면 안내 줄이 사라지며 버튼이 움직여 클릭이 빗나감
+  const re=()=>{if(Object.keys(errs).length)validate();};
+  ['name','phone','msg','date'].forEach(id=>$(id).addEventListener('input',re));
+  ['time','item','agree'].forEach(id=>$(id).addEventListener('change',re));
+  document.addEventListener('langchange',()=>{show();summary();});
+})();
+</script>
+<script src="../work.js"></script>
+</body>
+</html>
