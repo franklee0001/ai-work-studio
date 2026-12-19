@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Split an Excel File into Sheets or Files by Column Value with Python (Without Losing Rows) — AI Work Studio</title>
+<meta name="description" content="Split Excel rows by region or client with pandas, keep blank values, and check that every row made it into the saved workbook or files.">
+<meta property="og:title" content="How to Split an Excel File into Sheets or Files by Column Value with Python (Without Losing Rows)"><meta property="og:description" content="Split Excel rows by region or client with pandas, keep blank values, and check that every row made it into the saved workbook or files.">
+<link rel="alternate" hreflang="ko" href="../../posts/split-excel-by-column-python.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/split-excel-by-column-python.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>How to Split an Excel File into Sheets or Files by Column Value with Python (Without Losing Rows)</h1><blockquote>Split Excel rows by region or client with pandas, keep blank values, and check that every row made it into the saved workbook or files.</blockquote>
+<p>Our first attempt to split an Excel file by Region left only 46 of 144 orders in the output folder. Python finished without an error. To keep every order, check how pandas groups the labels, make sure each group has a unique destination, and count the rows you saved.</p>
+<h2>1. Open the workbook and count the rows</h2>
+<p>Put <code>orders.xlsx</code> in your working folder. In the sample, each row is an order. We'll use the Region column to decide where it goes and keep the other columns, including Order ID, Client, and Amount. Install the packages from your terminal.</p>
+<pre class="code"><code>pip install pandas openpyxl</code></pre>
+<p>Run the Python examples in the same session. Record the starting count so you can compare it with the export.</p>
+<pre class="code"><code>import pandas as pd
+
+df = pd.read_excel("orders.xlsx")
+print(len(df), "rows")</code></pre>
+<h2>2. See where a simple split loses orders</h2>
+<p>Preview the groups before creating any files. This loop prints how many rows would go into each group.</p>
+<pre class="code"><code>for region, part in df.groupby("Region"):
+    print(region, len(part))
+print("rows written:", sum(len(p) for _, p in df.groupby("Region")))</code></pre>
+<p>The 8 groups were East 23, North 45, Online 28, South 25, West 18, east 1, north 1, and online 1. They add up to 142. The 2 orders with blank Region cells disappeared from the count because <code>groupby</code> skips missing values by default.</p>
+<p>Writing a file for each group made things worse. On a case-insensitive disk, common on Windows and macOS, <code>east.xlsx</code> and <code>East.xlsx</code> refer to the same file. The single lowercase East order overwrote the file containing 23 East orders. The same thing happened with North and Online. Only 5 files remained, containing 46 rows. The export was missing 98 orders.</p>
+<h2>3. Clean the column you're splitting on</h2>
+<p>For Region, trim spaces, standardize capitalization, and give missing values a label that will be visible in Excel.</p>
+<pre class="code"><code>key = "Region"
+df[key] = (df[key].astype("string")
+                  .str.strip()
+                  .str.title()
+                  .fillna("(blank)"))
+print(df[key].value_counts().to_string())</code></pre>
+<p>The cleaned counts were North 46, Online 29, South 25, East 24, West 18, and (blank) 2. That accounts for all 144 orders, including the ones someone still needs to assign to a region.</p>
+<p>For person or company names, strip spaces and skip <code>.str.title()</code>. It can change "McKay" to "Mckay." In the Client test, removing trailing spaces brought 11 raw spellings down to 9. Read the printed list before exporting.</p>
+<h2>4. Make labels safe for tabs and files</h2>
+<p>One client, A/B Craft Supply, stopped the file export. Python treated the slash as a folder separator and raised an <code>OSError</code> because the folder didn't exist.</p>
+<pre class="code"><code>import re
+
+def safe_name(value, limit=31):
+    name = re.sub(r'[\\/*?:"&lt;&gt;|\[\]]', "-", str(value)).strip(" .'")
+    return (name or "blank")[:limit]
+
+print(safe_name("A/B Craft Supply"))   # A-B Craft Supply</code></pre>
+<p>Excel sheet names have a 31-character limit and cannot contain <code>\ / * ? : [ ]</code>. Sheet names are case-insensitive. Replacing punctuation or shortening long labels can leave different groups with the same name. The full script below checks for that before creating the workbook.</p>
+<h2>5. Write one workbook or one file per value</h2>
+<p>Choose one workbook if you want to review the regions side by side. Each region gets a tab, and the blank group gets one too.</p>
+<pre class="code"><code>with pd.ExcelWriter("orders_by_region.xlsx") as writer:
+    for value, part in df.groupby(key, sort=True):
+        part.to_excel(writer, sheet_name=safe_name(value), index=False)</code></pre>
+<p>For separate attachments, use the file loop instead. Start with an empty output folder so old exports don't get mixed in. Check that the resulting filenames are unique, ignoring case. This loop can overwrite a matching file.</p>
+<pre class="code"><code>from pathlib import Path
+
+out = Path("orders_by_region")
+out.mkdir(exist_ok=True)
+for value, part in df.groupby(key, sort=True):
+    part.to_excel(out / f"{safe_name(value, 100)}.xlsx", index=False)</code></pre>
+<h2>6. Count the rows in the saved output</h2>
+<p>Reopen the workbook and add up the rows across its tabs. This checks what reached the disk.</p>
+<pre class="code"><code>check = pd.read_excel("orders_by_region.xlsx", sheet_name=None)
+written = sum(len(s) for s in check.values())
+print(f"{len(df)} rows in, {written} rows written across {len(check)} sheets")
+assert written == len(df)</code></pre>
+<p>The check printed <code>144 rows in, 144 rows written across 6 sheets</code>. By Client, the workbook had 9 sheets and 144 rows. For separate files, compare each file's row count with its region's printed count, then compare their total with the source.</p>
+<h2>7. Run the workbook split as a single script</h2>
+<p>Use this version on its own. Change SOURCE to your file name and KEY to the column you want to split by. For a name column such as Client, delete <code>.str.title()</code> first. The script checks the tab names, saves the workbook next to the source file, and reports the row count and output path.</p>
+<pre class="code"><code>import re
+from pathlib import Path
+import pandas as pd
+
+SOURCE = "orders.xlsx"
+KEY = "Region"
+
+def safe_name(value, limit=31):
+    name = re.sub(r'[\\/*?:"&lt;&gt;|\[\]]', "-", str(value)).strip(" .'")
+    return (name or "blank")[:limit]
+
+df = pd.read_excel(SOURCE)
+df[KEY] = (df[KEY].astype("string").str.strip().str.title().fillna("(blank)"))
+
+names = {v: safe_name(v) for v in df[KEY].unique()}
+if len(set(n.casefold() for n in names.values())) &lt; len(names):
+    raise SystemExit(f"Two values share one sheet name: {names}")
+
+out = Path(SOURCE).with_name(Path(SOURCE).stem + f"_by_{KEY.lower()}.xlsx")
+with pd.ExcelWriter(out) as writer:
+    for value, part in df.groupby(KEY, sort=True):
+        part.to_excel(writer, sheet_name=names[value], index=False)
+
+check = pd.read_excel(out, sheet_name=None)
+written = sum(len(s) for s in check.values())
+print(f"{len(df)} rows in, {written} rows written across {len(check)} sheets -&gt; {out}")
+assert written == len(df), "Row count mismatch"</code></pre>
+<h2>What this does not cover</h2>
+<p>This workflow was tested on <code>.xlsx</code> files. It was not tested on <code>.xls</code> files. The export copies only values. Formulas and formatting are not copied.</p>
+<p><em>This guide was written with help from AI tools. Every code block was run on a 144-row sample order file before publishing.</em></p>
+<p><a class="btn primary" href="../#book" style="margin-top:18px">See the ebook and tools</a></p>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

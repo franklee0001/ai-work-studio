@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬으로 엑셀 파일을 열 값별 시트나 파일로 나누는 방법 (행 누락 없이) — AI 업무 작업실</title>
+<meta name="description" content="파이썬 pandas로 엑셀 파일을 열 값별 시트나 파일로 나눌 때 빈칸 누락과 덮어쓰기를 막고 행 수를 검증하는 방법입니다.">
+<meta property="og:title" content="파이썬으로 엑셀 파일을 열 값별 시트나 파일로 나누는 방법 (행 누락 없이)"><meta property="og:description" content="파이썬 pandas로 엑셀 파일을 열 값별 시트나 파일로 나눌 때 빈칸 누락과 덮어쓰기를 막고 행 수를 검증하는 방법입니다.">
+<link rel="alternate" hreflang="en" href="../en/posts/split-excel-by-column-python.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/split-excel-by-column-python.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>파이썬으로 엑셀 파일을 열 값별 시트나 파일로 나누는 방법 (행 누락 없이)</h1><blockquote>파이썬 pandas로 엑셀 파일을 열 값별 시트나 파일로 나눌 때 빈칸 누락과 덮어쓰기를 막고 행 수를 검증하는 방법입니다.</blockquote>
+<p>엑셀에서 지역이나 거래처별로 필터를 걸어 복사하는 작업은 반복할수록 실수가 생깁니다. 파이썬으로 자동화하면 빠르지만, 값을 정리하지 않고 나누면 오류 없이 행이 사라질 수 있습니다.</p>
+<p>이 글에서는 <code>Order ID</code>, <code>Date</code>, <code>Client</code>, <code>Region</code>, <code>Product</code>, <code>Qty</code>, <code>Unit Price</code>, <code>Amount</code> 열이 있는 144행 예시 파일(<code>orders.xlsx</code>)로 행 누락 없이 나누는 과정을 정리합니다.</p>
+<h2>1. 도구 설치와 파일 불러오기</h2>
+<p>먼저 <code>pandas</code>와 엑셀 파일용 <code>openpyxl</code>을 설치합니다.</p>
+<pre class="code"><code>pip install pandas openpyxl</code></pre>
+<p>예시 주문 파일을 불러와 전체 행 수를 확인합니다. 여기서는 144행이 출력됩니다.</p>
+<pre class="code"><code>import pandas as pd
+
+df = pd.read_excel("orders.xlsx")
+print(len(df), "rows")</code></pre>
+<h2>2. 그냥 나누면 생기는 문제</h2>
+<p><code>Region</code> 열을 <code>groupby</code>로 바로 나누면 예상과 다른 결과가 나옵니다.</p>
+<pre class="code"><code>for region, part in df.groupby("Region"):
+    print(region, len(part))
+print("rows written:", sum(len(p) for _, p in df.groupby("Region")))</code></pre>
+<p>결과는 <code>East</code> 23, <code>North</code> 45, <code>Online</code> 28, <code>South</code> 25, <code>West</code> 18, <code>east</code> 1, <code>north</code> 1, <code>online</code> 1로 8개 그룹이며 합계는 142행뿐입니다. <code>Region</code>이 비어 있는 2행은 <code>groupby</code>가 빈칸을 건너뛰어 조용히 빠집니다.</p>
+<p>그룹별 파일로 저장하면 더 큰 문제가 생깁니다. Windows나 macOS처럼 대소문자를 구분하지 않는 디스크에서는 <code>east.xlsx</code>가 <code>East.xlsx</code>를 덮어씁니다. 직접 실행해 보니 5개 파일만 남았고 144행 중 46행만 들어 있었습니다. 오류 없이 98행이 사라졌습니다.</p>
+<p><code>Client</code> 열로 나누면 실행 자체가 멈춥니다. 거래처 중 <code>"A/B Craft Supply"</code>의 슬래시가 폴더 경로로 인식되어 <code>OSError: Cannot save file into a non-existent directory</code> 오류가 발생합니다.</p>
+<h2>3. 나누기 전에 기준 열 정리하기</h2>
+<p>행을 잃지 않으려면 공백과 대소문자를 통일하고 빈칸에 이름을 붙여야 합니다.</p>
+<pre class="code"><code>key = "Region"
+df[key] = (df[key].astype("string")
+                  .str.strip()
+                  .str.title()
+                  .fillna("(blank)"))
+print(df[key].value_counts().to_string())</code></pre>
+<p>정리 후에는 <code>North</code> 46, <code>Online</code> 29, <code>South</code> 25, <code>East</code> 24, <code>West</code> 18, <code>(blank)</code> 2로 합계가 144행이 됩니다.</p>
+<p>주의할 점이 있습니다. <code>.str.title()</code>은 <code>"McKay"</code>를 <code>"Mckay"</code>로 바꿀 수 있습니다. 사람 이름이나 회사명으로 나눌 때는 <code>.str.title()</code> 줄을 지우고 공백만 정리한 뒤, 출력된 목록을 직접 확인하세요. 예시 파일의 <code>Client</code> 열은 이름 뒤 공백 때문에 11가지로 보이던 표기가 정리 후 9개가 되었습니다.</p>
+<h2>4. 시트와 파일에 안전한 이름 만들기</h2>
+<p>엑셀 시트 이름은 최대 31자이며 <code>\ / * ? : [ ]</code> 문자를 쓸 수 없습니다. 또 시트 이름은 대소문자를 구분하지 않아서 East와 east를 같은 이름으로 봅니다.</p>
+<p>문제 문자를 하이픈으로 바꾸고 길이를 자르는 함수를 만들어 둡니다.</p>
+<pre class="code"><code>import re
+
+def safe_name(value, limit=31):
+    name = re.sub(r'[\\/*?:"&lt;&gt;|\[\]]', "-", str(value)).strip(" .'")
+    return (name or "blank")[:limit]
+
+print(safe_name("A/B Craft Supply"))   # A-B Craft Supply</code></pre>
+<p>이 함수를 거치면 <code>"A/B Craft Supply"</code>가 <code>"A-B Craft Supply"</code>로 바뀌어 시트와 파일 이름으로 안전하게 쓸 수 있습니다.</p>
+<h2>5. 한 파일의 시트별 또는 파일별 저장</h2>
+<p>정리한 데이터는 한 엑셀 파일의 시트별로 모으거나 값마다 파일로 저장할 수 있습니다. 먼저 시트별로 저장하는 코드입니다.</p>
+<pre class="code"><code>with pd.ExcelWriter("orders_by_region.xlsx") as writer:
+    for value, part in df.groupby(key, sort=True):
+        part.to_excel(writer, sheet_name=safe_name(value), index=False)</code></pre>
+<p>담당자나 거래처에 따로 보내야 한다면 폴더를 만들어 값마다 파일로 저장합니다.</p>
+<pre class="code"><code>from pathlib import Path
+
+out = Path("orders_by_region")
+out.mkdir(exist_ok=True)
+for value, part in df.groupby(key, sort=True):
+    part.to_excel(out / f"{safe_name(value, 100)}.xlsx", index=False)</code></pre>
+<h2>6. 빠진 행이 없는지 숫자로 확인하기</h2>
+<p>저장한 파일을 다시 읽어 원본과 행 수가 같은지 검증합니다.</p>
+<pre class="code"><code>check = pd.read_excel("orders_by_region.xlsx", sheet_name=None)
+written = sum(len(s) for s in check.values())
+print(f"{len(df)} rows in, {written} rows written across {len(check)} sheets")
+assert written == len(df)</code></pre>
+<p>예시 파일에서는 <code>144 rows in, 144 rows written across 6 sheets</code>가 출력됩니다. <code>Client</code> 열로 나누었을 때도 9개 시트에 144행이 저장되었습니다. <code>assert</code> 문 덕분에 행 수가 다르면 즉시 멈춥니다.</p>
+<h2>7. 바로 쓸 수 있는 전체 스크립트</h2>
+<p>열 정리, 이름 변환, 대소문자 충돌 검사, 저장, 행 수 검증을 하나로 합친 스크립트입니다. <code>SOURCE</code>(파일 이름)와 <code>KEY</code>(나눌 열 이름)만 바꾸어 쓰면 됩니다. 이름 열로 나눌 때는 앞에서 말한 대로 <code>.str.title()</code>을 지우세요.</p>
+<pre class="code"><code>import re
+from pathlib import Path
+import pandas as pd
+
+SOURCE = "orders.xlsx"
+KEY = "Region"
+
+def safe_name(value, limit=31):
+    name = re.sub(r'[\\/*?:"&lt;&gt;|\[\]]', "-", str(value)).strip(" .'")
+    return (name or "blank")[:limit]
+
+df = pd.read_excel(SOURCE)
+df[KEY] = (df[KEY].astype("string").str.strip().str.title().fillna("(blank)"))
+
+names = {v: safe_name(v) for v in df[KEY].unique()}
+if len(set(n.casefold() for n in names.values())) &lt; len(names):
+    raise SystemExit(f"Two values share one sheet name: {names}")
+
+out = Path(SOURCE).with_name(Path(SOURCE).stem + f"_by_{KEY.lower()}.xlsx")
+with pd.ExcelWriter(out) as writer:
+    for value, part in df.groupby(KEY, sort=True):
+        part.to_excel(writer, sheet_name=names[value], index=False)
+
+check = pd.read_excel(out, sheet_name=None)
+written = sum(len(s) for s in check.values())
+print(f"{len(df)} rows in, {written} rows written across {len(check)} sheets -&gt; {out}")
+assert written == len(df), "Row count mismatch"</code></pre>
+<p>서로 다른 값이 같은 시트 이름으로 겹치면 저장 전에 실행을 멈추고 어떤 값이 충돌했는지 알려 줍니다.</p>
+<h2>이 글이 다루지 않는 것</h2>
+<p>구형 <code>.xls</code> 파일에서는 테스트하지 않았습니다. 또한 원본의 수식과 서식은 복사되지 않고 값만 저장됩니다.</p>
+<p><em>이 글은 AI 도구의 도움을 받아 썼고, 모든 코드는 144행 예시 주문 파일로 실제 실행해 확인했습니다.</em></p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>
