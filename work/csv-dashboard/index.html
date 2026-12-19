@@ -109,7 +109,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
     return {list,raw,ok,skipped,total:list.reduce((a,b)=>a+b.s,0),rowsAll:rows.length-1};}
   const fmt=n=>Math.round(n).toLocaleString('en-US');
   const mLabel=m=>{const [y,mo]=m.split('-');return window.LANG==='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+y:y+'년 '+(+mo)+'월';};
-  function chart(list){const W=560,H=300,L=56,B=34,T=16,max=Math.max(...list.map(x=>x.s),1);
+  function chart(list){const W=Math.max(260,Math.round($('chart').clientWidth)||560),H=W<480?260:300,L=56,B=34,T=16,max=Math.max(...list.map(x=>x.s),1);
     const step=Math.pow(10,Math.floor(Math.log10(max))),top=Math.ceil(max/step)*step;
     const bw=(W-L-8)/list.length;let g='';
     for(let k=0;k<=4;k++){const v=top*k/4,y=H-B-(H-B-T)*k/4;g+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#e5e8eb"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8b95a1">${top>=1e6?(v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':fmt(v)}</text>`;}
@@ -139,6 +139,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
   ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('on');}));
   d.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const r=new FileReader();r.onload=()=>load(r.result,f.name);r.readAsText(f,'utf-8');}});
   document.addEventListener('langchange',render);
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(data&&!data.err)$('chart').innerHTML=chart(data.list);},150);});
 })();
 </script>
 <script src="../work.js"></script>
