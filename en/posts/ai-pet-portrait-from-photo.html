@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning One Pet Photo Into AI Portraits and a Short Video — AI Work Studio</title>
+<meta name="description" content="Real test results turning one AI-made dog photo into watercolor and 3D figure portraits, plus a 5-second turntable video and honest limits.">
+<meta property="og:title" content="Turning One Pet Photo Into AI Portraits and a Short Video"><meta property="og:description" content="Real test results turning one AI-made dog photo into watercolor and 3D figure portraits, plus a 5-second turntable video and honest limits.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-pet-portrait-from-photo.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-pet-portrait-from-photo.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Turning One Pet Photo Into AI Portraits and a Short Video</h1><blockquote>Real test results turning one AI-made dog photo into watercolor and 3D figure portraits, plus a 5-second turntable video and honest limits.</blockquote>
+<h2>Starting With an AI-Made Test Photo</h2>
+<p>Everything in this post is AI-made, including the starting "pet photo." No real pet was used for this test. Before trying out portrait styles and a short video, we generated one square test photo of a cream-colored Pomeranian sitting on a sofa so we could show our real results from start to finish.</p>
+<pre class="code wrap"><code>Realistic smartphone photo of a cute fluffy cream-colored Pomeranian dog sitting on a living room sofa, looking at the camera, natural indoor light, square</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/dog-photo.jpg" alt="AI-generated smartphone-style photo of a fluffy cream Pomeranian sitting on a living room sofa" loading="lazy" width="800" height="800"><figcaption>AI-generated smartphone-style photo of a fluffy cream Pomeranian sitting on a living room sofa</figcaption></figure>
+<h2>How the Image Test Worked</h2>
+<p>To turn that starting image into illustrated portraits, we used Google Gemini's image model (Nano Banana family) in editing mode. For each portrait, we gave the model the original dog photo as a reference together with a single text prompt.</p>
+<p>Each run took about 40 to 55 seconds and produced a 1024×1024 pixel square image. That resolution is fine for phone wallpapers, profile pictures, and small prints. If you want a large print, you will need to upscale the image first.</p>
+<h2>Style 1: Soft Watercolor Portrait</h2>
+<p>For the first style, we asked the model to paint a soft watercolor portrait from the reference photo while keeping the dog recognizable.</p>
+<pre class="code wrap"><code>Turn this exact dog into a soft watercolor portrait painting, keep the same face, fur color and expression, white paper background with gentle paint splashes, no text, square</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/dog-water.jpg" alt="AI watercolor portrait of the cream Pomeranian on textured white paper with soft paint splashes" loading="lazy" width="800" height="800"><figcaption>AI watercolor portrait of the cream Pomeranian on textured white paper with soft paint splashes</figcaption></figure>
+<p>The result kept the same face, cream fur, and expression from the starting photo. It also brought in visible paper texture and soft paint splashes against a white background.</p>
+<h2>Style 2: 3D Collectible Figure</h2>
+<p>Next, we used the same starting photo and one new prompt to test a very different direction: a small 3D collectible toy figure.</p>
+<pre class="code wrap"><code>Turn this exact dog into a cute 3D collectible figure toy render, same face, fur color and expression, standing on a small round pedestal, soft studio background, no text, square</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/dog-3d.jpg" alt="AI 3D collectible figure of the cream Pomeranian standing on a small round pedestal" loading="lazy" width="800" height="800"><figcaption>AI 3D collectible figure of the cream Pomeranian standing on a small round pedestal</figcaption></figure>
+<p>Here the model shifted the proportions into a chibi-like figure with a bigger head and bigger eyes, while keeping the same cream fur colors and expression. It placed the figure on a small round pedestal against a soft background.</p>
+<h2>Bonus: A 5-Second Turntable Video</h2>
+<p>As a bonus test, we fed the 3D figure image into the open-source Wan 2.2 image-to-video model on our own GPU PC to build a 5-second turntable clip.</p>
+<p>Turning a still picture into a rotating video quickly exposed real limits. On our first try, as the figure turned sideways, the face shifted toward a real dog with a longer snout and smaller eyes. On our second try, we added a short instruction to hold the stylized proportions and keep the turn small:</p>
+<pre class="code wrap"><code>(part of the prompt) The whole figure and its pedestal rotate very slowly together on a turntable, only about 30 degrees in total ... big round head, big round black eyes, short snout, it keeps exactly the same proportions, colors and sculpted fur.</code></pre>
+<figure class="shot"><img src="../../assets/img/ai-photo/dogv-0.2.jpg" alt="Frame at 0 seconds from the 5-second AI turntable video of the 3D dog figure" loading="lazy" width="800" height="800"><figcaption>Frame at 0 seconds from the 5-second AI turntable video of the 3D dog figure</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/ai-photo/dogv-2.5.jpg" alt="Frame at 2.5 seconds from the 5-second AI turntable video showing the figure turning" loading="lazy" width="800" height="800"><figcaption>Frame at 2.5 seconds from the 5-second AI turntable video showing the figure turning</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/ai-photo/dogv-4.8.jpg" alt="Frame at 5 seconds from the 5-second AI turntable video showing the side view" loading="lazy" width="800" height="800"><figcaption>Frame at 5 seconds from the 5-second AI turntable video showing the side view</figcaption></figure>
+<p>The three frames above show the clip at 0 seconds, 2.5 seconds, and 5 seconds. The second try stayed closer to the 3D figure, yet it still rotated much more than 30 degrees. Because the side view was not in the original image, the model had to guess what it looked like, and the head looks slightly smaller from the side. For turning videos made from one photo, any side not shown in the source image is invented.</p>
+<h2>Prompt Tips From This Test</h2>
+<p>A few simple habits helped keep our AI portraits closer to the reference photo:</p>
+<ul><li>Say "this exact dog" and list the details that must stay the same, including the face, fur color, markings, and expression.</li><li>Name the visual style in plain words, such as watercolor, colored pencil, storybook illustration, or 3D figure. Do not ask the model to copy a named artist or studio.</li><li>Include "no text" so stray letters do not appear in the image.</li><li>Compare each generated portrait side by side with the original photo to check the likeness honestly.</li><li>Send 2 to 3 clear front-facing photos for stronger likeness. Keep in mind that this is general advice rather than something we tested here, since this test used one photo.</li></ul>
+<h2>Session Limits and Privacy</h2>
+<p>Everyday service limits also showed up during testing. After generating about 14 images in a short session, the image service returned a temporary capacity or quota error. Because of that stop, a planned colored-pencil cat portrait could not be made that day.</p>
+<p>One quick privacy note as well: if you use an online service, photos that include people should only be uploaded with their consent.</p>
+<p>AI Work Studio offers custom AI pet portraits.</p>
+<p><a class="btn primary" href="../#book" style="margin-top:18px">See the ebook and tools</a></p>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>
