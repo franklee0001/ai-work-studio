@@ -67,3 +67,4 @@ figure.shot{margin:22px 0}figure.shot img{display:block;width:100%;max-width:520
 figure.shot figcaption{margin-top:8px;font-size:14px;color:#8b95a1;line-height:1.5}
 article pre.wrap{white-space:pre-wrap;word-break:break-word;overflow-x:visible}
 .buybox{margin-top:36px;padding:24px;border-radius:20px;background:var(--gray)}.buybox .k{margin:0;font-size:13px;font-weight:700;color:var(--blue)}.buybox h3{margin:6px 0 8px;font-size:20px;line-height:1.4;color:var(--ink)}.buybox .d{margin:0;font-size:15px;line-height:1.65;color:var(--sub)}.buybox .cta{margin-top:18px}.buybox .n{margin:12px 0 0;font-size:13px;color:var(--muted)}.buybox .btn.ghost{background:#fff}.buybox .btn.ghost:hover{background:#e5e8eb}
+article h3{font-size:clamp(18px,2.2vw,20px);margin-top:32px}
