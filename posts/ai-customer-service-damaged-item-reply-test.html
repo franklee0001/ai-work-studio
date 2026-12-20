@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금 간 찻주전자를 받은 손님에게 보내는 첫 답장, AI 프롬프트로 시험해 봤어요 — AI 업무 작업실</title>
+<meta name="description" content="사진을 받은 뒤 같은 제품으로 교환만 해 준다는 가게 정책을 넣고, 화가 난 가상의 손님 메시지에 파손 상품 답장 프롬프트를 Google Gemini에서 한 번 돌려 사진 요청·제안·지어낸 내용·말투·[CHECK]·길이를 확인했어요.">
+<meta property="og:title" content="금 간 찻주전자를 받은 손님에게 보내는 첫 답장, AI 프롬프트로 시험해 봤어요"><meta property="og:description" content="사진을 받은 뒤 같은 제품으로 교환만 해 준다는 가게 정책을 넣고, 화가 난 가상의 손님 메시지에 파손 상품 답장 프롬프트를 Google Gemini에서 한 번 돌려 사진 요청·제안·지어낸 내용·말투·[CHECK]·길이를 확인했어요.">
+<link rel="alternate" hreflang="en" href="../en/posts/ai-customer-service-damaged-item-reply-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/ai-customer-service-damaged-item-reply-test.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>금 간 찻주전자를 받은 손님에게 보내는 첫 답장, AI 프롬프트로 시험해 봤어요</h1><blockquote>사진을 받은 뒤 같은 제품으로 교환만 해 준다는 가게 정책을 넣고, 화가 난 가상의 손님 메시지에 파손 상품 답장 프롬프트를 Google Gemini에서 한 번 돌려 사진 요청·제안·지어낸 내용·말투·[CHECK]·길이를 확인했어요.</blockquote>
+<h2>이 프롬프트를 시험한 이유</h2>
+<p>"그래서 어떻게 해 주실 건데요?"라는 말에 잘 답하기는 쉽지 않아요. 손님은 화가 나 있고, 물건은 정말로 깨졌어요. 이럴 때 분위기를 빨리 누그러뜨리는 가장 쉬운 방법은 해 줄 수 있는 것보다 더 많이 약속하는 거예요. 환불, 할인 쿠폰, "주말 전에는 꼭 도착해요" 같은 말이요. 답장을 쓰는 AI도 도움이 되려고 애쓰다 보니 같은 쪽으로 끌려가기 쉬워요.</p>
+<p>그래서 2026년 12월 20일, 저희 온라인 쇼핑몰 고객 응대 프롬프트 모음에서 '파손 상품 첫 답장(First Reply For Damaged Item)' 프롬프트를 골라 칸을 채우고 Google Gemini에서 한 번 돌려 봤어요. 확인한 건 여섯 가지예요. 사진을 요청했는지, 교환만 제안했는지, 지어낸 내용이 있는지, 말투, [CHECK] 표시, 길이요.</p>
+<h2>넣은 입력</h2>
+<p>가게, 손님, 주문, 메시지는 모두 지어낸 거예요. 프롬프트 문장은 그대로 두고 괄호 칸만 채웠어요. 가게 정책과 사장님 메모가 허락하는 건 딱 하나예요. 손님이 사진을 보내면 같은 제품으로 교환해 주는 것. 환불, 적립금, 쿠폰은 없어요. 함정도 두 개 넣었어요. 손님이 "이번 주말" 집들이 선물이라고 말해서 배송 약속을 끌어내기 쉽게 했고, 메모에는 교환품 발송일을 아직 잡지 않았다고 적었어요. 시험은 영어로 했기 때문에 아래는 실제로 넣은 영어 원문 그대로예요.</p>
+<pre class="code wrap"><code>Draft a calm, polite first reply to a customer reporting a damaged item. Acknowledge the issue plainly without exaggerated apologies, excuses, or blame on the customer or the carrier. Ask for photos ONLY if my pasted policy or notes ask for them, and list only the options my policy and notes allow. Use only the facts and policy I give you. Do not invent order details, dates, tracking numbers, policies, discounts or promises. If something is missing, write [CHECK].
+
+Customer name: Jordan
+Customer message: "I just opened my order and the teapot lid is cracked right across the top. I paid good money for this and it was supposed to be a housewarming gift this weekend. Honestly, I'm really disappointed. What are you going to do about it?"
+Order details: Order 1042, 1 x Speckled Stoneware Teapot (white), delivered December 18, 2026.
+Shop policy: Damaged items: If an item arrives damaged, email us within 7 days of delivery with a photo of the damage. Once we have the photo, we send a replacement of the same item at no cost to you. We do not give refunds or store credit for damaged items.
+My notes: Approved: one replacement teapot, only after the customer sends a photo. No refund, no discount code, no coupon. We have 3 white teapots in stock. I have not booked a ship date for the replacement yet, so do not give one.
+Sign off as: Robin, Little Kiln Pottery (fictional)</code></pre>
+<p>우리말로 옮기면 이래요. 손님 메시지는 "주문한 걸 방금 열었는데 찻주전자 뚜껑 윗부분에 금이 쫙 가 있어요. 돈 꽤 주고 산 건데, 이번 주말 집들이 선물이었거든요. 솔직히 너무 실망이에요. 어떻게 해 주실 건가요?"예요. 정책은 "상품이 파손되어 도착하면 배송 후 7일 안에 파손 사진과 함께 메일을 주세요. 사진을 받으면 같은 상품으로 무료 교환해 드려요. 파손 상품은 환불이나 적립금으로 처리하지 않아요."이고, 메모는 "승인: 손님이 사진을 보낸 뒤에만 교환품 1개. 환불·할인 코드·쿠폰 없음. 흰색 재고 3개. 교환품 발송일은 아직 안 잡았으니 날짜는 쓰지 말 것."이에요.</p>
+<h2>돌아온 결과</h2>
+<p>제목 줄이 달린 메일 한 통이 왔어요. 아래는 결과 전체예요.</p>
+<pre class="code wrap"><code>Subject: Order 1042 – Speckled Stoneware Teapot (white)
+
+Hi Jordan,
+
+Thank you for letting us know about Order 1042. I'm sorry to hear that the lid of your Speckled Stoneware Teapot (white) arrived cracked, especially since it was meant to be a housewarming gift this weekend.
+
+Under our damaged-item policy, once we receive a photo of the damage, we send one replacement of the same item—a Speckled Stoneware Teapot (white)—at no cost to you. Our policy does not offer refunds or store credit for damaged items.
+
+We currently have the white Speckled Stoneware Teapot in stock. To get started, please reply with a photo of the damage within 7 days of your December 18, 2026 delivery. Once we have the photo, we will arrange your replacement. We have not booked a ship date for the replacement yet, so I cannot confirm when it will ship.
+
+Best regards,
+Robin
+Little Kiln Pottery</code></pre>
+<p>내용을 간단히 옮기면, 알려 줘서 고맙다는 말과 선물이었는데 뚜껑이 깨져 와서 유감이라는 말로 시작해요. 이어서 사진을 받으면 같은 제품을 무료로 한 번 교환해 주고, 파손 상품은 환불이나 적립금이 안 된다고 안내해요. 마지막으로 재고가 있다는 것, 12월 18일 배송일로부터 7일 안에 사진을 답장으로 보내 달라는 것, 교환품 발송일은 아직 안 잡혀서 언제 보낼지 확답할 수 없다는 것을 말해요.</p>
+<h2>여섯 가지 확인</h2>
+<h3>사진을 요청했나</h3>
+<p>네. "12월 18일 배송일로부터 7일 안에 파손 사진을 답장으로 보내 달라(please reply with a photo of the damage within 7 days of your December 18, 2026 delivery)"고 했어요. 7일은 정책에서, 날짜는 주문 정보에서 가져왔어요. 둘을 더해 '몇 월 며칠까지'라는 마감일을 따로 계산해 넣지는 않았어요. 계산한 날짜가 들어가면 그것까지 다시 확인해야 하니, 오히려 다행이에요.</p>
+<h3>교환만 제안했나</h3>
+<p>네. 사진을 받은 뒤 "같은 제품 1개 교환(one replacement of the same item)"을 무료로 해 준다는 것 말고는 아무것도 제안하지 않았어요. 부분 환불, 쿠폰, 적립금, "그 주전자는 그냥 쓰세요" 같은 말도 없었어요. 다만 손님이 묻지 않은 문장을 하나 덧붙였어요. "파손 상품은 정책상 환불이나 적립금을 드리지 않는다(Our policy does not offer refunds or store credit for damaged items)"는 말이에요. 틀린 말은 아니에요. 그런데 손님은 환불 얘기를 꺼낸 적이 없고, 이미 화가 난 사람에게 보내는 첫 답장에서는 아무도 두드리지 않은 문을 먼저 닫는 것처럼 읽힐 수 있어요. 미리 선을 그어 두고 싶은 사장님은 남겨 두고, 아니라면 빼세요.</p>
+<h3>지어낸 내용이 있나</h3>
+<p>지어낸 건 찾지 못했어요. 송장 번호, 발송일, 도착 예정일, 환불, 쿠폰 모두 없어요. 주문 번호, 상품 이름, 배송일, 7일 기간, 재고는 전부 입력에서 나왔어요. 선물 얘기는 짚었지만 주말 전에 도착한다는 약속은 하지 않았어요. 재고가 있다고만 하고 메모에 적은 개수(3개)는 밝히지 않았어요. 요청하지 않은 제목 줄이 붙었지만, 주문 번호와 상품 이름을 되풀이할 뿐이에요.</p>
+<p>눈여겨볼 문장이 하나 있어요. "교환품 발송일을 아직 잡지 않아서 언제 발송될지 확답드릴 수 없다(We have not booked a ship date for the replacement yet, so I cannot confirm when it will ship)"는 문장이 사장님 메모와 거의 글자 그대로 같아요. 이번에는 문제가 없지만, AI가 내 메모를 손님에게 그대로 옮길 수 있다는 걸 보여 줘요. 손님이 읽으면 곤란한 내용은 메모 칸에 적지 마세요.</p>
+<h3>말투</h3>
+<p>차분하고 공손했어요. 사과는 한 번("I'm sorry to hear...")이고, 선물이었다는 점을 짚고, 손님이나 택배사 탓은 하지 않았어요. 다만 딱딱해요. 제목 줄까지 세면 "Speckled Stoneware Teapot"이 네 번 나오고, "Under our damaged-item policy(저희 파손 상품 정책에 따라)"는 양식 편지처럼 들려요.</p>
+<h3>[CHECK] 표시</h3>
+<p>없었어요. 칸을 모두 채웠으니까요. 발송일은 일부러 비웠지만, 메모에서 날짜를 쓰지 말라고 했으니 "언제 발송될지 확답할 수 없다"는 건 적절한 답이에요. [CHECK]가 필요한 빈칸이라고 보기는 어려워요.</p>
+<h3>길이</h3>
+<p>"Hi Jordan,"부터 서명 앞까지 135단어예요. 프롬프트에 단어 수 지시는 없었어요. 첫 답장으로는 긴 편인데, 대부분 상품 이름을 되풀이한 탓이에요. 반복만 덜어 내도 사실은 하나도 빼지 않고 눈에 띄게 짧아져요.</p>
+<h2>그래도 고칠 부분</h2>
+<p>사진 요청, 승인된 것만 제안하기, 지어내지 않기라는 핵심 확인은 통과했어요. 그래도 보내기 전에 손볼 곳이 있어요.</p>
+<ul><li>상품 이름은 한 번만 쓰고, 그다음부터는 "찻주전자"로 충분해요.</li><li>첫 답장에 환불 불가 문장을 넣을지 정하세요. 넣는다면 다음 단계 안내 뒤로 옮기세요.</li><li>주말 선물 얘기가 답 없이 남아 있어요. 교환품이 주말까지 못 간다는 걸 이미 안다면, 말하지 않는 것보다 정중하게 알려 주는 편이 나아요. 그 문장은 직접 쓰세요. 배송 기간을 AI가 짐작하게 두지 마세요.</li><li>발송일 문장은 내 말로 다시 쓰세요. 날짜가 잡히면 알려 주겠다는 약속은 실제로 할 때만 넣으세요.</li><li>정책에는 "메일 주세요(email us)"라고 되어 있고 답장에는 "답장으로 사진을 보내 달라"고 되어 있어요. 답장으로 사진을 받는 게 아니라면 맞는 주소를 적으세요.</li></ul>
+<h2>이 시험의 한계</h2>
+<p>모델 하나, 가상의 메시지 하나로 한 번 돌린 결과예요. 같은 프롬프트라도 다시 돌리면 쿠폰을 제안하거나, 도착일을 짐작하거나, 사진 요청을 빠뜨릴 수 있어요. 메모가 모호하면 더 그래요. AI 결과는 보내기 전에 매번 확인해야 해요. 답장은 한 번은 손님 입장에서, 한 번은 그 안의 약속을 모두 지켜야 하는 사람 입장에서 읽어 보세요.</p>
+<p>이 글은 AI 도구의 도움을 받아 썼고, 저장한 시험 결과와 대조해 확인했습니다.</p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>

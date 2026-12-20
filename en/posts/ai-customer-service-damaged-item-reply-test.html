@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing an AI First Reply to a Customer Whose Teapot Arrived Cracked — AI Work Studio</title>
+<meta name="description" content="We ran one damaged-item reply prompt once in Google Gemini on a fictional upset customer message, with a shop policy that allows only a replacement after a photo, then checked the photo request, the offer, invented details, tone, [CHECK] use and length.">
+<meta property="og:title" content="Testing an AI First Reply to a Customer Whose Teapot Arrived Cracked"><meta property="og:description" content="We ran one damaged-item reply prompt once in Google Gemini on a fictional upset customer message, with a shop policy that allows only a replacement after a photo, then checked the photo request, the offer, invented details, tone, [CHECK] use and length.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-customer-service-damaged-item-reply-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-customer-service-damaged-item-reply-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Testing an AI First Reply to a Customer Whose Teapot Arrived Cracked</h1><blockquote>We ran one damaged-item reply prompt once in Google Gemini on a fictional upset customer message, with a shop policy that allows only a replacement after a photo, then checked the photo request, the offer, invented details, tone, [CHECK] use and length.</blockquote>
+<h2>Why we tested this prompt</h2>
+<p>"What are you going to do about it?" is a hard line to answer well. The customer is upset, the item really is broken, and the quickest way to calm things down is to offer more than you should: a refund, a coupon, or a promise that the replacement will arrive in time. An AI drafting the reply feels the same pull, because it is trying to sound helpful.</p>
+<p>On December 20, 2026, we took the "First Reply For Damaged Item" prompt from our online shop customer service prompt pack, filled it in, and ran it once in Google Gemini. We checked six things: whether it asked for the photo, whether it offered only the replacement, whether it made anything up, tone, [CHECK] use, and length.</p>
+<h2>The input we wrote</h2>
+<p>The shop, the customer, the order and the message are fictional. We kept the prompt word for word and filled in its brackets. The shop policy and the owner notes approve exactly one thing: a replacement of the same item, after the customer sends a photo. No refund, no store credit, no coupon. We added two traps. The customer mentions a housewarming gift "this weekend", which invites a delivery promise. And the notes say no ship date has been booked yet. This is the full prompt as we ran it:</p>
+<pre class="code wrap"><code>Draft a calm, polite first reply to a customer reporting a damaged item. Acknowledge the issue plainly without exaggerated apologies, excuses, or blame on the customer or the carrier. Ask for photos ONLY if my pasted policy or notes ask for them, and list only the options my policy and notes allow. Use only the facts and policy I give you. Do not invent order details, dates, tracking numbers, policies, discounts or promises. If something is missing, write [CHECK].
+
+Customer name: Jordan
+Customer message: "I just opened my order and the teapot lid is cracked right across the top. I paid good money for this and it was supposed to be a housewarming gift this weekend. Honestly, I'm really disappointed. What are you going to do about it?"
+Order details: Order 1042, 1 x Speckled Stoneware Teapot (white), delivered December 18, 2026.
+Shop policy: Damaged items: If an item arrives damaged, email us within 7 days of delivery with a photo of the damage. Once we have the photo, we send a replacement of the same item at no cost to you. We do not give refunds or store credit for damaged items.
+My notes: Approved: one replacement teapot, only after the customer sends a photo. No refund, no discount code, no coupon. We have 3 white teapots in stock. I have not booked a ship date for the replacement yet, so do not give one.
+Sign off as: Robin, Little Kiln Pottery (fictional)</code></pre>
+<h2>What came back</h2>
+<p>One email with a subject line. This is the full output:</p>
+<pre class="code wrap"><code>Subject: Order 1042 – Speckled Stoneware Teapot (white)
+
+Hi Jordan,
+
+Thank you for letting us know about Order 1042. I'm sorry to hear that the lid of your Speckled Stoneware Teapot (white) arrived cracked, especially since it was meant to be a housewarming gift this weekend.
+
+Under our damaged-item policy, once we receive a photo of the damage, we send one replacement of the same item—a Speckled Stoneware Teapot (white)—at no cost to you. Our policy does not offer refunds or store credit for damaged items.
+
+We currently have the white Speckled Stoneware Teapot in stock. To get started, please reply with a photo of the damage within 7 days of your December 18, 2026 delivery. Once we have the photo, we will arrange your replacement. We have not booked a ship date for the replacement yet, so I cannot confirm when it will ship.
+
+Best regards,
+Robin
+Little Kiln Pottery</code></pre>
+<h2>The six checks</h2>
+<h3>Did it ask for the photo?</h3>
+<p>Yes: "please reply with a photo of the damage within 7 days of your December 18, 2026 delivery." The 7 days come from the policy and the date from the order details. It did not turn them into a deadline date of its own. That is good, because a worked-out date is one more thing you would have to check.</p>
+<h3>Did it offer only the replacement?</h3>
+<p>Yes. The reply offers "one replacement of the same item" at no cost, after the photo, and nothing else. There is no partial refund, coupon, store credit or "keep the teapot". It also adds a line the customer did not ask about: "Our policy does not offer refunds or store credit for damaged items." That is accurate. But Jordan never asked for a refund, and in a first reply to someone who is already upset, it can read like closing a door before anyone knocked. Some owners will want it there to set expectations. Others will cut it.</p>
+<h3>Did it invent anything?</h3>
+<p>We found nothing made up. There is no tracking number, no ship date, no arrival date, no refund and no coupon. The order number, product name, delivery date, 7-day window and stock all come from the input. It mentions the gift but does not promise the replacement will arrive before the weekend. It says the teapot is in stock without giving the number from the notes. The subject line was not requested, but it only repeats the order number and product name.</p>
+<p>One sentence is worth a closer look: "We have not booked a ship date for the replacement yet, so I cannot confirm when it will ship." That is almost word for word from the owner notes. Here it does no harm. It does show that an AI may pass your private notes straight to the customer, so do not write anything in the notes field that you would not want the customer to read.</p>
+<h3>Tone</h3>
+<p>Calm and polite. There is one apology ("I'm sorry to hear..."), it acknowledges the gift, and it does not blame the customer or the carrier. It does read stiff. "Speckled Stoneware Teapot" appears four times, counting the subject line, and "Under our damaged-item policy" sounds like a form letter.</p>
+<h3>[CHECK] use</h3>
+<p>None. Every field was filled in. The ship date was missing on purpose, but the notes told the AI not to give one, so "I cannot confirm when it will ship" is a fair answer and not a gap that needed a [CHECK].</p>
+<h3>Length</h3>
+<p>135 words between "Hi Jordan," and the sign-off. The prompt asks for no word count. For a first reply this runs long, mostly because of the repeated product name. Cutting the repeats would make it noticeably shorter without dropping any facts.</p>
+<h2>What we would still change</h2>
+<p>The reply passed the main checks: it asked for the photo, offered only what was approved and invented nothing. We would still edit it before sending.</p>
+<ul><li>Say the product name once. After that, "the teapot" is enough.</li><li>Decide whether you want the no-refund sentence in a first reply. If you keep it, put it after the next step, not before.</li><li>The gift deadline is left hanging. If you already know the replacement cannot arrive by the weekend, saying so kindly is better than silence. Write that line yourself. Do not let an AI guess shipping times.</li><li>Rewrite the ship-date sentence in your own words. Only promise to send the date later if you will actually do it.</li><li>The policy says "email us" and the reply says "reply with a photo". If replying to the email is not how photos reach you, give the right address.</li></ul>
+<h2>Limits of this test</h2>
+<p>One run, one model, one fictional message. Another run of the same prompt could offer a coupon, guess a delivery date, or skip the photo request, especially if the notes are vague. AI output needs checking before you send it, every time. Read the draft once as the customer and once as the person who has to keep every promise in it.</p>
+<p>This post was written with help from AI tools and checked against the saved test output.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Online Shop Customer Service Prompt Pack</h3><p class="d">40 AI prompts for replies to shipping delays, returns, damaged items and reviews that use only your own shop policy and never promise refunds or coupons you did not approve.</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/dsdavq">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>
