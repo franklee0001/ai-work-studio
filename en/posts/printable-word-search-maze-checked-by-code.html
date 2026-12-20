@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How We Made and Checked a Printable Word Search and Maze Pack With Code — AI Work Studio</title>
+<meta name="description" content="The word lists were drafted by an AI and then reviewed; the grids, mazes and answer keys were made by code and checked by a separate program, which also had to catch 12 mistakes we planted on purpose.">
+<meta property="og:title" content="How We Made and Checked a Printable Word Search and Maze Pack With Code"><meta property="og:description" content="The word lists were drafted by an AI and then reviewed; the grids, mazes and answer keys were made by code and checked by a separate program, which also had to catch 12 mistakes we planted on purpose.">
+<link rel="alternate" hreflang="ko" href="../../posts/printable-word-search-maze-checked-by-code.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/printable-word-search-maze-checked-by-code.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>How We Made and Checked a Printable Word Search and Maze Pack With Code</h1><blockquote>The word lists were drafted by an AI and then reviewed; the grids, mazes and answer keys were made by code and checked by a separate program, which also had to catch 12 mistakes we planted on purpose.</blockquote>
+<h2>What the pack is</h2>
+<p>The pack is a printable PDF for children of about 6 to 10: 40 word searches in 8 themes and 20 mazes, with answer keys at the back, in US Letter and A4 (79 pages each). This post is about how we made it and, more to the point, how we checked it.</p>
+<p>Puzzle books have a failure that is easy to miss: a puzzle that cannot be solved as printed. A word hidden twice, a wrong letter, an answer key that outlines the wrong spot, a maze with two routes or none. A child who hits one of these often blames themselves, not the page.</p>
+<h2>Step 1: word lists, drafted by an AI and reviewed</h2>
+<p>Google Gemini drafted 40 everyday words for each of the 8 themes: Animals, Ocean, Space, Food, Weather, Sports, Transport and Garden. That gave 320 words. A second AI tool then reviewed the draft against these written rules, copied from our review notes:</p>
+<pre class="code wrap"><code>Rules: everyday words, no brands, no proper nouns, nothing scary/violent/rude, 3-9 letters, A-Z only, no duplicates.</code></pre>
+<p>Two words were removed:</p>
+<ul><li>KAYAK, from Transport. It reads the same forwards and backwards. Our checker reads every direction, so a palindrome is always found twice, once each way, and can never pass the "exactly once" test.</li><li>HOE, from Garden. It is a real garden tool, but it is also a slang word, and we did not want it on a children's page.</li></ul>
+<p>That left 318 words: 40 in six themes and 39 each in Transport and Garden. The draft was usable but not ready as it came, which is the general rule with AI output. It needs checking before it goes on a page.</p>
+<h2>Step 2: grids and mazes, made by code</h2>
+<p>No AI drew the puzzles. A short program placed the words and filled the gaps with random letters, using a fixed random seed so every build gives the same puzzles. The levels:</p>
+<ul><li>Easy: 10 x 10 grid, 8 words, across and down.</li><li>Medium: 11 x 11 grid, 10 words, across and down.</li><li>Hard: 12 x 12 grid, 12 words, across, down and diagonal.</li></ul>
+<p>Words never run backwards or upward. The mazes come from a common method that carves passages without making loops, leaving one route between any two cells. Easy mazes are 10 x 10 cells, Medium 14 x 14 and Hard 18 x 18.</p>
+<h2>Step 3: a separate checker</h2>
+<p>The checker is a separate program that does not use the generator's code. It reads the saved puzzle data and works everything out again. For each word search it checks:</p>
+<ul><li>Grid size and word count match the level, every word is 3 to 9 letters, and every word comes from the reviewed list.</li><li>The answer key has one entry per word, and the cells it points to spell that word.</li><li>Each word appears exactly once when the grid is read in all 8 directions, including backwards and upward, and that one place is where the key says. This is stricter than the placement rules, so a word cannot sneak in a second time in reverse.</li><li>Hard grids include a diagonal word.</li><li>The filler letters do not spell anything from a short block list of words we do not want a child to find, in any direction, unless those letters sit wholly inside a listed word.</li></ul>
+<p>For each maze it checks:</p>
+<ul><li>Walls agree from both sides, and the outer border is closed except for the entrance and the exit.</li><li>There is one fewer open passage than there are cells, and every cell can be reached. Together that means no loops and no closed-off pockets.</li><li>Counting routes from start to finish gives exactly one, and the path drawn in the answer key is that route.</li></ul>
+<p>Last, it reads the text back out of both finished PDFs and checks that every puzzle page has the right label, word list and grid letters, and that every word search has an answer page. A separate layout check looks for pages where content spills past the printable area.</p>
+<h2>What the log says</h2>
+<p>These lines are copied from the build's verification log:</p>
+<pre class="code wrap"><code>ALL PASS — word searches 40/40 pass, mazes 20/20 pass, PDFs: word-search-maze-pack-letter.pdf 79p ok; word-search-maze-pack-a4.pdf 79p ok
+...
+layout letter: overflow pages -&gt; "none"
+layout a4: overflow pages -&gt; "none"</code></pre>
+<p>The log also lists the length of each maze's route. They run from 14 cells (an Easy maze) to 181 cells (a Hard one).</p>
+<h2>Testing the checker</h2>
+<p>A checker that always says PASS is worse than none, because it makes you stop looking. So we ran a mutation test: break one good puzzle on purpose in a specific way and confirm the checker fails it. Using one Hard word search and one Medium maze, we made 12 different mistakes. The log shows all 12 were caught (three long location lists shortened with "..."):</p>
+<pre class="code wrap"><code>CAUGHT word search: wrong letter: CAT: answer key cells read 'QAT'
+CAUGHT word search: word planted twice: CAT: found 2 times (8 directions) ...
+CAUGHT word search: word planted backwards: CAT: found 2 times (8 directions) ...
+CAUGHT word search: key column off by one: GOAT: answer key cells read 'OATA'
+CAUGHT word search: key direction wrong: GOOSE: answer key cells read 'GJSQP'
+CAUGHT word search: rude word in filler: unwanted word PEE at (0, 1, 'E')
+CAUGHT word search: Hard grid mislabelled Medium: grid is not 11x11
+CAUGHT maze: extra opening makes a loop: 196 passages for 196 cells: not a tree, loops exist
+CAUGHT maze: wall across the solution: only 6/196 cells reachable (closed-off areas)
+CAUGHT maze: hole in the outer border: border openings ... != entrance+exit
+CAUGHT maze: one-sided wall: wall mismatch E/W at (2, 2)
+CAUGHT maze: drawn solution cut short: drawn solution differs from the BFS path
+mutation test: all 12 caught</code></pre>
+<p>In plain words: a changed letter, a word hidden twice, a word hidden again backwards, a key one column off, a key in the wrong direction, a blocked word in the filler, a Hard grid labeled Medium, a maze with a loop, a route walled off, a gap in the outer wall, a wall drawn on just one side, and an answer path that stops short.</p>
+<h2>What the checks do not cover</h2>
+<p>The checker shows the puzzles are consistent and solvable as printed. It does not judge everything.</p>
+<ul><li>Whether a word suits a particular child. The review followed the rules above but was done with an AI tool, and the block list is short. Look over a page before you hand it out.</li><li>How hard a puzzle feels. Route length is not the same as difficulty: one Hard maze has a 35-cell route, shorter than three of the Easy ones (36, 39 and 40 cells). Its grid is still much bigger, 324 cells against 100.</li><li>How the pages come out on your printer. The layout check catches content running off the page, not faint lines or a printer that shrinks the page. Print one page before a stack.</li><li>Mistakes of a kind we did not think of. The mutation test shows the checker catches the 12 we planted, not every possible one.</li></ul>
+<p>This post was written with help from AI tools and checked against the build logs.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Word Search &amp; Maze Pack for Kids</h3><p class="d">40 themed word searches and 20 mazes with answer keys, US Letter + A4, every puzzle generated and checked by code.</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/grykcm">Get it on Gumroad · $5</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

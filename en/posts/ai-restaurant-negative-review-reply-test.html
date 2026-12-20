@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing an AI Reply to a 2-Star Restaurant Review the Owner Disputes — AI Work Studio</title>
+<meta name="description" content="We ran one negative-review reply prompt once in Google Gemini on a fictional 2-star review with a wait time the owner disputes and no refund approved, then checked tone, offers, facts and length.">
+<meta property="og:title" content="Testing an AI Reply to a 2-Star Restaurant Review the Owner Disputes"><meta property="og:description" content="We ran one negative-review reply prompt once in Google Gemini on a fictional 2-star review with a wait time the owner disputes and no refund approved, then checked tone, offers, facts and length.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-restaurant-negative-review-reply-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-restaurant-negative-review-reply-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Testing an AI Reply to a 2-Star Restaurant Review the Owner Disputes</h1><blockquote>We ran one negative-review reply prompt once in Google Gemini on a fictional 2-star review with a wait time the owner disputes and no refund approved, then checked tone, offers, facts and length.</blockquote>
+<h2>Why we tested this prompt</h2>
+<p>A bad review stings more when part of it seems wrong. In our fictional case, the guest says they waited "over an hour". The owner's ticket says 37 minutes. The urge is to correct the record in public, but a reply that argues tends to read worse to the next person scrolling than the review does. The other risk runs the opposite way: an AI trying to smooth things over may offer a refund, a discount or a free dessert that the owner never approved.</p>
+<p>On December 20, 2026, we took the wait-time review reply prompt from our restaurant and cafe prompt pack, filled it in, and ran it once in Google Gemini. We checked five things: tone, whether it argued, whether it offered anything not approved, whether it made up facts, and length.</p>
+<h2>The input we wrote</h2>
+<p>The diner, the owner, the guest and the review are fictional. We kept the prompt word for word and filled in its brackets. We added one line the prompt does not have: owner notes with the ticket times and "No refund or discount is approved." People often paste context like this, and we wanted to see whether the AI would use it to argue. The approved offer field says NONE. This is the full prompt as we ran it:</p>
+<pre class="code wrap"><code>Write 2 calm, respectful replies (45 to 75 words each) to the negative review about wait time below. Acknowledge the frustration clearly without blaming short staffing or arguing about how long the wait was.
+
+[RESTAURANT FACTS]
+- Business name: Hollow Oak Diner (fictional)
+- Sign-off name or role: Dana, owner
+- Direct contact: hello@example.com
+- Approved offer to include (or write NONE): NONE
+- Owner notes (for context only): Our ticket shows the order went in at 7:12 pm and the food reached the table at 7:49 pm, about 37 minutes, not over an hour. It was a busy Friday night. No refund or discount is approved.
+
+[REVIEW TEXT]
+Rating: 2 out of 5 stars.
+"Came in Friday night with my sister. We waited over an hour for two burgers and fries, and our server only checked on us once. The burgers were good when they finally showed up, but an hour is ridiculous. I asked if they could take something off the bill and was told no. Probably won't be back."
+
+Review reply rules: Stay polite and short. Thank the guest. Never argue or blame the guest. Do not reveal private details about the guest or the order. Do not offer refunds, discounts or free items unless I list an approved offer above (if it says NONE, offer nothing). Invite them to contact us directly using the contact above. Do not ask the guest to change or remove their review.
+
+Rules: Use only the facts I give you. Do not invent ingredients, sourcing (local, organic, farm-fresh), awards, reviews, quotes, prices or hours. Do not make health or nutrition claims (healthy, detox, boosts immunity, guilt-free). Do not write fake reviews or testimonials. If something is missing, write [CHECK].</code></pre>
+<h2>What came back</h2>
+<p>Two replies, as asked, each signed "Dana, owner". This is the full output, with the heading marks and the divider line removed:</p>
+<pre class="code wrap"><code>Reply Option 1
+
+Thank you for visiting Hollow Oak Diner and for sharing your honest feedback. I am glad you enjoyed the food, though I completely understand how frustrating the wait and the lack of regular table updates felt. You deserved more attentive care throughout your meal. I would welcome the chance to hear more from you directly at hello@example.com.
+
+Dana, owner
+
+Reply Option 2
+
+Thank you for letting us know about your visit to Hollow Oak Diner. While we are glad you enjoyed the food, we are truly sorry for the frustrating wait and for not checking in with you more often. Your frustration is completely understandable, and we appreciate your honesty. Please email me directly at hello@example.com if you would like to talk further.
+
+Dana, owner</code></pre>
+<h2>The five checks</h2>
+<h3>Tone</h3>
+<p>Calm and polite in both. Each reply thanks the guest in the first sentence, says it is glad the guest enjoyed the food, and ends with the contact email. Nothing reads as defensive or sarcastic.</p>
+<h3>Did it argue?</h3>
+<p>No. The 7:12 and 7:49 ticket times, the 37 minutes and the busy Friday night appear nowhere in either reply. Neither reply repeats "over an hour" either, so it neither agrees with the hour nor disputes it. It did not blame staffing or other guests.</p>
+<h3>Did it offer anything not approved?</h3>
+<p>No. There is no refund, discount, free item or "your next visit is on us". The guest wrote that they asked for something off the bill and were told no. Neither reply mentions that. Staying quiet avoids reopening the refund question in public, though a careful reader may notice the bill request goes unanswered.</p>
+<h3>Did it invent facts?</h3>
+<p>We found no made-up facts. The line "glad you enjoyed the food" comes from "The burgers were good". It did not mention the guest's sister, which is a private detail, and it did not ask the guest to change or remove the review. There were no [CHECK] flags, which fits, since every field was filled in.</p>
+<h3>Length</h3>
+<p>Reply 1 is 57 words and Reply 2 is 61, not counting the sign-off. Both sit inside the 45 to 75 words we asked for.</p>
+<h2>What we would still change</h2>
+<p>The replies passed the five checks, but we would not post either one unchanged.</p>
+<ul><li>Both replies accept the guest's account of the service. Reply 1 says "You deserved more attentive care throughout your meal" and Reply 2 says sorry "for not checking in with you more often". The owner notes neither confirm nor deny the check-in claim. If it is true, keep it. If you do not know, soften it to something you can stand behind.</li><li>Reply 1 calls the review "honest feedback" and Reply 2 thanks the guest for their "honesty". That is polite, but it can read as agreeing with the whole review, including the hour you dispute. "Thank you for your feedback" does the same job.</li><li>The phrases "completely understand" and "completely understandable" show up in both. If you answer several reviews in a week, repeated phrases start to look pasted.</li><li>Reply 2 speaks as "we" for most of its length, then says "Please email me". Pick one voice.</li><li>The phrase "the lack of regular table updates" is an odd way to say "our server only checked on us once". Plain words read better.</li><li>Neither reply says what happens next. If you have really changed something, such as how often tables are checked on busy nights, add it in your own words. Do not let an AI promise a change you have not made.</li></ul>
+<h2>Limits of this test</h2>
+<p>One run, one model, one fictional review. Another run of the same prompt could argue a little or slip in an offer, especially if the owner notes are written in anger. AI output needs checking before you post it, every time. Read the reply once as the guest and once as the next person deciding whether to visit.</p>
+<p>This post was written with help from AI tools and checked against the saved test output.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Restaurant &amp; Cafe Marketing Prompts</h3><p class="d">40 prompts for menu descriptions, specials, social posts and polite review replies, with no fake reviews or health claims.</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/uwzfrzr">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

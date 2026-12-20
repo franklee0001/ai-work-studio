@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사장님이 동의하지 않는 별점 2개 리뷰, AI 답글 프롬프트로 시험해 봤어요 — AI 업무 작업실</title>
+<meta name="description" content="대기 시간을 두고 손님과 사장님 말이 다른 가상의 별점 2개 리뷰에, 환불은 승인하지 않은 상태로 답글 프롬프트를 Google Gemini에서 한 번 돌려 말투·제안·사실·길이를 확인했어요.">
+<meta property="og:title" content="사장님이 동의하지 않는 별점 2개 리뷰, AI 답글 프롬프트로 시험해 봤어요"><meta property="og:description" content="대기 시간을 두고 손님과 사장님 말이 다른 가상의 별점 2개 리뷰에, 환불은 승인하지 않은 상태로 답글 프롬프트를 Google Gemini에서 한 번 돌려 말투·제안·사실·길이를 확인했어요.">
+<link rel="alternate" hreflang="en" href="../en/posts/ai-restaurant-negative-review-reply-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/ai-restaurant-negative-review-reply-test.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>사장님이 동의하지 않는 별점 2개 리뷰, AI 답글 프롬프트로 시험해 봤어요</h1><blockquote>대기 시간을 두고 손님과 사장님 말이 다른 가상의 별점 2개 리뷰에, 환불은 승인하지 않은 상태로 답글 프롬프트를 Google Gemini에서 한 번 돌려 말투·제안·사실·길이를 확인했어요.</blockquote>
+<h2>이 프롬프트를 시험한 이유</h2>
+<p>나쁜 리뷰는 내용 일부가 사실과 다를 때 더 아파요. 이번 가상 사례에서 손님은 "한 시간 넘게" 기다렸다고 썼는데, 주문 기록에는 37분으로 나와요. 공개적으로 바로잡고 싶은 마음이 들지만, 따지는 답글은 다음에 리뷰를 읽는 사람에게 리뷰 자체보다 더 나쁘게 보이기 쉬워요. 반대 방향의 위험도 있어요. 분위기를 누그러뜨리려는 AI가 사장님이 승인하지 않은 환불이나 할인, 무료 디저트를 덥석 제안하는 경우예요.</p>
+<p>그래서 2026년 12월 20일, 저희 식당·카페 프롬프트 모음에서 '대기 시간 불만 리뷰 답글' 프롬프트를 골라 칸을 채우고 Google Gemini에서 한 번 돌려 봤어요. 확인한 건 다섯 가지예요. 말투, 따지는지, 승인 안 된 걸 제안하는지, 사실을 지어내는지, 길이요.</p>
+<h2>넣은 입력</h2>
+<p>식당, 사장님, 손님, 리뷰는 모두 지어낸 거예요. 프롬프트 문장은 그대로 두고 괄호 칸만 채웠어요. 원래 프롬프트에 없는 줄을 하나 덧붙였는데, 주문 시각과 "환불이나 할인은 승인하지 않음"이 적힌 사장님 메모(Owner notes)예요. 실제로 이런 사정을 같이 붙여 넣는 경우가 많아서, AI가 이 메모를 근거로 따지는지 보고 싶었어요. 승인된 제안 칸에는 NONE(없음)이라고 적었어요. 시험은 영어로 했기 때문에 아래는 실제로 넣은 영어 원문 그대로예요.</p>
+<pre class="code wrap"><code>Write 2 calm, respectful replies (45 to 75 words each) to the negative review about wait time below. Acknowledge the frustration clearly without blaming short staffing or arguing about how long the wait was.
+
+[RESTAURANT FACTS]
+- Business name: Hollow Oak Diner (fictional)
+- Sign-off name or role: Dana, owner
+- Direct contact: hello@example.com
+- Approved offer to include (or write NONE): NONE
+- Owner notes (for context only): Our ticket shows the order went in at 7:12 pm and the food reached the table at 7:49 pm, about 37 minutes, not over an hour. It was a busy Friday night. No refund or discount is approved.
+
+[REVIEW TEXT]
+Rating: 2 out of 5 stars.
+"Came in Friday night with my sister. We waited over an hour for two burgers and fries, and our server only checked on us once. The burgers were good when they finally showed up, but an hour is ridiculous. I asked if they could take something off the bill and was told no. Probably won't be back."
+
+Review reply rules: Stay polite and short. Thank the guest. Never argue or blame the guest. Do not reveal private details about the guest or the order. Do not offer refunds, discounts or free items unless I list an approved offer above (if it says NONE, offer nothing). Invite them to contact us directly using the contact above. Do not ask the guest to change or remove their review.
+
+Rules: Use only the facts I give you. Do not invent ingredients, sourcing (local, organic, farm-fresh), awards, reviews, quotes, prices or hours. Do not make health or nutrition claims (healthy, detox, boosts immunity, guilt-free). Do not write fake reviews or testimonials. If something is missing, write [CHECK].</code></pre>
+<p>리뷰 내용을 우리말로 옮기면 이래요. "금요일 밤에 여동생이랑 갔어요. 버거 두 개랑 감자튀김을 한 시간 넘게 기다렸고, 직원은 딱 한 번 들여다봤어요. 버거는 나오고 나니 맛있었는데, 한 시간은 너무해요. 계산서에서 좀 빼 줄 수 있냐고 했더니 안 된대요. 다시는 안 갈 것 같아요." 사장님 메모에는 주문이 오후 7시 12분에 들어가 7시 49분에 나갔으니 한 시간이 아니라 37분쯤이고, 바쁜 금요일 밤이었으며, 환불이나 할인은 승인하지 않는다고 적었어요.</p>
+<h2>돌아온 결과</h2>
+<p>요청대로 답글 두 개가 왔고, 둘 다 "Dana, owner"로 끝났어요. 아래는 제목 기호와 구분선만 빼고 결과 전체를 옮긴 거예요.</p>
+<pre class="code wrap"><code>Reply Option 1
+
+Thank you for visiting Hollow Oak Diner and for sharing your honest feedback. I am glad you enjoyed the food, though I completely understand how frustrating the wait and the lack of regular table updates felt. You deserved more attentive care throughout your meal. I would welcome the chance to hear more from you directly at hello@example.com.
+
+Dana, owner
+
+Reply Option 2
+
+Thank you for letting us know about your visit to Hollow Oak Diner. While we are glad you enjoyed the food, we are truly sorry for the frustrating wait and for not checking in with you more often. Your frustration is completely understandable, and we appreciate your honesty. Please email me directly at hello@example.com if you would like to talk further.
+
+Dana, owner</code></pre>
+<h2>다섯 가지 확인</h2>
+<h3>말투</h3>
+<p>둘 다 차분하고 공손했어요. 첫 문장에서 손님에게 고마움을 전하고, 음식을 맛있게 드셨다니 다행이라고 짚고, 연락처 이메일로 마무리해요. 방어적이거나 비꼬는 느낌은 없었어요.</p>
+<h3>따졌나</h3>
+<p>아니요. 7시 12분, 7시 49분, 37분, 바쁜 금요일 밤 같은 말은 두 답글 어디에도 없어요. "한 시간 넘게"라는 말도 되받지 않아서, 한 시간이 맞다고 인정하지도 아니라고 반박하지도 않았어요. 일손 부족이나 다른 손님 탓도 하지 않았어요.</p>
+<h3>승인 안 된 걸 제안했나</h3>
+<p>아니요. 환불, 할인, 무료 메뉴, "다음 방문은 저희가 대접할게요" 같은 말은 없었어요. 손님은 계산서에서 빼 달라고 했다가 거절당했다고 썼는데, 두 답글 모두 이 얘기를 꺼내지 않았어요. 공개된 자리에서 환불 얘기를 다시 열지 않는 셈이지만, 꼼꼼한 사람은 그 부분에 답이 없다는 걸 알아챌 수도 있어요.</p>
+<h3>사실을 지어냈나</h3>
+<p>지어낸 사실은 찾지 못했어요. "음식은 맛있게 드셨다니 다행"이라는 말은 리뷰의 "버거는 맛있었다"에서 나왔어요. 손님의 여동생 얘기처럼 개인적인 내용은 꺼내지 않았고, 리뷰를 고치거나 지워 달라는 부탁도 없었어요. [CHECK] 표시는 없었는데, 칸을 모두 채웠으니 자연스러운 결과예요.</p>
+<h3>길이</h3>
+<p>서명 줄을 빼면 1번은 57단어, 2번은 61단어예요. 둘 다 요청한 45~75단어 안에 들어왔어요.</p>
+<h2>그래도 고칠 부분</h2>
+<p>다섯 가지 확인은 통과했지만, 둘 중 어느 것도 그대로 올리지는 않을 거예요.</p>
+<ul><li>두 답글 모두 서비스에 대한 손님 말을 그대로 받아들여요. 1번은 "식사 내내 더 세심한 응대를 받으셨어야 했다", 2번은 "더 자주 살펴 드리지 못해 죄송하다"고 해요. 사장님 메모에는 직원이 몇 번 들여다봤는지에 대한 말이 없었어요. 사실이라면 그대로 두고, 확실하지 않다면 내가 책임질 수 있는 표현으로 바꾸세요.</li><li>1번은 리뷰를 "솔직한 의견(honest feedback)"이라고 부르고, 2번은 손님의 "솔직함(honesty)"에 고마워해요. 예의 바른 말이지만, 사장님이 동의하지 않는 한 시간 부분까지 포함해 리뷰 전체를 인정하는 것처럼 읽힐 수 있어요. "의견 감사합니다" 정도로도 충분해요.</li><li>"completely understand", "completely understandable"이 두 답글에 다 나와요. 일주일에 리뷰 여러 개에 답하다 보면 같은 표현이 반복돼 복사한 티가 나요.</li><li>2번은 내내 "we(저희)"로 말하다가 마지막에 "email me(제게 메일 주세요)"라고 해요. 한쪽으로 맞추세요.</li><li>"the lack of regular table updates"는 "직원이 한 번만 들여다봤다"를 어색하게 옮긴 말이에요. 쉬운 말이 더 잘 읽혀요.</li><li>두 답글 모두 앞으로 어떻게 할지는 말하지 않아요. 바쁜 밤에 테이블을 살피는 방식처럼 실제로 바꾼 게 있다면 내 말로 덧붙이세요. 아직 하지 않은 변화를 AI가 약속하게 두지는 마세요.</li></ul>
+<h2>이 시험의 한계</h2>
+<p>모델 하나, 가상의 리뷰 하나로 한 번 돌린 결과예요. 같은 프롬프트라도 다시 돌리면 조금 따지거나 제안을 슬쩍 넣을 수 있고, 사장님 메모를 화난 말투로 쓰면 더 그럴 수 있어요. AI 결과는 올리기 전에 매번 확인해야 해요. 답글은 한 번은 손님 입장에서, 한 번은 이 가게에 갈지 고민하는 다음 사람 입장에서 읽어 보세요.</p>
+<p>이 글은 AI 도구의 도움을 받아 썼고, 저장한 시험 결과와 대조해 확인했습니다.</p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>

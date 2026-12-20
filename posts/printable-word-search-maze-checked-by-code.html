@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어린이 낱말 찾기·미로 인쇄물, 코드로 만들고 코드로 확인한 과정 — AI 업무 작업실</title>
+<meta name="description" content="낱말 목록은 AI가 초안을 쓰고 검토를 거쳤고, 격자·미로·정답지는 코드로 만든 뒤 별도 프로그램으로 확인했어요. 그 확인 프로그램이 일부러 심은 실수 12개를 잡아내는지도 시험했어요.">
+<meta property="og:title" content="어린이 낱말 찾기·미로 인쇄물, 코드로 만들고 코드로 확인한 과정"><meta property="og:description" content="낱말 목록은 AI가 초안을 쓰고 검토를 거쳤고, 격자·미로·정답지는 코드로 만든 뒤 별도 프로그램으로 확인했어요. 그 확인 프로그램이 일부러 심은 실수 12개를 잡아내는지도 시험했어요.">
+<link rel="alternate" hreflang="en" href="../en/posts/printable-word-search-maze-checked-by-code.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/printable-word-search-maze-checked-by-code.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>어린이 낱말 찾기·미로 인쇄물, 코드로 만들고 코드로 확인한 과정</h1><blockquote>낱말 목록은 AI가 초안을 쓰고 검토를 거쳤고, 격자·미로·정답지는 코드로 만든 뒤 별도 프로그램으로 확인했어요. 그 확인 프로그램이 일부러 심은 실수 12개를 잡아내는지도 시험했어요.</blockquote>
+<h2>어떤 상품인가요</h2>
+<p>만 6~10세쯤 어린이용 인쇄 PDF예요. 주제 8개에 걸친 낱말 찾기 40개와 미로 20개가 들어 있고, 정답지는 뒤쪽에 모았어요. 미국 레터(Letter)와 A4 두 가지 크기로, 각각 79쪽이에요. 낱말은 영어예요. 이 글은 어떻게 만들었는지, 그리고 그보다 어떻게 확인했는지에 대한 이야기예요.</p>
+<p>퍼즐 책에는 놓치기 쉬운 실패가 있어요. 인쇄된 그대로는 풀 수 없는 퍼즐이에요. 같은 낱말이 두 번 숨어 있거나, 글자 하나가 틀렸거나, 정답지가 엉뚱한 자리를 표시하거나, 미로에 길이 두 개이거나 아예 없는 경우요. 이런 퍼즐을 만난 아이는 종이가 틀렸다고 생각하기보다 자기가 퍼즐을 못한다고 생각하기 쉬워요.</p>
+<h2>1단계: AI가 초안을 쓰고, 검토를 거친 낱말 목록</h2>
+<p>Google Gemini가 주제 8개(동물, 바다, 우주, 음식, 날씨, 운동, 탈것, 정원)마다 일상 낱말 40개씩 초안을 썼어요. 모두 320개였어요. 그다음 다른 AI 도구가 아래 규칙에 맞춰 초안을 검토했어요. 저희 검토 기록에서 그대로 옮겼어요.</p>
+<pre class="code wrap"><code>Rules: everyday words, no brands, no proper nouns, nothing scary/violent/rude, 3-9 letters, A-Z only, no duplicates.</code></pre>
+<p>일상 낱말일 것, 상표·고유명사 금지, 무섭거나 폭력적이거나 무례한 말 금지, 3~9글자, 알파벳 A~Z만, 중복 금지라는 뜻이에요. 빠진 낱말은 두 개였어요.</p>
+<ul><li>탈것 주제의 KAYAK(카약). 앞으로 읽어도 뒤로 읽어도 똑같은 낱말이에요. 확인 프로그램은 모든 방향으로 낱말을 찾기 때문에, 이런 낱말은 같은 글자 위에서 앞뒤로 한 번씩, 늘 두 번 찾혀요. '정확히 한 번' 검사를 통과할 수가 없어요.</li><li>정원 주제의 HOE(괭이). 실제 정원 도구지만 영어 속어로도 쓰여서, 어린이용 종이에는 넣지 않기로 했어요.</li></ul>
+<p>그래서 318개가 남았어요. 주제 여섯 개는 40개를 그대로 지켰고, 탈것과 정원은 39개씩이에요. 초안은 쓸 만했지만 받은 그대로 쓸 수는 없었어요. 320개 중 두 개는 빼야 했고, 그걸 찾으려면 검토 단계가 필요했어요. AI 결과는 대체로 이래요. 종이에 올리기 전에 확인이 필요해요.</p>
+<h2>2단계: 격자와 미로는 코드로</h2>
+<p>퍼즐을 그린 건 AI가 아니에요. 짧은 프로그램이 낱말을 배치하고, 격자의 남은 칸을 무작위 글자로 채웠어요. 무작위 시드(seed)를 고정해 두어서, 같은 빌드를 다시 돌리면 늘 같은 퍼즐이 나와요. 난이도는 코드에 이렇게 정해 뒀어요.</p>
+<ul><li>쉬움: 10 x 10 격자, 낱말 8개, 가로와 세로</li><li>보통: 11 x 11 격자, 낱말 10개, 가로와 세로</li><li>어려움: 12 x 12 격자, 낱말 12개, 가로·세로·대각선</li></ul>
+<p>낱말이 거꾸로나 아래에서 위로 놓이는 경우는 없어요. 미로는 칸으로 된 격자에 고리가 생기지 않게 통로를 파 나가는 흔한 방법으로 만들었어요. 이렇게 하면 어느 두 칸 사이에도 길이 하나만 남아요. 쉬운 미로는 10 x 10칸, 보통은 14 x 14칸, 어려운 미로는 18 x 18칸이에요.</p>
+<h2>3단계: 따로 만든 확인 프로그램</h2>
+<p>확인 프로그램은 퍼즐을 만든 프로그램과 별개이고, 그 코드를 가져다 쓰지 않아요. 저장된 퍼즐 자료를 읽어서 처음부터 다시 계산해요. 낱말 찾기마다 이런 걸 확인해요.</p>
+<ul><li>격자 크기가 난이도에 맞고, 알파벳 A~Z 말고 다른 글자가 없는지</li><li>낱말 수가 맞는지, 낱말마다 3~9글자인지, 검토를 거친 목록에 있는 낱말인지, 겹치는 낱말이 없는지</li><li>정답지에 낱말마다 한 항목씩 있고, 정답지가 가리키는 칸을 읽으면 그 낱말이 되는지</li><li>거꾸로와 아래에서 위로를 포함해 8방향으로 모두 읽었을 때 낱말마다 격자에 정확히 한 번만 나오는지. 배치 방향보다 엄격한 기준이라, 거꾸로 우연히 한 번 더 생긴 낱말도 걸러져요.</li><li>그 한 자리가 정답지가 표시한 자리와 같은지</li><li>어려움 격자에 대각선 낱말이 하나 이상 있고, 쉬움·보통 격자에 가로와 세로가 다 쓰였는지</li><li>채움 글자가 아이에게 보이고 싶지 않은 낱말 목록(짧은 차단 목록)의 낱말을 어느 방향으로도 만들지 않는지. 단, 그 글자들이 목록에 있는 낱말 안에 통째로 들어 있는 경우는 괜찮아요.</li></ul>
+<p>미로마다 이런 걸 확인해요.</p>
+<ul><li>크기가 난이도에 맞는지</li><li>벽이 양쪽에서 맞는지. 한 칸에 그린 벽은 옆 칸에도 있어야 해요.</li><li>바깥 테두리가 맨 윗줄의 입구와 맨 아랫줄의 출구 말고는 다 막혀 있는지</li><li>열린 통로 수가 칸 수보다 정확히 하나 적고, 모든 칸에 갈 수 있는지. 둘을 합치면 고리도 없고 막힌 구역도 없다는 뜻이에요.</li><li>출발에서 도착까지 가는 길을 세어서(두 개가 되면 멈춰요) 정확히 하나인지</li><li>정답지에 그린 길이 바로 그 길이고, 벽을 뚫고 지나가지 않는지</li></ul>
+<p>마지막으로 완성된 PDF 두 개에서 글자를 다시 읽어 내, 퍼즐 쪽마다 번호, 낱말 목록, 격자 글자가 정확히 들어 있는지, 낱말 찾기마다 퍼즐 쪽과 정답 쪽이 둘 다 있는지 확인해요. 따로 돌리는 레이아웃 검사는 내용이 인쇄 영역 밖으로 넘친 쪽이 있는지 찾아요.</p>
+<h2>기록에 남은 결과</h2>
+<p>아래는 빌드 확인 기록에서 그대로 옮긴 줄이에요.</p>
+<pre class="code wrap"><code>ALL PASS — word searches 40/40 pass, mazes 20/20 pass, PDFs: word-search-maze-pack-letter.pdf 79p ok; word-search-maze-pack-a4.pdf 79p ok
+...
+layout letter: overflow pages -&gt; "none"
+layout a4: overflow pages -&gt; "none"</code></pre>
+<p>낱말 찾기 40개 중 40개, 미로 20개 중 20개 통과, 레터와 A4 PDF 모두 79쪽 정상, 넘친 쪽은 두 크기 모두 없음이라는 뜻이에요. 기록에는 미로마다 정답 길이도 적혀 있는데, 가장 짧은 건 14칸(쉬운 미로), 가장 긴 건 181칸(어려운 미로)이에요.</p>
+<h2>확인 프로그램 자체를 시험하기</h2>
+<p>늘 '통과'라고만 말하는 확인 프로그램은 없느니만 못해요. 더 들여다볼 생각을 멈추게 하니까요. 그래서 일부러 고장 내는 시험(뮤테이션 테스트)도 돌렸어요. 멀쩡한 퍼즐 하나를 정해진 방식으로 일부러 망가뜨리고, 확인 프로그램이 불합격을 주는지 보는 거예요. 어려움 낱말 찾기 하나(동물)와 보통 미로 하나로 서로 다른 실수 12가지를 만들었고, 기록을 보면 12개 모두 잡혔어요(긴 위치 목록 세 군데는 "..."로 줄였어요).</p>
+<pre class="code wrap"><code>CAUGHT word search: wrong letter: CAT: answer key cells read 'QAT'
+CAUGHT word search: word planted twice: CAT: found 2 times (8 directions) ...
+CAUGHT word search: word planted backwards: CAT: found 2 times (8 directions) ...
+CAUGHT word search: key column off by one: GOAT: answer key cells read 'OATA'
+CAUGHT word search: key direction wrong: GOOSE: answer key cells read 'GJSQP'
+CAUGHT word search: rude word in filler: unwanted word PEE at (0, 1, 'E')
+CAUGHT word search: Hard grid mislabelled Medium: grid is not 11x11
+CAUGHT maze: extra opening makes a loop: 196 passages for 196 cells: not a tree, loops exist
+CAUGHT maze: wall across the solution: only 6/196 cells reachable (closed-off areas)
+CAUGHT maze: hole in the outer border: border openings ... != entrance+exit
+CAUGHT maze: one-sided wall: wall mismatch E/W at (2, 2)
+CAUGHT maze: drawn solution cut short: drawn solution differs from the BFS path
+mutation test: all 12 caught</code></pre>
+<p>쉬운 말로 옮기면 이래요. 글자 하나 바꾸기, 낱말 한 번 더 숨기기, 낱말을 거꾸로 한 번 더 숨기기, 정답지가 한 칸 옆을 가리키게 하기, 정답지 방향 틀리게 하기, 채움 글자에 차단 낱말 끼워 넣기, 어려움 격자를 보통이라고 잘못 붙이기, 미로에 고리 만들기, 정답 길을 벽으로 막기, 바깥 벽에 구멍 내기, 벽을 한쪽에만 그리기, 정답 길을 중간에서 끊기예요.</p>
+<h2>확인하지 못하는 것</h2>
+<p>확인 프로그램은 퍼즐이 앞뒤가 맞고, 인쇄된 그대로 풀 수 있다는 걸 보여 줘요. 하지만 모든 걸 판단하지는 못해요.</p>
+<ul><li>낱말이 특정 아이에게 맞는지. 낱말 검토는 위 규칙을 따랐지만 AI 도구로 했고, 차단 목록도 짧아요. 나눠 주기 전에 한 장 훑어보세요.</li><li>퍼즐이 얼마나 어렵게 느껴지는지. 길 길이와 난이도는 같지 않아요. 어려운 미로 하나는 정답 길이 35칸이라, 쉬운 미로 세 개(36칸, 39칸, 40칸)보다 짧아요. 그래도 격자는 324칸으로, 쉬운 미로(100칸)보다 훨씬 커요.</li><li>내 프린터에서 어떻게 나오는지. 레이아웃 검사는 쪽 밖으로 넘친 내용을 잡을 뿐, 흐린 선이나 프린터가 쪽을 줄여 찍는 문제는 못 잡아요. 여러 장 뽑기 전에 한 장 먼저 찍어 보세요.</li><li>저희가 생각하지 못한 종류의 실수. 뮤테이션 테스트는 일부러 심은 실수 12개를 잡는다는 걸 보여 줄 뿐, 가능한 모든 실수를 잡는다는 뜻은 아니에요.</li></ul>
+<p>이 글은 AI 도구의 도움을 받아 썼고, 빌드 기록과 대조해 확인했습니다.</p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>
