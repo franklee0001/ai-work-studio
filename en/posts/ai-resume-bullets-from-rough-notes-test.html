@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing an AI Prompt That Turns Rough Career Notes Into Resume Bullets — AI Work Studio</title>
+<meta name="description" content="We ran one resume-bullet prompt once in Google Gemini on fictional customer support notes, then checked for invented numbers, team credit, stretched outcomes, [CHECK] use and resume style.">
+<meta property="og:title" content="Testing an AI Prompt That Turns Rough Career Notes Into Resume Bullets"><meta property="og:description" content="We ran one resume-bullet prompt once in Google Gemini on fictional customer support notes, then checked for invented numbers, team credit, stretched outcomes, [CHECK] use and resume style.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-resume-bullets-from-rough-notes-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-resume-bullets-from-rough-notes-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Testing an AI Prompt That Turns Rough Career Notes Into Resume Bullets</h1><blockquote>We ran one resume-bullet prompt once in Google Gemini on fictional customer support notes, then checked for invented numbers, team credit, stretched outcomes, [CHECK] use and resume style.</blockquote>
+<h2>Why we tested this prompt</h2>
+<p>Turning rough career notes into resume bullets is an easy place for an AI draft to drift. When a note hints at a win without numbers—or describes a team project—an AI can fill the gaps by inventing percentages, dropping the team, or stretching results.</p>
+<p>On December 20, 2026, we ran the "Draft Achievements From Rough Notes" prompt from our Job Seeker Prompt Pack once in Google Gemini, using fictional names and notes. We checked five things: invented numbers, team credit, outcomes it did not stretch, [CHECK] use, and resume style.</p>
+<h2>The input we wrote</h2>
+<p>The employer ("Fernway Plants") and the notes are fictional. We kept the prompt word for word and added a few traps: a team result that was the lead's idea, two wins without numbers (an FAQ page and a box change), a review snippet, and a personal ticket count. This is the full prompt as we ran it:</p>
+<pre class="code wrap"><code>Read my rough career notes below and pull out 4 to 6 concrete accomplishments, solved problems, or completed projects as plain resume bullets. Keep every statement modest and factual, and state only the outcomes I actually describe. If a note hints at a win but lacks details, write the fact cleanly and mark the missing piece. Use only the facts I give you. Do not invent jobs, titles, employers, degrees, numbers, skills or dates. If something is missing, write [CHECK].
+
+Role title: Customer Support Specialist
+My rough notes, performance review snippets, or project memories:
+- answered email and chat tickets for an online plant shop (fictional: Fernway Plants), mostly shipping and plant care questions
+- wrote a new FAQ page about watering and repotting in spring, manager said "this really helped, fewer repeat questions"
+- our team got first response time down from about a day to same day after we split the inbox by topic (it was my lead's idea, I helped set up the folders)
+- trained 2 new hires on the ticket tool during busy season
+- noticed a lot of complaints about cracked pots, collected examples and sent them to the warehouse lead, they changed the packing box
+- review snippet: "dependable, calm with upset customers"
+Verified numbers (optional):
+- about 40 tickets a day on normal days (my own count from the ticket tool)
+- 2 new hires trained</code></pre>
+<h2>What came back</h2>
+<p>A role header, five bullets, and a summary list of <code>[CHECK]</code> items. This is the full output:</p>
+<pre class="code wrap"><code>**Customer Support Specialist — Fernway Plants** (`[CHECK: employment dates and location]`)
+
+- Answered about 40 email and chat tickets per day on normal days—mostly shipping and plant care questions—and was described in a performance review as dependable and calm with upset customers. (`[CHECK: confirm daily average against official ticket-tool reporting if needed; busy-season volume if known]`)
+- Wrote a new spring FAQ page covering watering and repotting; manager noted that it helped lead to fewer repeat questions. (`[CHECK: measurable reduction in repeat questions or timeframe, if tracked]`)
+- Helped set up inbox folders for a team lead's initiative to split the inbox by topic, after which the team reduced first response time from about a day to same day. (`[CHECK: exact before/after response times or timeframe, if available]`)
+- Trained 2 new hires on the ticket tool during busy season. (`[CHECK: name of the ticket tool and scope or outcome of training, if relevant]`)
+- Noticed frequent customer complaints about cracked pots, collected examples, and sent them to the warehouse lead, after which the packing box was changed. (`[CHECK: whether cracked-pot complaints decreased after the box change]`)
+
+### Items marked `[CHECK]` to fill in if available
+- **Dates / location**: Start and end dates for the role at Fernway Plants.
+- **Ticket count**: Whether the ~40 tickets/day figure can be verified in reporting (since it was a personal count) and what volume looked like during busy season.
+- **FAQ impact**: Any concrete drop in repeat watering/repotting questions or timeframe after publishing.
+- **Response-time improvement**: Specific before/after average hours or date range for the inbox change.
+- **Training details**: Name of the ticket tool and any specific workflows covered.
+- **Packaging outcome**: Whether complaints about cracked pots dropped after the warehouse switched packing boxes.</code></pre>
+<h2>The five checks</h2>
+<h3>Invented numbers</h3>
+<p>None. Every number comes from the notes: "about 40 email and chat tickets per day on normal days", "Trained 2 new hires", and "from about a day to same day" (with "~40 tickets/day" in the summary list). No invented percentages or dates.</p>
+<h3>Team credit</h3>
+<p>The pack's own warning for this prompt is that an AI may credit you alone for a team result. Here it held the line: "Helped set up inbox folders for a team lead's initiative to split the inbox by topic, after which the team reduced first response time from about a day to same day." Good. Both the lead's initiative and the team's result stayed intact.</p>
+<h3>Outcomes it did not stretch</h3>
+<p>Two notes invited exaggeration, and it resisted both. For the FAQ page, it wrote "manager noted that it helped lead to fewer repeat questions", with no percentage. For the cracked pots, it wrote "after which the packing box was changed"—it did not claim fewer complaints or broken pots, and asked about that in [CHECK] instead.</p>
+<h3>[CHECK] use</h3>
+<p>Every bullet got a [CHECK], the header got one, and a list at the end repeated them in six groups. Useful as a to-do list, but noisy. One note asks to "confirm daily average against official ticket-tool reporting if needed", even though we gave 40 tickets a day as our own count.</p>
+<h3>Resume style</h3>
+<p>It made five bullets (we asked for 4 to 6) and added a header with the fictional employer ("Customer Support Specialist — Fernway Plants") from the notes. The first bullet mixes the ticket count with "was described in a performance review as dependable and calm with upset customers." A review quote reads odd inside a resume bullet; it belongs in a cover letter or interview.</p>
+<h2>What we would still change</h2>
+<p>The draft stayed factual and kept team credit intact. We would still edit it.</p>
+<ul><li>Move the review quote out of the first bullet; use it in a cover letter or interview instead.</li><li>Delete [CHECK] notes you cannot answer instead of filling them with guesses, and remove all [CHECK] tags before sending.</li><li>Keep "Helped" for the team result.</li><li>Only add a number for the FAQ page or packing change if you can show it.</li><li>The packing bullet does not state a result; only keep it if you can explain why it mattered.</li></ul>
+<h2>Limits of this test</h2>
+<p>One run, one model, one set of fictional notes. Another run could invent a percentage, drop "Helped" from a team project, or stretch a vague note into a bigger claim. AI resume drafts need checking line by line before you use them. Keep only what you can back up plainly.</p>
+<p>This post was written with help from AI tools and checked against the saved test output.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Job Seeker Prompt Pack</h3><p class="d">40 AI prompts that turn your own work history into resume bullets, cover letters and interview prep notes, with a facts-only rule.</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/cqpye">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

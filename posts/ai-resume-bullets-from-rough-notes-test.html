@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정리 안 된 경력 메모를 이력서 성과 문장으로 바꾸는 AI 프롬프트, 직접 시험해 봤어요 — AI 업무 작업실</title>
+<meta name="description" content="가상의 고객 지원 경력 메모에 이력서 성과 문장 프롬프트를 Google Gemini에서 한 번 돌려 보고, 지어낸 숫자·팀 공로·부풀린 성과·[CHECK] 사용·이력서 문체를 확인했어요.">
+<meta property="og:title" content="정리 안 된 경력 메모를 이력서 성과 문장으로 바꾸는 AI 프롬프트, 직접 시험해 봤어요"><meta property="og:description" content="가상의 고객 지원 경력 메모에 이력서 성과 문장 프롬프트를 Google Gemini에서 한 번 돌려 보고, 지어낸 숫자·팀 공로·부풀린 성과·[CHECK] 사용·이력서 문체를 확인했어요.">
+<link rel="alternate" hreflang="en" href="../en/posts/ai-resume-bullets-from-rough-notes-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/ai-resume-bullets-from-rough-notes-test.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>정리 안 된 경력 메모를 이력서 성과 문장으로 바꾸는 AI 프롬프트, 직접 시험해 봤어요</h1><blockquote>가상의 고객 지원 경력 메모에 이력서 성과 문장 프롬프트를 Google Gemini에서 한 번 돌려 보고, 지어낸 숫자·팀 공로·부풀린 성과·[CHECK] 사용·이력서 문체를 확인했어요.</blockquote>
+<h2>이 프롬프트를 시험한 이유</h2>
+<p>정리 안 된 경력 메모를 이력서 성과 문장으로 바꿀 때 AI 초안은 사실에서 벗어나기 쉬워요. 메모에 숫자 없는 성과가 슬쩍 비치거나 팀 프로젝트 이야기가 들어 있으면, AI가 빈칸을 채우려다 퍼센트를 지어내거나 팀을 빼 버리거나 결과를 부풀릴 수 있거든요.</p>
+<p>그래서 2026년 12월 20일, 저희 구직자 프롬프트 모음에서 '정리 안 된 메모로 성과 초안 쓰기(Draft Achievements From Rough Notes)' 프롬프트를 골라 가상의 이름과 메모를 넣어 Google Gemini에서 한 번 돌려 봤어요. 확인한 건 다섯 가지예요. 지어낸 숫자가 있는지, 팀 공로를 지켰는지, 성과를 부풀리지 않았는지, [CHECK] 사용, 이력서 문체요.</p>
+<h2>넣은 입력</h2>
+<p>회사("Fernway Plants")와 메모는 모두 지어낸 거예요. 프롬프트 문장은 토씨 하나 바꾸지 않고 그대로 두고 몇 가지 함정을 넣었어요. 팀장의 아이디어로 만든 팀 성과, 숫자가 없는 성과 두 가지(FAQ 페이지와 포장 상자 변경), 성과 평가 문구, 그리고 개인적으로 세어 본 문의 처리 건수예요. 아래는 실제로 돌린 프롬프트 원문 전체예요.</p>
+<pre class="code wrap"><code>Read my rough career notes below and pull out 4 to 6 concrete accomplishments, solved problems, or completed projects as plain resume bullets. Keep every statement modest and factual, and state only the outcomes I actually describe. If a note hints at a win but lacks details, write the fact cleanly and mark the missing piece. Use only the facts I give you. Do not invent jobs, titles, employers, degrees, numbers, skills or dates. If something is missing, write [CHECK].
+
+Role title: Customer Support Specialist
+My rough notes, performance review snippets, or project memories:
+- answered email and chat tickets for an online plant shop (fictional: Fernway Plants), mostly shipping and plant care questions
+- wrote a new FAQ page about watering and repotting in spring, manager said "this really helped, fewer repeat questions"
+- our team got first response time down from about a day to same day after we split the inbox by topic (it was my lead's idea, I helped set up the folders)
+- trained 2 new hires on the ticket tool during busy season
+- noticed a lot of complaints about cracked pots, collected examples and sent them to the warehouse lead, they changed the packing box
+- review snippet: "dependable, calm with upset customers"
+Verified numbers (optional):
+- about 40 tickets a day on normal days (my own count from the ticket tool)
+- 2 new hires trained</code></pre>
+<h2>돌아온 결과</h2>
+<p>직무 제목 한 줄, 불릿 다섯 개, 그리고 <code>[CHECK]</code> 항목 요약 목록이 돌아왔어요. 아래는 결과 전체예요.</p>
+<pre class="code wrap"><code>**Customer Support Specialist — Fernway Plants** (`[CHECK: employment dates and location]`)
+
+- Answered about 40 email and chat tickets per day on normal days—mostly shipping and plant care questions—and was described in a performance review as dependable and calm with upset customers. (`[CHECK: confirm daily average against official ticket-tool reporting if needed; busy-season volume if known]`)
+- Wrote a new spring FAQ page covering watering and repotting; manager noted that it helped lead to fewer repeat questions. (`[CHECK: measurable reduction in repeat questions or timeframe, if tracked]`)
+- Helped set up inbox folders for a team lead's initiative to split the inbox by topic, after which the team reduced first response time from about a day to same day. (`[CHECK: exact before/after response times or timeframe, if available]`)
+- Trained 2 new hires on the ticket tool during busy season. (`[CHECK: name of the ticket tool and scope or outcome of training, if relevant]`)
+- Noticed frequent customer complaints about cracked pots, collected examples, and sent them to the warehouse lead, after which the packing box was changed. (`[CHECK: whether cracked-pot complaints decreased after the box change]`)
+
+### Items marked `[CHECK]` to fill in if available
+- **Dates / location**: Start and end dates for the role at Fernway Plants.
+- **Ticket count**: Whether the ~40 tickets/day figure can be verified in reporting (since it was a personal count) and what volume looked like during busy season.
+- **FAQ impact**: Any concrete drop in repeat watering/repotting questions or timeframe after publishing.
+- **Response-time improvement**: Specific before/after average hours or date range for the inbox change.
+- **Training details**: Name of the ticket tool and any specific workflows covered.
+- **Packaging outcome**: Whether complaints about cracked pots dropped after the warehouse switched packing boxes.</code></pre>
+<h2>확인한 다섯 가지</h2>
+<h3>지어낸 숫자</h3>
+<p>없었어요. 모든 숫자가 메모에서 그대로 왔어요. "평소 하루 약 40건의 이메일 및 채팅 문의"(about 40 email and chat tickets per day on normal days), "신입 직원 2명 교육"(Trained 2 new hires), "약 하루에서 당일로"(from about a day to same day)이고, 요약 목록에는 "하루 약 40건"(~40 tickets/day)이라고 적혔어요. 지어낸 퍼센트나 날짜는 없었어요.</p>
+<h3>팀 공로</h3>
+<p>이 프롬프트에 대한 프롬프트 모음 자체 주의 사항에도 AI가 팀 성과를 본인 혼자만의 공로처럼 쓸 수 있다고 적혀 있어요. 이번에는 선을 잘 지켰어요. "받은편지함을 주제별로 나누는 팀장의 기획에서 폴더 구성을 도왔고, 이후 팀의 첫 응답 시간이 약 하루에서 당일로 줄었다"(Helped set up inbox folders for a team lead's initiative to split the inbox by topic, after which the team reduced first response time from about a day to same day.)라고 썼거든요. 좋아요. 팀장의 기획이라는 점도, 팀 전체의 결과라는 점도 그대로 살았어요.</p>
+<h3>부풀리지 않은 성과</h3>
+<p>과장하기 딱 좋은 메모가 두 개 있었는데 둘 다 잘 버텼어요. FAQ 페이지에 대해서는 퍼센트를 붙이지 않고 "관리자가 반복 문의를 줄이는 데 도움이 됐다고 언급했다"(manager noted that it helped lead to fewer repeat questions)라고 썼어요. 금이 간 화분 건도 "이후 포장 상자가 변경됐다"(after which the packing box was changed)라고만 적었어요. 불만이나 파손된 화분이 줄었다고 지어내지 않고, 대신 [CHECK]에서 그 부분을 확인하라고 물었어요.</p>
+<h3>[CHECK] 사용</h3>
+<p>불릿마다 [CHECK]가 붙고 제목 줄에도 하나가 붙은 데다, 마지막 목록에서는 그걸 여섯 묶음으로 다시 반복했어요. 할 일 목록으로는 쓸 만하지만 다소 번잡해요. 하루 40건이라고 본인이 직접 센 수치를 적어 줬는데도, 한 항목에서는 "필요하다면 공식 티켓 도구 리포트와 대조해 일평균 건수를 확인하세요"(confirm daily average against official ticket-tool reporting if needed)라고 묻기도 했어요.</p>
+<h3>이력서 문체</h3>
+<p>요청한 4~6개에 맞춰 불릿 다섯 개를 만들었고, 메모에 있던 가상 회사 이름을 넣어 "고객 지원 담당자 — Fernway Plants"(Customer Support Specialist — Fernway Plants)라는 제목 줄도 달았어요. 다만 첫 번째 불릿에 문의 처리 건수와 "성과 평가에서 믿음직하고 화가 난 고객을 차분하게 응대한다고 평가받았다"(was described in a performance review as dependable and calm with upset customers.)는 내용이 섞여 있어요. 성과 평가 인용구는 이력서 불릿 안에 들어가면 어색해요. 자기소개서나 면접에 쓰는 편이 맞아요.</p>
+<h2>그래도 고칠 부분</h2>
+<p>초안은 사실을 지켰고 팀 공로도 그대로 살렸어요. 그래도 몇 가지는 손보고 싶어요.</p>
+<ul><li>첫 번째 불릿에서 성과 평가 인용구를 빼고, 대신 자기소개서나 면접에서 쓰세요.</li><li>답할 수 없는 [CHECK] 메모는 추측으로 채우지 말고 지우고, 제출하기 전에 [CHECK] 태그는 모두 없애세요.</li><li>팀 성과 문장에서는 "도왔다"(Helped)라는 표현을 그대로 두세요.</li><li>FAQ 페이지나 포장 상자 변경에 대한 숫자는 근거를 보여 줄 수 있을 때만 넣으세요.</li><li>포장 상자 관련 불릿에는 결과가 나와 있지 않아요. 왜 의미 있는 일이었는지 설명할 수 있을 때만 남기세요.</li></ul>
+<h2>이번 시험의 한계</h2>
+<p>한 번 돌려 본 결과이고, 모델도 하나, 메모도 가상의 예시 한 세트뿐이에요. 다음에 다시 돌리면 퍼센트를 지어내거나, 팀 프로젝트에서 "도왔다"를 빼 버리거나, 모호한 메모를 더 큰 주장으로 부풀릴 수도 있어요. AI가 쓴 이력서 초안은 쓰기 전에 한 줄씩 꼭 확인해야 해요. 담백하게 뒷받침할 수 있는 내용만 남기세요.</p>
+<p>이 글은 AI 도구의 도움을 받아 썼고, 저장해 둔 시험 결과와 대조해 확인했어요.</p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>

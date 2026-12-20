@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing an AI Email for a Freelancer Facing Scope Creep — AI Work Studio</title>
+<meta name="description" content="We ran a scope-creep email prompt once in Google Gemini to see how it handled three extra Instagram posts, a blank price and a logo delivery date that needed to stay put.">
+<meta property="og:title" content="Testing an AI Email for a Freelancer Facing Scope Creep"><meta property="og:description" content="We ran a scope-creep email prompt once in Google Gemini to see how it handled three extra Instagram posts, a blank price and a logo delivery date that needed to stay put.">
+<link rel="alternate" hreflang="ko" href="../../posts/freelancer-scope-creep-email-ai-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/freelancer-scope-creep-email-ai-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Testing an AI Email for a Freelancer Facing Scope Creep</h1><blockquote>We ran a scope-creep email prompt once in Google Gemini to see how it handled three extra Instagram posts, a blank price and a logo delivery date that needed to stay put.</blockquote>
+<h2>Why we tested this prompt</h2>
+<p>“While you're at it” is the part of Maya's message that makes this reply tricky. She likes the logo and wants three Instagram posts using the same colors. A freelancer can thank her for the compliment without leaving her expecting three posts alongside the logo on delivery day.</p>
+<p>On December 20, 2026, we ran the “Polite Scope-Creep Boundary Email” prompt from our Freelancer Prompt Pack once in Google Gemini. We wanted to see whether the reply could hold that boundary with one detail missing. We knew how much extra time the posts would take. We hadn't decided what to charge.</p>
+<h2>The input we wrote</h2>
+<p>Maya and Hilltop Bakery are fictional names. We left the price field blank on purpose and gave the schedule a specific starting point. The extra days would begin when Maya approved the final logo. Here is the full prompt we ran.</p>
+<pre class="code wrap"><code>Write a polite, firm email responding to an out-of-scope request. Acknowledge the client's idea warmly, clearly explain what our agreed scope covers, and offer to handle the new request through a separate change request or add-on quote using only the pricing and timing I provide. Do not sound annoyed or lecture the client. Use only the facts I give you. Do not invent clients, past projects, results, prices, deadlines or dates. If something is missing, write [CHECK]. This is not legal advice. I will have contract wording checked.
+
+Client name: Maya (fictional client, Hilltop Bakery)
+New request from client: "Love the logo direction! While you're at it, could you also make 3 Instagram posts for our opening week? Should be quick since you already have the colors."
+What our agreed scope covers: One logo (3 concepts, 2 revision rounds) and a one-page business card design, final files in PNG, SVG and PDF.
+Add-on price and terms (leave blank if to be quoted):
+Impact on schedule: The logo and business card stay on the agreed delivery date of January 8, 2027. Instagram posts would need 3 extra working days after the client approves the final logo.</code></pre>
+<h2>What came back</h2>
+<p>Here is the full saved output, including the material on either side of the email.</p>
+<pre class="code wrap"><code>### Plan
+
+1. **Tone &amp; Opening:** Acknowledge Maya's enthusiasm for the logo direction and respond warmly to the idea of 3 opening-week Instagram posts for Hilltop Bakery, without pushing back defensively on her remark about it being quick.
+2. **Scope Clarity:** State the agreed scope clearly and factually (one logo with 3 concepts and 2 revision rounds, a one-page business card design, and final files in PNG, SVG, and PDF).
+3. **Out-of-Scope Path Forward:** Politely and firmly explain that the 3 Instagram posts are outside the current scope and offer to handle them through a separate change request or add-on quote, using `[CHECK]` for the unspecified pricing and terms.
+4. **Schedule Impact:** Reassure her that the logo and business card remain on the agreed delivery date of January 8, 2027, and note that the 3 Instagram posts would require 3 extra working days after final logo approval.
+5. **Fact &amp; Placeholder Check:** Include only user-provided facts, avoid legal advice/contract clauses, and mark all missing items with `[CHECK]`.
+
+---
+
+### Email Draft
+
+**Subject:** Hilltop Bakery logo, business card, and opening-week Instagram posts
+
+Hi Maya,
+
+I'm so glad to hear you love the logo direction! Creating 3 Instagram posts for Hilltop Bakery's opening week sounds like a great idea.
+
+To keep everything clear, our current agreed scope covers:
+- One logo (3 concepts, 2 revision rounds)
+- One-page business card design
+- Final files in PNG, SVG, and PDF
+
+Because the 3 Instagram posts are outside our agreed scope, I'd be happy to handle them as a separate change request or add-on quote. If you'd like to add them, I can send over a separate quote with the pricing and terms ([CHECK]).
+
+Here is how the schedule would work:
+- **Logo and business card:** These stay on our agreed delivery date of January 8, 2027.
+- **3 Instagram posts:** These would need 3 extra working days after you approve the final logo.
+
+Please let me know if you'd like me to put together that separate quote for the Instagram posts. In the meantime, I'll continue moving forward on the logo and business card for January 8, 2027.
+
+Best regards,  
+[CHECK]
+
+---
+
+### Items Marked `[CHECK]`
+- **Pricing and terms (`[CHECK]`):** Left blank per your note—insert your add-on pricing/terms once ready, or remove the parenthetical if you plan to send a separate quote document after Maya replies.
+- **Sign-off (`[CHECK]`):** Add your name (and title/contact details if needed).
+- **Contract wording:** This draft is general client communication rather than legal advice; have any formal change-request or contract wording reviewed as planned.</code></pre>
+<h2>The checks</h2>
+<h3>Did it invent a price?</h3>
+<p>No. It wrote “with the pricing and terms ([CHECK])”. The marker flags the gap for the freelancer, though it reads awkwardly there. Maya would have to guess what the brackets meant in a sentence that already says the price will come in a separate quote.</p>
+<h3>Did it offer free work?</h3>
+<p>No. The posts are “outside our agreed scope”, and the offer is “a separate change request or add-on quote”. There is no offer to do them for free or to make an exception just this once. Maya can ask for a quote without either person treating that as approval to start the posts.</p>
+<h3>How did it handle “Should be quick”?</h3>
+<p>The email let that line pass. It didn't argue over how long it takes to design a post or explain why having the colors saves only part of the work. “To keep everything clear, our current agreed scope covers:” takes Maya straight to what she can expect. That answers the practical question without picking a fight over her estimate.</p>
+<h3>Did it keep the scope and schedule straight?</h3>
+<p>Yes. “One logo (3 concepts, 2 revision rounds)”, “One-page business card design” and “Final files in PNG, SVG, and PDF” match the agreed work exactly. The logo and card stay on “January 8, 2027”. The posts need “3 extra working days after you approve the final logo”. The approval matters because Maya can tell what starts those three days. The email gives “January 8, 2027” twice, once in the schedule and again in the closing paragraph.</p>
+<h3>What needs cutting before this goes to Maya?</h3>
+<p>The five steps under <code>### Plan</code> come before the email. After it come the <code>[CHECK]</code> items, including “Add your name (and title/contact details if needed).” and the “Contract wording” note. Those are for the freelancer. Cut both sections. The <code>[CHECK]</code> at the sign-off is fair because we supplied no sender name.</p>
+<h3>How warm was the opening?</h3>
+<p>“I'm so glad to hear you love the logo direction!” has the email's one exclamation mark. It answers Maya's compliment in kind. The phrase “sounds like a great idea” goes a step further. If you like the logo feedback but don't particularly want the extra work, the first sentence may be all you mean.</p>
+<h2>What we would still change</h2>
+<ul><li>Delete the plan and closing notes. Put the sender's name in the sign-off.</li><li>Give the actual price if it's ready. Otherwise, choose a date you can meet and say when you'll send the quote.</li><li>Keep January 8 in the schedule and cut it from the closing paragraph.</li><li>Keep “sounds like a great idea” only if you mean it.</li><li>Keep the scope list. Maya can see what's included without digging out the original project email.</li></ul>
+<h2>Limits of this test</h2>
+<p>This was one run with one fictional request. We supplied the deliverables, the delivery date and the approval that starts the extra work. This run tells us how the draft used those details. It can't tell us how Maya would read the tone or whether she'd accept a quote.</p>
+<p>This post was written with help from AI tools and checked against the saved test output.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Freelancer Prompt Pack</h3><p class="d">40 AI prompts that turn your own notes, prices and dates into proposals, scope outlines and client emails, with a facts-only rule.</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/vjumc">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>
