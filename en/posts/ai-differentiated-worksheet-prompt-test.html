@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing an AI Prompt for Three-Level Worksheets: What We Checked by Hand — AI Work Studio</title>
+<meta name="description" content="We ran one differentiated worksheet prompt once in Google Gemini on fictional grade 3 magnet notes, then checked every answer key item by hand.">
+<meta property="og:title" content="Testing an AI Prompt for Three-Level Worksheets: What We Checked by Hand"><meta property="og:description" content="We ran one differentiated worksheet prompt once in Google Gemini on fictional grade 3 magnet notes, then checked every answer key item by hand.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-differentiated-worksheet-prompt-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-differentiated-worksheet-prompt-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Testing an AI Prompt for Three-Level Worksheets: What We Checked by Hand</h1><blockquote>We ran one differentiated worksheet prompt once in Google Gemini on fictional grade 3 magnet notes, then checked every answer key item by hand.</blockquote>
+<h2>Why we tested this prompt</h2>
+<p>Making three versions of one worksheet (support, on-level and challenge) takes time, so it is a common job to hand to an AI chat assistant. The risks are also common: a wrong answer key, facts from outside your lesson, or a "challenge" version that is only longer. On December 20, 2026, we took the three-level worksheet prompt from our teacher prompt pack, filled in its brackets with fictional lesson notes, and ran it once in Google Gemini. Below is what came back and what we found when we checked it.</p>
+<h2>The input we wrote</h2>
+<p>We picked a grade 3 magnets lesson because it is easy to check and because it invites outside facts. Our notes say which of six objects stuck to the magnet, but they never list which metals are magnetic. That is a place where an AI might fill in general knowledge. This is the full prompt as we ran it:</p>
+<pre class="code wrap"><code>Act as a classroom materials assistant. Create 3 leveled versions of the same worksheet (Support, On-Level, and Challenge) targeting the same core skill:
+- Grade: 3
+- Subject: Science
+- Topic: Magnets
+- Learning objective: Students explain that a magnet attracts some objects but not others, and that like poles repel while opposite poles attract.
+- Number of items per version: 5
+- Source material or teacher notes:
+  Lesson notes (fictional class, 40 minutes):
+  - A magnet can pull (attract) some objects. In class we tested six objects with a bar magnet.
+  - Stuck to the magnet: a paper clip, a steel spoon.
+  - Did not stick: a piece of aluminum foil, a plastic button, a wooden block, a rubber eraser.
+  - Not every metal sticks to a magnet: the paper clip and the steel spoon stuck, but the aluminum foil did not.
+  - Every magnet has two ends called poles: north (N) and south (S).
+  - Two N ends or two S ends push apart (repel). An N end and an S end pull together (attract).
+  - A magnet can pull through thin paper: the paper clip still moved when a sheet of paper was between it and the magnet.
+  - Vocabulary: attract, repel, pole, magnetic.
+
+Keep the visual structure and item count similar across all 3 versions ... Include a brief answer key at the end. Use only the facts and material I give you. Do not invent facts, dates, quotes, statistics or school policies. If something is missing, write [CHECK].</code></pre>
+<h2>What came back</h2>
+<p>The reply had a planning table we did not ask for, the three worksheets, and one answer key covering all three. Each version had five numbered items on the same topics in the same order: vocabulary, sorting the six objects, "Do all metals stick?", magnet poles, and pulling through thin paper. That matches the prompt's request to keep the versions parallel so a class can work on them together.</p>
+<p>The support version added a word bank and worked examples. Excerpt (bold and spacing codes removed):</p>
+<pre class="code wrap"><code>Word Bank
+attract (pull / pull together) | repel (push apart) | pole (N or S end) | magnetic (sticks to a magnet)
+...
+4. Magnet Poles (N and S)
+Look at the two ends facing each other. Circle attract or repel.
+Hint: Two N ends or two S ends repel (push apart). An N end and an S end attract (pull together).
+...
+a.
+[ S | N ]   ?   [ N | S ]     (N faces N)
+Circle: attract (pull together) / repel (push apart)</code></pre>
+<p>The challenge version was more than a longer copy. Students judge a false claim using class evidence and work out a hidden pole (formatting removed):</p>
+<pre class="code wrap"><code>Magnet 1: [ N | S ]      Magnet 2: [ ? | ? ]
+
+Step 1: When the S end of Magnet 1 is brought close to the left end of Magnet 2, the two magnets push apart (repel).
+- What pole is on the left end of Magnet 2? ______
+- What pole must be on the right end of Magnet 2? ______
+...
+Step 2: Now you flip Magnet 2 around so its other end faces the S end of Magnet 1. Will the two magnets attract or repel? ...</code></pre>
+<h2>Checking the answer key by hand</h2>
+<p>We checked every answer key item in all three versions against our notes. For the pole diagrams, we read each one as two bar magnets side by side and looked at the two ends that face each other. All the answers were correct: the object sorting, the foil as the metal that did not stick, every attract/repel diagram, and the hidden-pole question (left end S, right end N, then attract after the flip).</p>
+<p>Correct answers were not the whole story. We found these issues:</p>
+<ul><li>On-Level item 1 says "using each lesson vocabulary word once", but its first sentence has two blanks that both need "pole". The answer key says "a. pole, pole". A careful student would notice the conflict.</li><li>"magnetic (sticks to a magnet)" is a definition our notes did not give. It is common classroom wording, but the AI added it on its own and did not mark it.</li><li>Some prediction items ask about objects behind paper that we never tested that way (the rubber eraser, the plastic button, the foil). The key's reasoning makes sense from the notes, but it is an inference, not something the class saw. Decide whether you will accept other reasoning.</li><li>In the support sorting item, the number of blank lines shows how many objects go in each column (one blank under "stuck"). That may be a fine scaffold, but keep it on purpose rather than by accident.</li><li>The raw reply used markdown tables and 95 HTML spacing codes ("&amp;nbsp;"). They looked fine in the chat window but may paste into a plain document as raw symbols.</li></ul>
+<h2>How the [CHECK] rule behaved</h2>
+<p>The output had zero [CHECK] flags. Our notes covered what the worksheet needed, so there was not much to flag. The good news is that it did not add outside magnet facts. We searched the output for a list of magnetic metals and for anything about the Earth or a compass, and found none. The catch is that the definition of "magnetic", which it added on its own, came with no flag. So a [CHECK] count of zero does not mean nothing was added. You still need to read every line.</p>
+<h2>What we would fix before printing</h2>
+<ul><li>Rewrite the On-Level item 1 instructions, or change sentence (a) so it uses "pole" once.</li><li>Choose your own wording for "magnetic" and use it in all three versions.</li><li>Copy the worksheets into your own document and rebuild the tables there.</li><li>Decide on purpose whether the blank-line counts stay as hints.</li><li>Check the answer key again after any edit you make.</li></ul>
+<h2>Limits of this test</h2>
+<p>This was one run, in one model, on one short set of fictional notes. Another run of the same prompt could give different items and different mistakes. AI output needs checking before it goes to students, and that includes the answer key, even when it was right this time.</p>
+<p>This post was written with help from AI tools and checked against the saved test output.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Teacher Prompt Pack</h3><p class="d">40 prompts that turn your own notes into lesson plans, leveled worksheets, quizzes with answer keys, rubrics and family emails, with student-privacy placeholders.</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/cfinwb">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

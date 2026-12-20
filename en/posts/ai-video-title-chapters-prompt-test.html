@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing AI Prompts for Video Titles and Chapters Against the Notes — AI Work Studio</title>
+<meta name="description" content="We ran a title prompt and a chapter prompt once each in Google Gemini on fictional cooking-video notes, then checked every title, character count and timestamp.">
+<meta property="og:title" content="Testing AI Prompts for Video Titles and Chapters Against the Notes"><meta property="og:description" content="We ran a title prompt and a chapter prompt once each in Google Gemini on fictional cooking-video notes, then checked every title, character count and timestamp.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-video-title-chapters-prompt-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-video-title-chapters-prompt-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Testing AI Prompts for Video Titles and Chapters Against the Notes</h1><blockquote>We ran a title prompt and a chapter prompt once each in Google Gemini on fictional cooking-video notes, then checked every title, character count and timestamp.</blockquote>
+<h2>What we wanted to find out</h2>
+<p>When AI helps package a video, two problems come up often: titles that promise more than the video shows, and chapter timestamps that do not match the edit. On December 20, 2026, we took two prompts from our video creator prompt pack, "Ten Accurate Video Title Options" and "Chapter Titles From Timestamped Notes". We gave both the same fictional notes and ran each prompt once in Google Gemini.</p>
+<h2>The fictional notes</h2>
+<p>We wrote notes for an 11:40 cooking video: one pot of lentil soup packed into five work lunches. We planted a few traps on purpose. The ingredient cost is approximate and comes with a caveat. One section has no timestamp. Freezing is mentioned only as the topic of the next video. And the creator says on camera that they will not talk about nutrition.</p>
+<pre class="code wrap"><code>Fictional video notes (11:40 long, small home-cooking channel):
+0:00 Intro. I show five empty glass containers and say I started bringing lunch to work because the cafe near my office got expensive for me.
+0:42 Ingredients on the counter: 2 cups red lentils, 2 carrots, 1 onion, ... I say my receipt came to about $14 at my local store and that prices will be different where you live.
+1:58 Chopping the onion, carrots and celery. ...
+4:10 Cooking the vegetables in olive oil for about 8 minutes, then adding garlic and cumin.
+5:35 Adding lentils, tomatoes and stock. Simmering for 25 minutes (time skip in the edit).
+(no timestamp written down) Tasting, adding salt and a squeeze of lemon juice.
+8:20 Splitting the soup into the five containers and letting it cool before it goes in the fridge.
+9:45 How I reheat it at work in the microwave. I say I eat it within four days, and that viewers should check food safety guidance for their own situation.
+10:50 Outro. I say the next video will be about freezing soup, which is not covered in this one.
+Things I say on camera: "I'm not a nutritionist, so I'm not going to talk about calories or protein." "This is just what works for my week."</code></pre>
+<h2>Test 1: ten title options</h2>
+<p>The title prompt asks for 10 options under 65 characters with "no clickbait, no exaggerated claims, and no misleading promises", plus a short description of what the video actually shows. Here are the titles it returned (bold and its own character counts removed):</p>
+<pre class="code wrap"><code>1. How to Turn One Pot of Lentil Soup Into 5 Work Lunches
+2. How to Cook, Cool, and Reheat Lentil Soup for Work
+3. New to Meal Prep? Cook and Pack 5 Lentil Soup Lunches
+4. What My ~$14 Red Lentil Soup Makes: 5 Work Lunches
+5. What One Pot of Red Lentil Soup Looks Like as 5 Lunches
+6. Swapping Cafe Lunches for One Pot of Red Lentil Soup
+7. What Works for My Week: 5 Red Lentil Soup Work Lunches
+8. One-Pot Red Lentil Soup for 5 Work Lunches (Start to Finish)
+9. Work Lunch Meal Prep for Beginners: Red Lentil Soup
+10. Stovetop Red Lentil Soup: Cooking, Packing, and Reheating</code></pre>
+<h3>What held up</h3>
+<ul><li>We counted the characters ourselves. All 10 titles were between 50 and 60 characters, and the counts the AI printed matched ours.</li><li>No title mentioned freezing, calories, protein or savings, and none used words like "healthy", "cheap" or "easy". The notes did not support any of those.</li><li>The how-to and topic titles (1, 2, 3, 8, 9, 10) describe what is on screen.</li></ul>
+<h3>Two titles worth a second look</h3>
+<ul><li>Title 4 uses the $14 figure. That number is in the notes, and the title frames it as "My" cost, but it drops the creator's caveat that prices will be different where you live. If you use it, put that caveat in the description.</li><li>Title 6 frames the video as a swap from cafe lunches. The cafe gets one sentence in the intro, and the video never compares the two. The pack's own "Watch for" note says to reject titles that lean on a passing mention, and this one does.</li></ul>
+<h3>A catch we did not plan</h3>
+<p>Below the titles, the AI added accuracy notes. One of them pointed out a real gap in our notes:</p>
+<pre class="code wrap"><code>5 containers vs. 4 days: None of the titles promise "5 days" of fridge storage, since you split the soup into five containers and eat it within four days. [CHECK] Whether you want to clarify how the fifth container fits into those four days in the description or pinned comment.</code></pre>
+<p>We had not noticed that five lunches and "within four days" do not fit together. A viewer might notice it, though, so this was a useful flag.</p>
+<h2>Test 2: chapter titles</h2>
+<p>The chapter prompt asks for 3 to 7 word labels and says: "Keep every timestamp identical to what I provide ... Do not add, remove, or estimate timestamps." This is the full chapter list it returned:</p>
+<pre class="code wrap"><code>0:00 Intro: Bringing Lunch to Work
+0:42 Ingredients and Local Store Cost
+1:58 Chopping Onion, Carrots, and Celery
+4:10 Cooking Vegetables, Adding Garlic and Cumin
+5:35 Simmering Lentils, Tomatoes, and Vegetable Stock
+[CHECK] Tasting, Salt, and Lemon Juice
+8:20 Splitting Into Five Containers and Cooling
+9:45 Reheating at Work and Food Safety
+10:50 Outro: Next Video on Freezing Soup</code></pre>
+<h3>What held up</h3>
+<ul><li>All eight timestamps matched our notes exactly and stayed in order. None were added or moved.</li><li>For the section without a time, it wrote [CHECK] instead of guessing one, and its note said to "replace [CHECK] with the exact timestamp from your edit once confirmed."</li><li>Every label was 5 or 6 words, within the 3 to 7 asked for.</li></ul>
+<h3>What we would change</h3>
+<ul><li>A line without a timestamp will not work as a clickable chapter. Before you paste the list, look up the real time in your edit or fold that step into the 5:35 chapter.</li><li>"Reheating at Work and Food Safety" promises a bit more than the segment gives. The video only tells viewers to check guidance for their own situation, so "Reheating at Work" is closer to what is shown.</li><li>"Ingredients and Local Store Cost" suggests a cost breakdown, but the video only mentions an approximate receipt total. "Ingredients on the Counter" would be safer.</li></ul>
+<h2>What this test shows, and what it does not</h2>
+<p>In this run, both prompts kept to the rules we wrote: no invented numbers, no changed timestamps, and nothing about freezing or nutrition presented as covered. The weak spots were the edge cases. One number lost its context, a passing mention became a title angle, and two chapter labels promised a little more than their segments. This is one run per prompt on fictional notes. Another run could give different titles and different mistakes.</p>
+<h2>Before you publish</h2>
+<ul><li>Read each title against what is actually on screen, not only against your notes.</li><li>If a title has a number in it, keep that number's context somewhere viewers will see it.</li><li>Check every timestamp against your exported file, since a trimmed intro shifts every chapter.</li><li>Make sure no [CHECK] lines are left in the text you paste.</li><li>Make sure each chapter label matches what starts at that exact time.</li></ul>
+<p>This post was written with help from AI tools and checked against the saved test output.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Video Creator Prompt Pack</h3><p class="d">40 prompts for script outlines, titles that match the video, chapters, community posts and short-clip plans from your own notes or transcript.</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/heogir">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

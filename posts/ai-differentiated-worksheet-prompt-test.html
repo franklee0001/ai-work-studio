@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수준별 학습지 AI 프롬프트 시험: 정답지까지 손으로 확인해 봤어요 — AI 업무 작업실</title>
+<meta name="description" content="가상의 초등 3학년 자석 수업 메모로 수준별 학습지 프롬프트를 Google Gemini에서 한 번 돌리고, 정답지와 AI가 덧붙인 내용을 하나하나 확인했어요.">
+<meta property="og:title" content="수준별 학습지 AI 프롬프트 시험: 정답지까지 손으로 확인해 봤어요"><meta property="og:description" content="가상의 초등 3학년 자석 수업 메모로 수준별 학습지 프롬프트를 Google Gemini에서 한 번 돌리고, 정답지와 AI가 덧붙인 내용을 하나하나 확인했어요.">
+<link rel="alternate" hreflang="en" href="../en/posts/ai-differentiated-worksheet-prompt-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/ai-differentiated-worksheet-prompt-test.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>수준별 학습지 AI 프롬프트 시험: 정답지까지 손으로 확인해 봤어요</h1><blockquote>가상의 초등 3학년 자석 수업 메모로 수준별 학습지 프롬프트를 Google Gemini에서 한 번 돌리고, 정답지와 AI가 덧붙인 내용을 하나하나 확인했어요.</blockquote>
+<h2>이 프롬프트를 시험한 이유</h2>
+<p>같은 학습지를 기초·보통·심화 세 단계로 만드는 일은 시간이 꽤 들어서 AI 채팅 도우미에게 맡기기 좋은 일로 꼽혀요. 그런데 자주 생기는 문제도 있어요. 정답지가 틀리거나, 수업에서 다루지 않은 사실이 끼어들거나, 심화 버전이 실제로는 문제 수만 늘린 버전이 되는 경우예요. 그래서 2026년 12월 20일에 저희가 만든 교사용 프롬프트 모음에서 '3단계 수준별 학습지' 프롬프트를 골라 괄호 칸을 가상의 수업 메모로 채우고, Google Gemini에서 한 번 돌려 봤어요. 아래는 돌아온 결과와 직접 확인하면서 찾은 점들이에요.</p>
+<h2>넣은 입력</h2>
+<p>주제는 초등 3학년 '자석'으로 정했어요. 정답을 확인하기 쉽고, AI가 바깥 지식을 끌어오기 쉬운 주제라서요. 메모에는 물건 여섯 개 중 무엇이 자석에 붙었는지만 적고, 어떤 금속이 자석에 붙는지는 일부러 적지 않았어요. AI가 일반 상식으로 빈칸을 채울 만한 자리예요.</p>
+<p>시험은 영어로 했기 때문에 아래 프롬프트는 실제로 넣은 영어 원문 그대로예요.</p>
+<pre class="code wrap"><code>Act as a classroom materials assistant. Create 3 leveled versions of the same worksheet (Support, On-Level, and Challenge) targeting the same core skill:
+- Grade: 3
+- Subject: Science
+- Topic: Magnets
+- Learning objective: Students explain that a magnet attracts some objects but not others, and that like poles repel while opposite poles attract.
+- Number of items per version: 5
+- Source material or teacher notes:
+  Lesson notes (fictional class, 40 minutes):
+  - A magnet can pull (attract) some objects. In class we tested six objects with a bar magnet.
+  - Stuck to the magnet: a paper clip, a steel spoon.
+  - Did not stick: a piece of aluminum foil, a plastic button, a wooden block, a rubber eraser.
+  - Not every metal sticks to a magnet: the paper clip and the steel spoon stuck, but the aluminum foil did not.
+  - Every magnet has two ends called poles: north (N) and south (S).
+  - Two N ends or two S ends push apart (repel). An N end and an S end pull together (attract).
+  - A magnet can pull through thin paper: the paper clip still moved when a sheet of paper was between it and the magnet.
+  - Vocabulary: attract, repel, pole, magnetic.
+
+Keep the visual structure and item count similar across all 3 versions ... Include a brief answer key at the end. Use only the facts and material I give you. Do not invent facts, dates, quotes, statistics or school policies. If something is missing, write [CHECK].</code></pre>
+<p>메모 내용을 우리말로 옮기면 이래요. 클립과 쇠숟가락은 자석에 붙었고, 알루미늄 포일·플라스틱 단추·나무 블록·고무 지우개는 붙지 않았어요. 자석에는 N극과 S극이 있고, 같은 극끼리는 밀어내고 다른 극끼리는 끌어당겨요. 얇은 종이를 사이에 두어도 클립이 움직였어요.</p>
+<h2>돌아온 결과</h2>
+<p>답에는 요청하지 않은 계획표 하나, 학습지 세 가지, 그리고 세 가지를 한꺼번에 다룬 정답지가 들어 있었어요. 세 버전 모두 다섯 문항이었고, 순서와 주제도 같았어요. 어휘, 물건 여섯 개 분류하기, "금속은 다 붙을까?", 자석의 극, 얇은 종이 너머로 끌어당기기 순서였어요. 반 전체가 같은 주제를 함께 풀 수 있게 세 버전을 나란히 맞추라는 요청은 잘 지켰어요.</p>
+<p>기초 버전에는 낱말 상자와 풀이 예시가 붙었어요. 아래는 굵은 글씨와 띄어쓰기 코드를 빼고 일부만 옮긴 거예요.</p>
+<pre class="code wrap"><code>Word Bank
+attract (pull / pull together) | repel (push apart) | pole (N or S end) | magnetic (sticks to a magnet)
+...
+4. Magnet Poles (N and S)
+Look at the two ends facing each other. Circle attract or repel.
+Hint: Two N ends or two S ends repel (push apart). An N end and an S end attract (pull together).
+...
+a.
+[ S | N ]   ?   [ N | S ]     (N faces N)
+Circle: attract (pull together) / repel (push apart)</code></pre>
+<p>심화 버전은 단순히 길기만 한 버전이 아니었어요. 수업 결과를 근거로 틀린 주장을 반박하고, 가려진 극을 추론하는 문제가 들어갔어요(서식은 뺐어요).</p>
+<pre class="code wrap"><code>Magnet 1: [ N | S ]      Magnet 2: [ ? | ? ]
+
+Step 1: When the S end of Magnet 1 is brought close to the left end of Magnet 2, the two magnets push apart (repel).
+- What pole is on the left end of Magnet 2? ______
+- What pole must be on the right end of Magnet 2? ______
+...
+Step 2: Now you flip Magnet 2 around so its other end faces the S end of Magnet 1. Will the two magnets attract or repel? ...</code></pre>
+<h2>정답지를 손으로 확인해 보니</h2>
+<p>세 버전의 정답지를 한 문항씩 메모와 대조했어요. 극 그림은 막대자석 두 개가 나란히 놓여 있다고 보고, 서로 마주 보는 두 끝을 기준으로 따졌어요. 정답은 전부 맞았어요. 물건 분류, 붙지 않은 금속이 포일이라는 답, 끌어당김·밀어냄 그림 문제, 가려진 극 문제(왼쪽 끝 S, 오른쪽 끝 N, 뒤집으면 끌어당김)까지 모두요.</p>
+<p>다만 정답이 맞았다고 끝은 아니었어요. 이런 점들이 보였어요.</p>
+<ul><li>보통 버전 1번은 "어휘를 한 번씩만 쓰라"고 해 놓고, 첫 문장에 'pole'이 들어갈 빈칸을 두 개 뒀어요. 정답지에도 "a. pole, pole"이라고 나와요. 꼼꼼한 학생이라면 바로 이상하다고 느낄 부분이에요.</li><li>'magnetic'을 "자석에 붙는 것"이라고 풀이했는데, 이 정의는 메모에 없었어요. 교실에서 흔히 쓰는 표현이긴 하지만, AI가 스스로 덧붙이고 따로 표시하지 않았어요.</li><li>예측 문제 몇 개는 종이를 사이에 두고 시험해 보지 않은 물건(고무 지우개, 플라스틱 단추, 포일)에 대해 물어요. 정답지의 설명은 메모로 보면 말이 되지만, 반 학생들이 직접 본 결과가 아니라 추론이에요. 다른 근거를 댄 답도 인정할지 미리 정해 두세요.</li><li>기초 버전 분류 문항은 빈칸 수만 봐도 칸마다 물건이 몇 개 들어가는지 알 수 있어요('붙었다' 칸에 빈칸 하나). 힌트로 둬도 괜찮지만, 의도해서 남기는 게 좋아요.</li><li>원본 답에는 마크다운 표와 HTML 띄어쓰기 코드("&amp;nbsp;")가 95개 들어 있었어요. 채팅 창에서는 멀쩡해 보여도, 일반 문서에 붙여 넣으면 기호가 그대로 보일 수 있어요.</li></ul>
+<h2>[CHECK] 규칙은 어떻게 작동했나</h2>
+<p>결과에 [CHECK] 표시는 하나도 없었어요. 학습지에 필요한 내용이 메모에 다 있었으니 표시할 게 별로 없었던 셈이에요. 반가운 점은 바깥 지식을 끌어오지 않았다는 거예요. 자석에 붙는 금속 목록이나 지구·나침반 이야기가 있는지 결과를 검색해 봤는데 하나도 없었어요. 아쉬운 점은 AI가 스스로 덧붙인 'magnetic' 정의에 아무 표시가 없었다는 거예요. [CHECK]가 0개라고 해서 덧붙인 내용이 없다는 뜻은 아니에요. 결국 한 줄씩 읽어 봐야 해요.</p>
+<h2>인쇄 전에 고칠 것</h2>
+<ul><li>보통 버전 1번의 안내문을 고치거나, (a) 문장에 'pole'이 한 번만 들어가게 바꾸기</li><li>'magnetic' 풀이를 직접 정하고, 세 버전에 똑같이 쓰기</li><li>학습지를 내 문서로 옮긴 뒤 표를 그 문서에서 다시 만들기</li><li>빈칸 수 힌트를 남길지 의도적으로 정하기</li><li>내용을 하나라도 고쳤다면 정답지를 다시 확인하기</li></ul>
+<h2>이 시험의 한계</h2>
+<p>모델 하나로 짧은 가상 메모 한 세트를 넣고 한 번 돌린 결과예요. 같은 프롬프트라도 다시 돌리면 문항도, 실수도 달라질 수 있어요. 이번에는 정답지가 맞았지만, 학생에게 나가기 전에는 정답지를 포함해 AI 결과를 꼭 확인해야 해요.</p>
+<p>이 글은 AI 도구의 도움을 받아 썼고, 저장한 시험 결과와 대조해 확인했습니다.</p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>
