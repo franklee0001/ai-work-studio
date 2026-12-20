@@ -68,3 +68,19 @@ figure.shot figcaption{margin-top:8px;font-size:14px;color:#8b95a1;line-height:1
 article pre.wrap{white-space:pre-wrap;word-break:break-word;overflow-x:visible}
 .buybox{margin-top:36px;padding:24px;border-radius:20px;background:var(--gray)}.buybox .k{margin:0;font-size:13px;font-weight:700;color:var(--blue)}.buybox h3{margin:6px 0 8px;font-size:20px;line-height:1.4;color:var(--ink)}.buybox .d{margin:0;font-size:15px;line-height:1.65;color:var(--sub)}.buybox .cta{margin-top:18px}.buybox .n{margin:12px 0 0;font-size:13px;color:var(--muted)}.buybox .btn.ghost{background:#fff}.buybox .btn.ghost:hover{background:#e5e8eb}
 article h3{font-size:clamp(18px,2.2vw,20px);margin-top:32px}
+/* 상점 쪽(12-20, build_shop.py) — body.shop 안에서만 */
+.shop .hero{padding-top:64px;padding-bottom:48px}
+.shop .hero .lead{margin-top:16px}
+.shop .hero .lead+.note{margin-top:16px}
+.shop .hero .note+.note{margin-top:4px}
+.shop .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.shop .chips a{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--gray);color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px}
+.shop .chips a:hover{background:var(--line)}
+.shop .chips span{color:var(--muted)}
+.shop section{padding-top:56px;padding-bottom:56px}
+.shop .card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--soft)}
+.shop nav a[aria-current="page"]{color:var(--ink)}
+@media (min-width:600px) and (max-width:860px){.shop .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.shop .hero{padding-top:44px;padding-bottom:36px}.shop section{padding-top:44px;padding-bottom:44px}}
+/* 아주 좁은 폰(≤380px)에서 메뉴가 넘치면 로고가 두 줄이 됨 → 'hide-xs' 붙인 메뉴만 숨김(12-20, 영어 Posts) */
+@media (max-width:380px){nav a.hide-xs{display:none}}
