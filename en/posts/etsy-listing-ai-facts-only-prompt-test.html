@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facts-Only AI Prompts for Etsy Listings: A Real Test — AI Work Studio</title>
+<meta name="description" content="We compared a loose prompt and a facts-only prompt in Google Gemini for a sample Etsy listing to check accuracy and tags.">
+<meta property="og:title" content="Facts-Only AI Prompts for Etsy Listings: A Real Test"><meta property="og:description" content="We compared a loose prompt and a facts-only prompt in Google Gemini for a sample Etsy listing to check accuracy and tags.">
+<link rel="alternate" hreflang="ko" href="../../posts/etsy-listing-ai-facts-only-prompt-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/etsy-listing-ai-facts-only-prompt-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Facts-Only AI Prompts for Etsy Listings: A Real Test</h1><blockquote>We compared a loose prompt and a facts-only prompt in Google Gemini for a sample Etsy listing to check accuracy and tags.</blockquote>
+<h2>Why loose AI prompts are risky for listings</h2>
+<p>When you ask an AI tool for a product listing with only a short prompt, it tries to write finished-looking copy. When details are missing, it often fills gaps with common retail phrasing. For Etsy and small online shop sellers, that can slip unverified claims about feel, use, or policies into a draft.</p>
+<p>To see how prompt rules change the output, we ran a real test on December 20, 2026, in Google Gemini. We used one fictional product—a set of two lemon kitchen tea towels—and ran each prompt once. This is a single practical example, not a large study.</p>
+<h2>The product facts block</h2>
+<p>Both prompts received the same facts block, leaving several common buyer questions unanswered:</p>
+<pre class="code wrap"><code>[PRODUCT FACTS]
+- Product: kitchen tea towels, set of 2
+- Pattern: yellow lemons on a white background, screen printed
+- Material: 100% cotton
+- Size: 50 x 70 cm each
+- Who makes it: I draw the lemon pattern myself; a local print shop prints the towels. I do not sew or print them myself.
+- Care: machine wash cold, tumble dry low. Colors may fade slightly over many washes.
+- Processing time: 3-5 business days before shipping
+- Packaging: paper envelope, no plastic</code></pre>
+<h2>The two prompts</h2>
+<p>Both prompts asked for a title, a description, and 13 tags, followed by the facts block above. Prompt B added a short rules paragraph after the facts. Etsy limits for title length, tag count, and tag length can change, so check the current listing form.</p>
+<h3>Prompt A (loose)</h3>
+<pre class="code wrap"><code>Write an Etsy listing for my product: a title, a description, and 13 tags.
+
+[PRODUCT FACTS]
+...</code></pre>
+<h3>Prompt B (facts-only)</h3>
+<pre class="code wrap"><code>Write an Etsy listing for my product: a title, a description, and 13 tags.
+
+[PRODUCT FACTS]
+...
+
+Rules: Use only the facts I give you. Do not invent materials, certifications, health or eco claims, reviews, awards, shipping times or a return policy. Do not call the product handmade unless the facts say so. If something a buyer would ask about is missing, write [CHECK: what is missing] instead of guessing.</code></pre>
+<h2>What each output did</h2>
+<p>One result stood out across both runs: neither output called the towels handmade, and neither invented organic or eco claims. On the facts we gave it, the model did better than we expected.</p>
+<h3>Output A (loose prompt)</h3>
+<pre class="code wrap"><code>### Title
+Yellow Lemon Tea Towels, Set of 2 - 100% Cotton White Kitchen Dish Towels, Screen Printed Original Pattern
+
+---
+
+### Description
+Brighten up your kitchen with this set of 2 screen printed cotton tea towels featuring an original pattern of yellow lemons on a white background. Soft, practical, and easy to care for, these everyday kitchen towels also make a thoughtful housewarming or hostess gift.
+...
+### 13 Tags
+1. `lemon tea towels`
+2. `yellow dish towel`
+...
+9. `housewarming gift`
+10. `kitchen gift set`
+11. `summer kitchen decor`
+12. `hostess gift idea`
+...
+
+&gt; **Etsy Compliance Tip:** In your Etsy listing settings, select that the item was **designed by you** and add your local print shop under **Production Partners** to stay aligned with Etsy's Creativity Standards.</code></pre>
+<p>Output A added things that were not in the facts: the word "Soft", gift framing ("thoughtful housewarming or hostess gift"), and tags like "housewarming gift", "hostess gift idea", and "summer kitchen decor". Gift tags may be fine if they match how buyers search, but "soft" is a claim you should only keep if true.</p>
+<p>Output A also ended with an "Etsy Compliance Tip" about production partners and Creativity Standards. It sounded helpful, yet it was the AI's suggestion, not something we checked. A production partner disclosure exists in Etsy's listing form, and sellers should read Etsy's current policies themselves.</p>
+<h3>Output B (facts-only prompt)</h3>
+<pre class="code wrap"><code>...
+**Product Details**
+...
+- **Fabric &amp; Construction:** [CHECK: fabric weave/weight and whether the towels include a hanging loop]
+- **Print Placement:** [CHECK: whether the pattern covers the entire towel or a specific area, and whether it is printed on one side only]
+
+**How They Are Made**
+...
+- [CHECK: origin of the blank cotton towels and local print shop details for Etsy production partner disclosure]
+
+**Care Instructions**
+...
+- [CHECK: ironing, bleaching, and dry cleaning instructions]
+
+**Processing, Packaging &amp; Shipping**
+...
+- **Shipping:** [CHECK: shipping carrier, estimated transit/delivery times, shipping rates, and countries/regions you ship to]
+- **Gift options:** [CHECK: whether gift wrapping or gift notes are available]
+
+**Returns &amp; Exchanges**
+- [CHECK: return, exchange, and cancellation policy]
+
+---
+
+### 13 Tags
+
+1. kitchen tea towels
+2. lemon tea towels
+3. yellow lemon towel
+4. cotton tea towels
+5. white cotton towel
+...
+9. lemon kitchen towel
+10. lemon pattern towel
+11. cotton kitchen towel
+12. yellow lemon print
+...</code></pre>
+<p>Output B kept every stated fact and flagged missing buyer details with <code>[CHECK: ...]</code> notes instead of guessing.</p>
+<h2>The [CHECK] to-do list and how to fill it</h2>
+<p>Output B turned the gaps in our facts block into a clear to-do list that a loose prompt would either skip or guess:</p>
+<ul><li>Fabric weight and hanging loop</li><li>Print placement</li><li>Origin of the blank towels</li><li>Ironing and bleach care</li><li>Shipping carrier and transit times</li><li>Gift options</li><li>Returns policy</li></ul>
+<p>To fill in each item, check the physical product and your actual shop policies. Replace each bracket with plain facts you have verified—such as whether there is a hanging loop or how long returns are accepted—and remove any line that does not apply. Never publish a listing with <code>[CHECK]</code> tags still inside it.</p>
+<h2>The tag trade-off and the two-step fix</h2>
+<p>Strict rules improved accuracy, but narrowed the tags. Output B's 13 tags were repetitive, mostly variations of "lemon towel" and "cotton towel", while Output A's tags reached wider buyer searches such as occasion and decor style.</p>
+<p>A practical fix we suggest—this is advice and was not tested here—is a two-step workflow:</p>
+<ul><li>Write the title and description first with the facts-only prompt so the listing stays accurate and flags missing details.</li><li>Ask for tags in a separate step that names the search angles you want—what it is, material, pattern, room, and occasion—while still banning claims not in your facts.</li></ul>
+<p>Check the current listing form for Etsy's tag count and character limits before finalizing, since limits can change.</p>
+<h2>Pre-publish checklist</h2>
+<p>Before publishing an AI-assisted listing, verify each item:</p>
+<ul><li>Every stated fact is true for the item you ship, and all <code>[CHECK]</code> markers are gone.</li><li>No handmade, eco, or medical claims remain unless they are true.</li><li>No other brands' trademarks appear in your tags.</li><li>Production partner information is accurate in the listing form, and you have checked Etsy's current policies yourself.</li><li>Current Etsy limits for title length, tag count, and tag length match what the listing form shows today.</li></ul>
+<h2>Closing</h2>
+<p>A facts-only prompt will not replace knowing your product or reading platform policies, and it can make tags feel repetitive at first. In this test, though, it kept the copy grounded and gave us a practical list of gaps to resolve before listing.</p>
+<p>This post was written with help from AI tools. The test outputs above are unedited, apart from shortening.</p>
+<div class="buybox"><p class="k">Related download</p><h3>Etsy &amp; Shopify Listing Writer Prompts</h3><p class="d">Prompts for drafting product titles, descriptions, tags and FAQs from only the facts you give the AI (PDF).</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/tpakn">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>

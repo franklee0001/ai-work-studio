@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사실만 쓰는 Etsy 리스팅 AI 프롬프트: 실제 테스트 — AI 업무 작업실</title>
+<meta name="description" content="Google Gemini에서 샘플 Etsy 리스팅으로 느슨한 프롬프트와 사실만 쓰는 프롬프트를 비교해 정확도와 태그를 확인했어요.">
+<meta property="og:title" content="사실만 쓰는 Etsy 리스팅 AI 프롬프트: 실제 테스트"><meta property="og:description" content="Google Gemini에서 샘플 Etsy 리스팅으로 느슨한 프롬프트와 사실만 쓰는 프롬프트를 비교해 정확도와 태그를 확인했어요.">
+<link rel="alternate" hreflang="en" href="../en/posts/etsy-listing-ai-facts-only-prompt-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI 업무 작업실</a><nav><a class="hide-m" href="../#services">서비스</a><a class="hide-m" href="../#tool">무료 도구</a><a href="../#posts">글</a><a class="lang" href="../en/posts/etsy-listing-ai-facts-only-prompt-test.html">EN</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">업무 자동화 노트</div><h1>사실만 쓰는 Etsy 리스팅 AI 프롬프트: 실제 테스트</h1><blockquote>Google Gemini에서 샘플 Etsy 리스팅으로 느슨한 프롬프트와 사실만 쓰는 프롬프트를 비교해 정확도와 태그를 확인했어요.</blockquote>
+<h2>느슨한 AI 프롬프트가 상품 등록에 위험한 이유</h2>
+<p>AI 도구에 짧은 프롬프트만으로 상품 리스팅을 부탁하면, AI는 당장 써도 될 만큼 완성돼 보이는 문구를 쓰려고 해요. 세부 정보가 빠져 있으면 흔히 쓰이는 쇼핑몰식 표현으로 빈칸을 채우는 경우가 많아요. Etsy나 소규모 온라인 쇼핑몰 셀러 입장에서는 이렇게 되면 촉감, 용도, 운영 정책에 대해 확인되지 않은 내용이 초안에 슬쩍 들어갈 수 있어요.</p>
+<p>프롬프트 규칙에 따라 결과가 어떻게 달라지는지 확인하려고 2026년 12월 20일에 Google Gemini에서 직접 테스트를 진행했어요. 가상의 상품 하나(레몬 패턴 주방 티타월 2장 세트)를 정해 각 프롬프트를 한 번씩 실행했어요. 대규모 연구가 아니라 실무에 참고할 만한 단일 사례예요.</p>
+<h2>상품 사실 정보 블록</h2>
+<p>두 프롬프트에는 구매자가 흔히 묻는 질문 몇 가지에 대한 답이 빠져 있는 똑같은 사실 정보 블록을 넣었어요:</p>
+<pre class="code wrap"><code>[PRODUCT FACTS]
+- Product: kitchen tea towels, set of 2
+- Pattern: yellow lemons on a white background, screen printed
+- Material: 100% cotton
+- Size: 50 x 70 cm each
+- Who makes it: I draw the lemon pattern myself; a local print shop prints the towels. I do not sew or print them myself.
+- Care: machine wash cold, tumble dry low. Colors may fade slightly over many washes.
+- Processing time: 3-5 business days before shipping
+- Packaging: paper envelope, no plastic</code></pre>
+<h2>두 가지 프롬프트</h2>
+<p>두 프롬프트 모두 상품명, 상품 설명, 태그 13개를 요청하고 그 뒤에 위의 사실 정보 블록을 붙였어요. 프롬프트 B에는 사실 정보 뒤에 짧은 규칙 문단을 하나 더 추가했어요. Etsy의 상품명 글자 수, 태그 개수, 태그 길이 제한은 바뀔 수 있으니 현재 상품 등록 화면에서 직접 확인해 보세요.</p>
+<h3>프롬프트 A (느슨한 프롬프트)</h3>
+<pre class="code wrap"><code>Write an Etsy listing for my product: a title, a description, and 13 tags.
+
+[PRODUCT FACTS]
+...</code></pre>
+<h3>프롬프트 B (사실만 쓰는 프롬프트)</h3>
+<pre class="code wrap"><code>Write an Etsy listing for my product: a title, a description, and 13 tags.
+
+[PRODUCT FACTS]
+...
+
+Rules: Use only the facts I give you. Do not invent materials, certifications, health or eco claims, reviews, awards, shipping times or a return policy. Do not call the product handmade unless the facts say so. If something a buyer would ask about is missing, write [CHECK: what is missing] instead of guessing.</code></pre>
+<h2>각 결과의 차이</h2>
+<p>두 번의 실행 모두에서 눈에 띈 점이 하나 있었어요. 두 결과 모두 타월을 핸드메이드라고 부르지 않았고, 오가닉이나 친환경이라는 표현도 지어내지 않았어요. 제공한 사실 정보를 다루는 면에서는 모델이 예상보다 잘해 주었어요.</p>
+<h3>결과 A (느슨한 프롬프트)</h3>
+<pre class="code wrap"><code>### Title
+Yellow Lemon Tea Towels, Set of 2 - 100% Cotton White Kitchen Dish Towels, Screen Printed Original Pattern
+
+---
+
+### Description
+Brighten up your kitchen with this set of 2 screen printed cotton tea towels featuring an original pattern of yellow lemons on a white background. Soft, practical, and easy to care for, these everyday kitchen towels also make a thoughtful housewarming or hostess gift.
+...
+### 13 Tags
+1. `lemon tea towels`
+2. `yellow dish towel`
+...
+9. `housewarming gift`
+10. `kitchen gift set`
+11. `summer kitchen decor`
+12. `hostess gift idea`
+...
+
+&gt; **Etsy Compliance Tip:** In your Etsy listing settings, select that the item was **designed by you** and add your local print shop under **Production Partners** to stay aligned with Etsy's Creativity Standards.</code></pre>
+<p>결과 A는 사실 정보에 없던 내용을 덧붙였어요. "Soft"(부드러움)라는 단어, 선물용 프레이밍("thoughtful housewarming or hostess gift"), 그리고 "housewarming gift", "hostess gift idea", "summer kitchen decor" 같은 태그였어요. 선물 관련 태그는 구매자가 검색하는 방식과 맞다면 괜찮을 수 있지만, "soft"는 실제로 사실일 때만 남겨 두어야 하는 표현이에요.</p>
+<p>결과 A는 마지막에 생산 파트너(production partner)와 Creativity Standards에 관한 "Etsy Compliance Tip"도 덧붙였어요. 도움이 되는 말처럼 들렸지만, 저희가 직접 확인한 내용이 아니라 AI의 제안일 뿐이었어요. Etsy 상품 등록 화면에는 생산 파트너(production partner) 공개 항목이 있고, 셀러는 Etsy의 현재 정책을 직접 읽어 보아야 해요.</p>
+<h3>결과 B (사실만 쓰는 프롬프트)</h3>
+<pre class="code wrap"><code>...
+**Product Details**
+...
+- **Fabric &amp; Construction:** [CHECK: fabric weave/weight and whether the towels include a hanging loop]
+- **Print Placement:** [CHECK: whether the pattern covers the entire towel or a specific area, and whether it is printed on one side only]
+
+**How They Are Made**
+...
+- [CHECK: origin of the blank cotton towels and local print shop details for Etsy production partner disclosure]
+
+**Care Instructions**
+...
+- [CHECK: ironing, bleaching, and dry cleaning instructions]
+
+**Processing, Packaging &amp; Shipping**
+...
+- **Shipping:** [CHECK: shipping carrier, estimated transit/delivery times, shipping rates, and countries/regions you ship to]
+- **Gift options:** [CHECK: whether gift wrapping or gift notes are available]
+
+**Returns &amp; Exchanges**
+- [CHECK: return, exchange, and cancellation policy]
+
+---
+
+### 13 Tags
+
+1. kitchen tea towels
+2. lemon tea towels
+3. yellow lemon towel
+4. cotton tea towels
+5. white cotton towel
+...
+9. lemon kitchen towel
+10. lemon pattern towel
+11. cotton kitchen towel
+12. yellow lemon print
+...</code></pre>
+<p>결과 B는 제공한 사실을 하나도 빠뜨리지 않고 반영했고, 구매자에게 필요한 정보가 빠진 부분은 추측하는 대신 <code>[CHECK: ...]</code> 메모로 표시해 두었어요.</p>
+<h2>[CHECK] 할 일 목록과 채우는 방법</h2>
+<p>결과 B는 느슨한 프롬프트라면 그냥 넘어가거나 추측해 버렸을 사실 정보 블록의 빈틈을 명확한 할 일 목록으로 바꿔 주었어요:</p>
+<ul><li>원단 무게와 걸이 고리</li><li>프린트 위치</li><li>무지 타월의 원산지</li><li>다림질 및 표백 관리 방법</li><li>배송사와 배송 소요 기간</li><li>선물 옵션</li><li>반품 정책</li></ul>
+<p>각 항목을 채우려면 실물 상품과 실제 스토어 정책을 확인해 보세요. 걸이 고리가 있는지, 반품 가능 기간이 얼마나 되는지처럼 직접 확인한 담백한 사실로 각 대괄호 부분을 바꿔 넣고, 해당하지 않는 줄은 지워 주세요. <code>[CHECK]</code> 태그가 남아 있는 상태로 상품 리스팅을 게시하면 절대 안 돼요.</p>
+<h2>태그의 아쉬운 점과 2단계 해결 방법</h2>
+<p>엄격한 규칙 덕분에 정확도는 높아졌지만, 태그의 폭은 좁아졌어요. 결과 B의 태그 13개는 대부분 "lemon towel"과 "cotton towel"을 조금씩 바꾼 반복적인 표현이었지만, 결과 A의 태그는 상황이나 인테리어 스타일처럼 더 폭넓은 구매자 검색어를 아울렀어요.</p>
+<p>이 글에서 테스트한 내용은 아니지만, 실용적인 해결책으로 2단계 작업 방식을 제안해요:</p>
+<ul><li>먼저 사실만 쓰는 프롬프트로 상품명과 상품 설명을 작성해서 리스팅의 정확도를 지키고 빠진 세부 정보를 표시하게 해요.</li><li>태그는 별도 단계로 요청하되, 사실 정보에 없는 주장은 여전히 금지하면서 원하는 검색 관점(품목, 소재, 패턴, 공간, 상황)을 직접 지정해 주세요.</li></ul>
+<p>제한 기준은 바뀔 수 있으니 최종 확정하기 전에 현재 Etsy 상품 등록 화면에서 태그 개수와 글자 수 제한을 확인해 보세요.</p>
+<h2>게시 전 체크리스트</h2>
+<p>AI의 도움을 받아 작성한 상품 리스팅을 게시하기 전에 각 항목을 확인해 보세요:</p>
+<ul><li>적혀 있는 모든 사실이 실제로 발송하는 상품과 일치하고, <code>[CHECK]</code> 표시가 모두 지워졌어요.</li><li>사실인 경우가 아니라면 핸드메이드, 친환경, 의료 관련 표현이 남아 있지 않아요.</li><li>태그에 다른 브랜드의 상표명이 들어 있지 않아요.</li><li>상품 등록 화면의 생산 파트너(production partner) 정보가 정확하고, Etsy의 현재 정책을 직접 확인했어요.</li><li>상품명 글자 수, 태그 개수, 태그 길이가 오늘 Etsy 상품 등록 화면에 표시된 현재 제한과 맞아요.</li></ul>
+<h2>마무리</h2>
+<p>사실만 쓰는 프롬프트가 내 상품을 잘 아는 것이나 플랫폼 정책을 직접 읽는 일을 대신해 주지는 않아요. 처음에는 태그가 다소 반복적으로 느껴질 수도 있어요. 하지만 이번 테스트에서는 문구가 사실에서 벗어나지 않게 잡아 주었고, 상품을 등록하기 전에 해결해야 할 빈틈을 실용적인 목록으로 정리해 주었어요.</p>
+<p>이 글은 AI 도구의 도움을 받아 썼어요. 위 시험 결과는 줄인 부분 말고는 고치지 않았어요.</p>
+<p><a class="btn primary" href="../#services" style="margin-top:18px">맡길 수 있는 일 보기</a></p>
+<a class="back" href="../#posts">← 글 목록</a></div></article></main>
+<footer><div class="wrap"><p>AI 업무 작업실 · 문의와 주문은 크몽 메시지로만 받습니다.</p></div></footer></body></html>
