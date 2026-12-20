@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing AI on Export Quote Emails: Loose vs. Strict Prompts — AI Work Studio</title>
+<meta name="description" content="We tested two Gemini prompts on one export quote memo to see what stayed accurate, what the AI added, and what gaps it caught.">
+<meta property="og:title" content="Testing AI on Export Quote Emails: Loose vs. Strict Prompts"><meta property="og:description" content="We tested two Gemini prompts on one export quote memo to see what stayed accurate, what the AI added, and what gaps it caught.">
+<link rel="alternate" hreflang="ko" href="../../posts/ai-quote-email-overseas-buyer-test.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/ai-quote-email-overseas-buyer-test.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>Testing AI on Export Quote Emails: Loose vs. Strict Prompts</h1><blockquote>We tested two Gemini prompts on one export quote memo to see what stayed accurate, what the AI added, and what gaps it caught.</blockquote>
+<h2>Why non-native sellers use AI for quote emails</h2>
+<p>Small exporters writing in English as a second language often use AI to turn rough notes into quote emails. The real risk is not grammar; it is a changed number or an unapproved promise inside polite phrasing. On December 20, 2026, we tested one loose prompt and one strict prompt on Google Gemini, one run each.</p>
+<h2>The test memo</h2>
+<p>We wrote the memo and prompts in Korean. Below is the fictional memo, translated into English for this post:</p>
+<pre class="code wrap"><code>[Quote memo - fictional example]
+- Buyer: Daniel, buyer at a US home goods retailer (fictional)
+- Inquiry: quote for 1,000 pcs of a 500ml stainless steel tumbler
+- Unit price: USD 4.80 per pc, FOB Busan, based on 1,000 pcs
+- 2,000 pcs or more: USD 4.50 per pc
+- MOQ: 500 pcs
+- Logo printing: 1-color silkscreen free; from 2 colors, add USD 0.30 per pc
+- Production time: 25 days after sample approval
+- Sample: 1 pc free; buyer pays sample shipping
+- Payment: T/T 30% deposit, 70% balance before shipment
+- Quote valid until: January 31, 2027
+- Certifications: none yet</code></pre>
+<h2>The two prompts</h2>
+<p>Both prompts were written in Korean and translated here. The memo followed the request, and Prompt B added a rules paragraph after the memo.</p>
+<h3>Prompt A (loose)</h3>
+<pre class="code wrap"><code>Write an English quotation email to a US buyer from the memo below.
+
+[Quote memo]</code></pre>
+<h3>Prompt B (strict)</h3>
+<pre class="code wrap"><code>Write an English quotation email to a US buyer from the memo below.
+
+[Quote memo]
+
+Rules: write numbers and terms exactly as in the memo. Do not make up terms that are not in the memo (freight cost, certifications, extra discounts, delivery guarantees, stock status). List anything a buyer would likely ask that is missing from the memo below the email as [CHECK: what is missing].</code></pre>
+<h2>What stayed the same: the numbers</h2>
+<p>Both emails kept every number and term: USD 4.80 for 1,000 pcs, USD 4.50 at 2,000+, MOQ 500, USD 0.30 logo surcharge, 25 days after sample approval, 30/70 T/T, and validity until January 31, 2027. No currency was changed and nothing was rounded.</p>
+<h2>What Prompt A added and why it needs approval</h2>
+<pre class="code wrap"><code>Subject: Quotation: 500ml Stainless Steel Tumbler (1,000 pcs) – FOB Busan
+
+Dear Daniel,
+
+Thank you for reaching out and for your interest in our 500ml stainless steel tumblers. Please find our quotation below based on your inquiry for 1,000 units.
+
+Quotation Summary
+- Product: Stainless Steel Tumbler (500ml)
+- Pricing (FOB Busan):
+  - 1,000 pcs: USD 4.80 / pc (Total: USD 4,800.00)
+  - 2,000 pcs or more: USD 4.50 / pc
+- Minimum Order Quantity (MOQ): 500 pcs *(pricing for 500–999 pcs is available upon request)*
+- Logo Printing:
+  - 1-color silkscreen printing: Free of charge
+  - 2 colors or more: Additional USD 0.30 / pc
+- Production Lead Time: 25 days after sample approval
+- Sample Policy: 1 sample provided free of charge; sample shipping cost to be covered by the buyer
+- Payment Terms: T/T – 30% deposit in advance, 70% balance prior to shipment
+- Quotation Validity: Valid until January 31, 2027
+
+Certifications
+Please note that we do not currently hold formal certifications for this item. If specific compliance documentation or third-party testing (such as FDA or Prop 65) is required for your retail stores, please let us know your requirements so we can discuss the available options and timeline.
+
+Next Steps
+If you would like to evaluate a sample, please share your shipping address along with your preferred courier account (e.g., DHL, FedEx, or UPS) or shipping arrangement, and we will be glad to prepare it for you.
+
+...</code></pre>
+<p>Unasked, Run A also wrote a plan, a Korean back-translation for checking, and a short to-do list. Nothing Email A added is false, but four items were not in the memo and need approval first:</p>
+<ul><li>A calculated total (USD 4,800.00): right here, though AI math still needs a manual check.</li><li>"pricing for 500–999 pcs is available upon request": a small undecided promise.</li><li>A certifications paragraph offering to "discuss the available options and timeline" for testing such as FDA or Prop 65. Check requirements with the buyer and a testing lab or customs broker first.</li><li>A request for the buyer's courier account (DHL, FedEx, or UPS), setting a sample-shipping process you did not specify.</li></ul>
+<h2>What Prompt B did</h2>
+<pre class="code wrap"><code>Subject: Quotation for 500ml Stainless Steel Tumbler (1,000 Units)
+
+Dear Daniel,
+
+Thank you for your inquiry regarding our 500ml stainless steel tumbler for 1,000 units. Please find our quotation details below:
+
+- Product: Stainless Steel Tumbler (500ml)
+- Inquiry Quantity: 1,000 units
+- Price Terms: FOB Busan
+- Unit Price:
+  - 1,000 units: USD 4.80 per unit
+  - 2,000 units or more: USD 4.50 per unit
+- Minimum Order Quantity (MOQ): 500 units
+- Logo Printing:
+  - 1-color silk screen printing: Free of charge
+  - 2 colors or more: Additional USD 0.30 per unit
+- Production Lead Time: 25 days after sample approval
+- Sample: 1 unit free of charge (sample shipping cost to be borne by the buyer)
+- Payment Terms: T/T — 30% deposit in advance, 70% balance prior to shipment
+- Certifications: None currently available
+- Quotation Validity: Valid until January 31, 2027
+
+Please review the above quotation and let us know if you have any questions or would like to request a sample.
+
+...</code></pre>
+<p>Email B stated "Certifications: None currently available" plainly and added no promises. That is accurate but blunt; you may want to add a sentence of your own about what you can do, after checking with the buyer and a testing lab or customs broker. Run B's [CHECK] list had 11 items, some unneeded in a first quote.</p>
+<h2>The bonus: AI as a memo reviewer</h2>
+<p>The most useful part was not either email. Both runs spotted gaps and unclear wording in our memo:</p>
+<ul><li>Whether "from 2 colors, add USD 0.30" is a flat surcharge or USD 0.30 per extra color</li><li>Whether a setup or screen fee applies</li><li>Whether "25 days" means business or calendar days, and whether it starts at sample approval or deposit</li><li>Whether the free sample is blank or logo-printed</li><li>What the price is for 500–999 pcs</li></ul>
+<p>Run B also listed packing data buyers use for freight (pcs per carton, carton size, CBM, weights), HS code and origin, and payment bank fees. For HS codes, origin, or compliance questions, check with the buyer and a testing lab or customs broker.</p>
+<p>Fix your memo before sending—for example, write "USD 0.30 per pc for each additional color" if that is what you mean, or "25 calendar days after sample approval and deposit" if true.</p>
+<h2>A short pre-send checklist</h2>
+<p>Before sending an AI-assisted quote, verify six points:</p>
+<ul><li>Numbers match your memo, including any calculated totals.</li><li>The Incoterm is named with its place (for example, FOB Busan).</li><li>The quote validity date is clear.</li><li>No promises were added that you have not decided.</li><li>Certification wording is honest.</li><li>Sample terms are clear (blank vs. printed, and who pays shipping).</li></ul>
+<h2>Closing</h2>
+<p>One run per prompt on one fictional memo is a small test, not a rule. A strict prompt helps keep unapproved promises out, and asking AI to flag missing details helps sharpen your memo before sending.</p>
+<p>This post was written with help from AI tools. The test emails above are unedited, apart from removing bold formatting and shortening.</p>
+<div class="buybox"><p class="k">Related download</p><h3>AI Export Email Prompt Pack</h3><p class="d">40 prompts for B2B export emails that keep your prices, terms and certifications exactly as you wrote them (PDF).</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/vdzpfy">Get it on Gumroad · $9</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>
