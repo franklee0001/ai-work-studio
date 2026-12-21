@@ -84,3 +84,5 @@ article h3{font-size:clamp(18px,2.2vw,20px);margin-top:32px}
 @media (max-width:420px){.shop .hero{padding-top:44px;padding-bottom:36px}.shop section{padding-top:44px;padding-bottom:44px}}
 /* 아주 좁은 폰(≤380px)에서 메뉴가 넘치면 로고가 두 줄이 됨 → 'hide-xs' 붙인 메뉴만 숨김(12-20, 영어 Posts) */
 @media (max-width:380px){nav a.hide-xs{display:none}}
+.sub2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:64px;color:var(--ink)}
+@media (min-width:861px){.grid.g2{grid-template-columns:repeat(2,1fr)}}
