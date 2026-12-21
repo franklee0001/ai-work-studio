@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 2027 Content Calendar With No &quot;National Day&quot; Dates, and Every Date Checked by Code — AI Work Studio</title>
+<meta name="description" content="How we built a printable 2027 social media calendar for small businesses without printing any observance days, how a separate program read every date back out of the PDF, and what the review changed in the AI-drafted prompts.">
+<meta property="og:title" content="A 2027 Content Calendar With No &quot;National Day&quot; Dates, and Every Date Checked by Code"><meta property="og:description" content="How we built a printable 2027 social media calendar for small businesses without printing any observance days, how a separate program read every date back out of the PDF, and what the review changed in the AI-drafted prompts.">
+<link rel="alternate" hreflang="ko" href="../../posts/2027-content-calendar-dates-checked-by-code.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>AI Work Studio</a><nav><a class="hide-m" href="../#book">Ebook</a><a class="hide-m" href="../#tool">Free tool</a><a href="../#posts">Posts</a><a class="lang" href="../../posts/2027-content-calendar-dates-checked-by-code.html">한국어</a></nav></div></header>
+<main><article class="wrap"><div class="inner"><div class="kicker">Automation notes</div><h1>A 2027 Content Calendar With No &quot;National Day&quot; Dates, and Every Date Checked by Code</h1><blockquote>How we built a printable 2027 social media calendar for small businesses without printing any observance days, how a separate program read every date back out of the PDF, and what the review changed in the AI-drafted prompts.</blockquote>
+<h2>What the calendar is</h2>
+<p>The calendar is a printable PDF for small business owners who post on social media themselves: local shops, makers, cafes, salons, studios, small online sellers and service providers. It has 32 pages, in US Letter and A4.</p>
+<p>The core is 12 two-page monthly spreads: a theme and a full-month grid for post plans, then 4 weekly questions and a Plan and track box. At the back are 52 weekly caption ideas and 30 evergreen prompts. Weeks start on Sunday. Everything is written in by hand; the calendar does not schedule or publish anything.</p>
+<h2>Why there are no "national day" dates</h2>
+<p>Many content calendars fill each month with "national" or "international" days. We left all of them out. The brief gave the reason: these days are often wrong or unofficial. A wrong date printed in a calendar stays wrong for the whole year.</p>
+<p>So no holidays or special days are printed at all. Seasonal wording appears only in a general way, such as "back-to-school season" or "end of year", with no date attached. The how-to page tells owners to add the days that matter to their own business, and says the themes follow Northern Hemisphere seasons. No platform or app is named; the text says "social media".</p>
+<h2>How the dates were made</h2>
+<p>The build script draws every month with Python's calendar module, with weeks starting on Sunday. January 1, 2027 is a Friday, so the January grid starts in the sixth column.</p>
+<h2>How the dates were checked</h2>
+<p>The checker is a separate program, and on purpose it does not use the calendar module. It works out each month from Python's datetime alone: the first day of the month, the number of days until the next month begins, and the weekday of day 1 moved into a Sunday-start column. The two programs reach the dates in different ways, so a disagreement fails the check.</p>
+<p>The checker does not trust the build script. It reads every printed day number back out of the finished PDF with its position on the page, groups the numbers into rows by height, assigns each to the nearest column under the Sun to Sat header, and compares the result with the expected grid. A missing day, a day in the wrong column or a day printed twice is a failure. From the log:</p>
+<pre class="code wrap"><code>Calendar check 2026-12-20 12:54 — Jan 1 2027 is a Friday (datetime); Sunday-start grids expected from datetime, read back from PDF text positions
+OK   letter p 5 January   31 days, 6 rows, 1st = Fri, last = Sun
+OK   letter p 7 February  28 days, 5 rows, 1st = Mon, last = Sun
+OK   letter p23 October   31 days, 6 rows, 1st = Fri, last = Sun
+OK   letter p 4 year at a glance: 12/12 mini months match (dates and weekday columns)</code></pre>
+<p>All 12 months passed in both files. January, May and October need six rows; the others need five. The 12 small months on the year page are checked the same way.</p>
+<h2>Links</h2>
+<p>On a tablet, tabs at the top of each page jump to the index, the year, each month, the ideas and the prompts. Every link must lead to the page the page map expects:</p>
+<pre class="code wrap"><code>OK   letter links: 611 link annotations, 30 named destinations, broken 0, wrong target 0, every page has &gt;= 1 links (outline/bookmarks: 31)</code></pre>
+<p>The A4 file gave the same numbers.</p>
+<h2>What the AI drafted</h2>
+<p>Google Gemini drafted all of the text in one reply: 12 monthly themes, each with a one-sentence note and 4 weekly questions (48 in all), 52 weekly caption ideas and 30 evergreen prompts.</p>
+<p>The prompt asked for questions an owner can answer from their own shop, such as behind the scenes, product care tips and questions customers ask. It ruled out named observances and any dates; brand, app and platform names; promises of followers, sales or growth; fake urgency such as "only 2 left" or "last chance"; giveaways and contests; health, financial and legal claims; and hashtags and emojis.</p>
+<h2>What the review changed</h2>
+<p>We expected to remove claims, but there were none to remove. When we later ran the same 63-pattern scan on the raw draft, it found 0 hits. Most of the draft was kept. Comparing the draft with the final file: 11 of 12 themes changed (4 only in capital letters or hyphens, 7 reworded), 2 of 12 theme notes, 3 of 48 monthly questions, 8 of 52 weekly ideas and 2 of 30 evergreen prompts.</p>
+<p>The edits were about who the text assumes the reader is:</p>
+<ul><li>Families. The August question "What items or services help families settle into back-to-school season smoothly?" became "How does back-to-school season change your shop, your hours or your customers?" The weekly idea "Share a helpful item for back-to-school season routines." became "Show what back-to-school season looks like in your shop." The originals assumed a shop that sells to families; the new versions work for any shop.</li><li>Shipping. "Show how you carefully wrap an order before shipping." became "Show how you wrap or pack an order before it goes out." A tool "on your bench" became one "on your bench or counter".</li><li>A small overstatement. "What simple care tip helps your product last much longer?" lost the word "much".</li><li>Theme names. For example, "Stepping Into Summer Rhythm" became "Summer Rhythm".</li></ul>
+<h2>The wording scan on the finished PDF</h2>
+<p>The scan uses 63 patterns in four groups: platform and brand names; observances and dated holidays; promises and pressure tactics such as followers, viral, engagement, "last chance" and giveaway; and health and finance words such as cure, detox, profit and income. A second scan looks for a month name followed by a day number, such as "March 14". Only the calendar grids may carry dates.</p>
+<p>There was one false alarm. The scan first flagged the caption idea "Share a quiet win from a busy summer week." because "win" was on the list for contests. We narrowed the pattern to "to win" and "win a" and left the sentence alone. From the log:</p>
+<pre class="code wrap"><code>OK   letter: banned-word scan (63 patterns: platforms, observances, promises, scarcity, health/finance) — 0 hits
+OK   letter: no 'Month + day' dates in the text (only calendar grids carry dates)
+OK   letter: all 12 themes + notes, 48 monthly prompts, 52 weekly ideas, 30 evergreen prompts found in PDF text</code></pre>
+<p>The same check confirms that each month's theme and 4 questions sit on that month's own pages, and that the week labels W1 to W52 run in order.</p>
+<h2>Other checks</h2>
+<p>The fonts are embedded TrueType, with no Type 3 fonts. Rendered at 40 dpi, no page is empty, and the margins on pages 2 to 32 measure about 9 to 11 mm against a rule of at least 8 mm (rough numbers: one pixel is about 0.64 mm). A layout script found no overflowing or clipped text.</p>
+<h2>What the checks do not cover</h2>
+<ul><li>Whether a theme or question fits your business. The prompts are general starting points.</li><li>Southern Hemisphere seasons.</li><li>Holidays and local events. None are printed, so you add the ones you need.</li><li>Results. Nothing here measures whether posting more brings followers or sales, and the calendar makes no such promise.</li><li>Your printer. The checks ran on the PDF files, not on paper. Print at 100% or "Actual size".</li><li>Words that are not on the scan's list.</li></ul>
+<p>This post was written with help from AI tools and checked against the build logs.</p>
+<div class="buybox"><p class="k">Related download</p><h3>2027 Social Media Content Calendar</h3><p class="d">32-page printable 2027 content calendar for small businesses: 12 monthly spreads, 52 weekly caption ideas and 30 post prompts (US Letter + A4).</p><div class="cta"><a class="btn primary" href="https://franklee6.gumroad.com/l/zfqnjf">Get it on Gumroad · $7</a><a class="btn ghost" href="https://franklee6.gumroad.com/">All products</a></div><p class="n">Made with AI tools and reviewed before release. Checkout and delivery by Gumroad.</p></div>
+<a class="back" href="../#posts">← All posts</a></div></article></main>
+<footer><div class="wrap"><p>AI Work Studio · Questions through Gumroad or Kmong messages only.</p></div></footer></body></html>
